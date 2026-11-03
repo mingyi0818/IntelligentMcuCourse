@@ -38,7 +38,7 @@ IntelligentMcuCourse/
 │   │   ├── main.js                     # 导航折叠、代码复制、返回顶部、动画效果
 │   │   └── exercises-data.js           # 题库数据（1079 道题）
 │   └── images/                         # 章节图片
-├── chapters/                           # 6 篇 45 章教程内容
+├── chapters/                           # 6 篇 46 章教程内容（第 0 章前导 + 第 1–45 章）
 │   ├── part0-prerequisite/             # 第 0 篇 前导课程（1 章）
 │   ├── part1-basics/                   # 第 1 篇 基础理论（3 章）
 │   ├── part2-stc89c52rc/               # 第 2 篇 MCS-51 与 STC 开发（9 章）
@@ -94,7 +94,7 @@ python -m http.server 8000
 
 ## 四、课程内容
 
-### 4.1 六篇 45 章目录
+### 4.1 六篇 46 章目录（第 0 章前导 + 正文 45 章）
 
 #### 第 0 篇 前导课程（1 章）
 
@@ -344,6 +344,23 @@ graph LR
 | 系统字体 + JetBrains Mono | 正文字体与等宽字体 |
 
 > 所有第三方库均通过 jsDelivr CDN 加载，访问网站需联网；如需离线使用，可将库文件下载到 `assets/vendor/` 并修改引用路径。
+
+### 站点维护脚本
+
+导航、页脚这类「每条页面都有」的内容不手改，统一由脚本生成，避免 68 个页面各写一份、改一处漏一处。
+
+| 脚本 | 数据源 | 作用 |
+|------|--------|------|
+| `scripts/sync-nav.mjs` | `scripts/nav.config.json` | 生成全部页面的顶部导航，自动按页面深度加 `../`、自动打 active |
+| `scripts/sync-footer.mjs` | `scripts/site.meta.json` + `sim/version.json` | 生成全部页面的页脚，含**站点版本、内容更新日期、仿真内核版本** |
+
+```bash
+node scripts/sync-nav.mjs             # 写入导航
+node scripts/sync-footer.mjs --bump   # 内容有实质修改时：日期改今天、版本改本月，然后写入
+node scripts/sync-footer.mjs --check  # 校验是否一致（不一致 exit 1，可挂 CI）
+```
+
+页脚第三行就是版本信息，例如：`站点版本 v2026.11 · 内容更新 2026-11-04 · 仿真内核 static-2026-10-30（22 个实验）`。
 
 ---
 

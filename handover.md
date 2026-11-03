@@ -38,7 +38,7 @@
 
 1. **`sim/` 目录不能手改**。它是 `D:\mytools\McuVirtualLab` 的构建产物，`app.js` 8.75 MB 是打包后的代码。要改仿真功能，去那边改源码重新构建（第六节）。直接在这里改，下次构建就被覆盖，而且会与 CDN 上的哈希版本不一致。
 2. **导航是逐文件硬编码，68 个页面各写一份**（除 `lab/sim.html` 这个 iframe 包装页和 `lab/simulator.html` 旧原型）。没有模板引擎、没有 include。手工在几个文件里加导航项，会造成"有的页面有、有的页面没有"。加导航必须用批量脚本（第五节的 `insert_program_nav.py`），并检查三种相对路径深度。
-3. **改 `assets/css/style.css` 后必须提版本号**。全站统一引用 `style.css?v=11`，不改 `?v=` 老访客和 CDN 会继续用旧样式。批量改 `v=11 → v=12`。
+3. **改 `assets/css/style.css` 后必须提版本号**。全站统一引用 `style.css?v=11`，不改 `?v=` 老访客和 CDN 会继续用旧样式。批量改 `v=12 → v=13`（当前为 `v=12`）。
 4. **中文文件名不要用资源管理器改名**。Windows + git 的 Unicode 归一化盲点会让 git 完全看不见改名（`git status` 报干净）。必须用 `git mv`。历史上 `slides/` 的 pptx 就踩过这个坑。
 5. **公开页面不写开发过程**。不要出现"开发中""暂未建模""待完善""内网地址""本地路径""调试信息""待办清单"。已提交材料定位是"长期畅通的教学资源"，这类措辞会自降可信度（部署方案文档第 9 节有完整清单）。
 6. **不造假数据**。不生成合成班级、假成绩、假 AI 对话、预录演示冒充实时运行。这是负责人明确红线，多份材料里都写了"不使用假数据"。
@@ -110,7 +110,7 @@ D:\IntelligentMcuCourse\
 |---|---|---|
 | 顶部 navbar（**10 个链接**：首页/教学大纲/实验指导/虚拟仿真/练习题/资源下载/课程思政/应用创意/人才培养方案/FAQ） | **68 个页面**（全部 70 个 HTML 中，只有 `lab/sim.html`（iframe 包装页）和 `lab/simulator.html`（旧原型）没有导航） | 加/改一项要动 68 个文件 |
 | 左侧课程目录 sidebar（46 章 + 6 个篇标题） | 46 个章节页 | 改章节名要同步 46 处 + 首页目录 |
-| footer | **全站 0 个**（没有任何页脚） | 不要以为漏了，是设计如此 |
+| footer（4 行：课程名 / GitHub / 维护者 / 版本信息） | **68 个页面**，由 `scripts/sync-footer.mjs` 统一生成 | 手改无效，下次跑脚本会被覆盖；改内容去 `scripts/site.meta.json` |
 
 ### 5.2 相对路径按目录深度分三种
 
@@ -280,8 +280,8 @@ grep -c "syllabus.html" index.html
 ## 十、内容规范与对外口径
 
 1. **中英一致**：仿真界面有中英切换（`data-i18n`），改文案要同步两份。课程站正文目前只中文。
-2. **数量口径要统一**：首页写"45 章节"，实际 `chapters/` 是 **46 个文件（ch00–ch45）**。对外表述建议统一为"6 篇 46 章"或"45 章正文 + 1 章前导"，别一处一个数。
-3. **版本与更新时间**：站点页脚目前**没有**版本号/更新日期。仿真页有 `sim/version.json`。若要展示，建议在页脚加"最后更新：YYYY-MM"。
+2. **数量口径**：`chapters/` 是 **46 个文件（ch00–ch45）**，统一表述为"6 篇 46 章（第 0 章前导 + 正文 45 章）"。首页统计卡、README 4.1 标题、目录树均已按此口径（2026-11-04 统一）。
+3. **版本与更新时间**：页脚最后一行显示 `站点版本 v2026.11 · 内容更新 2026-11-04 · 仿真内核 static-2026-10-30（22 个实验）`。**内容有实质修改后必须 `node scripts/sync-footer.mjs --bump` 再写入**，否则日期停在旧值。
 4. **许可**：内容 CC BY-NC-SA 4.0，`code/` 下代码 MIT（README 第十节）。转载须署名。
 5. **联系方式**：页脚 `E-Mail:15140706@qq.com`，README 里是 `zjy@jyu.edu.cn`——两处不一致，若要统一需同时改。
 
@@ -334,10 +334,28 @@ git push origin main
 
 推送后建议核对：Pages 会在 1–2 分钟内重建，`https://mingyi0818.github.io/IntelligentMcuCourse/` 应显示新的仿真卡片文案。
 
-### 12.3 仍未做的两件事
+### 12.3 还剩下的一件事
 
-- 导航虽已抽成配置，但 HTML 里仍是静态生成结果（好的一面：无 JS 也能用、SEO 友好）；若将来要彻底去重复，可改为运行时注入 + `<noscript>` 兜底，代价是首屏多一次请求。
-- 站点页脚仍无版本号/更新日期；首页"45 章节"与"46 章"口径未完全统一。
+- 导航与页脚虽已抽成数据源，但 HTML 里仍是**静态生成结果**（好的一面：无 JS 也能用、SEO 友好）；若将来要彻底去重复，可改为运行时注入 + `<noscript>` 兜底，代价是首屏多一次请求。
+
+页脚版本信息与"46 章"口径已在 2026-11-04 补齐，见 12.4。
+
+### 12.4 页脚与版本信息（2026-11-04 新增）
+
+原来只有首页有页脚、内页读完直接结束，且没有版本与日期，读者无法判断材料新鲜度。现改为全站统一：
+
+| 事项 | 做法 |
+|---|---|
+| 数据源 | `scripts/site.meta.json`（版本、更新日期、课程名、仓库、维护者）+ `sim/version.json`（仿真内核版本与实验数） |
+| 生成器 | `scripts/sync-footer.mjs`：写入 68 个页面，跳过 `lab/sim.html`；保留各页原有换行符 |
+| 插入位置 | `<button class="back-to-top">` 之前（全站统一，页面 `</div>` 布局容器之外，不与侧栏重叠） |
+| 页脚内容 | 课程名 / GitHub 仓库 / 维护者与转载说明 / **`站点版本 v2026.11 · 内容更新 2026-11-04 · 仿真内核 static-2026-10-30（22 个实验）`** |
+| 样式 | `.footer-meta`（13.2px、`rgba(209,250,229,.72)`）；`back-to-top` 加 1px 半透明白描边，避免在深色页脚上糊成一团 |
+| 缓存 | 因改了 `style.css`，全站 `style.css?v=11 → v=12`（69 处） |
+
+**日常用法**：内容有实质修改 → `node scripts/sync-footer.mjs --bump`（日期改今天、版本改 `YYYY.MM`）→ `node scripts/sync-footer.mjs` 写入 → 提交。校验用 `--check`。
+
+**注意**：`--bump` 只改 `scripts/site.meta.json` 里的 `version` 与 `updated`，不会动 `sim/version.json`（那是仿真构建产物，由 McuVirtualLab 重建时自动更新）。
 
 ## 十三、常见任务怎么做（照着做）
 
@@ -345,7 +363,9 @@ git push origin main
 
 **B. 加一个新实验页**：复制 `lab/lab05-timer-interrupt.html` → 改名 → 改内容 → 在 `lab/index.html` 加卡片 → 如需进仿真，去 McuVirtualLab 加实验模板并重建（第六节）。
 
-**C. 加导航项**：写批量脚本（参考 `test_output/insert_program_nav.py`）→ 跑完统计：应恰好 **68 个文件**的导航链接数 +1（`lab/sim.html` 与 `lab/simulator.html` 不该被改）→ 抽查根页/`lab/`/`chapters/part2-xxx/` 三种深度的链接是否可达。
+**C. 加导航项**：改 `scripts/nav.config.json` 的 `items` → `node scripts/sync-nav.mjs` → `--check` 应报"需更新 0"。不要手改 HTML。
+
+**C2. 改页脚/版本号**：改 `scripts/site.meta.json`（或 `--bump` 自动改日期与月份版本）→ `node scripts/sync-footer.mjs` → 记得把 `style.css?v=` 提升一号（若同时改了样式）。
 
 **D. 更新仿真**：改上游 → `node build.mjs && node scripts/build-static.mjs` → 本仓库提交推送 → `pin-cdn-sha.mjs` 钉 sha → 再提交推送（6.3）。
 

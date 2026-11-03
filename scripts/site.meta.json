@@ -1,0 +1,8 @@
+{
+  "_说明": "站点页脚的唯一数据源。改完内容后跑 node scripts/sync-footer.mjs --bump 更新日期与版本，再跑 node scripts/sync-footer.mjs 写入全部页面。",
+  "version": "2026.11",
+  "updated": "2026-11-04",
+  "title": "嘉应学院计算机学院 · 《单片机原理及应用》智慧课程",
+  "repo": "https://github.com/mingyi0818/IntelligentMcuCourse",
+  "maintainer": "本课程由曾镜源开发与维护　教学内容欢迎使用与转载，转载请注明出处，E-Mail:15140706@qq.com"
+}

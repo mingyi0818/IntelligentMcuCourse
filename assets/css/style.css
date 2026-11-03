@@ -603,7 +603,7 @@ table {
   border-radius: 50%;
   background: var(--color-primary);
   color: #fff;
-  border: none;
+  border: 1px solid rgba(255, 255, 255, 0.4);
   font-size: 1.3em;
   cursor: pointer;
   box-shadow: var(--shadow-md);
@@ -753,6 +753,9 @@ table {
 }
 .footer a { color: var(--color-accent); }
 .footer a:hover { color: #fff; }
+/* 版本与更新日期：字号略小、透明度略低，不抢正文 */
+.footer-meta { margin: 0.9em 0 0; font-size: 0.92em; color: rgba(209, 250, 229, 0.72); }
+.footer-meta:empty { display: none; }
 
 /* ==========================================================================
    响应式
