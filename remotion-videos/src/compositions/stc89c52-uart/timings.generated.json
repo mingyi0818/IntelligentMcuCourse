@@ -1,0 +1,724 @@
+{
+  "fps": 30,
+  "total": 11988,
+  "scenes": [
+    {
+      "id": "s1",
+      "start": 0,
+      "durFrames": 816,
+      "narration": "assets/narration/stc89c52-uart/s1.mp3",
+      "subs": [
+        {
+          "text": "大家好，我是曾镜源。",
+          "startSec": 0.0,
+          "endSec": 2.81
+        },
+        {
+          "text": "今天做 STC89C52RC 的串口实验。",
+          "startSec": 3.06,
+          "endSec": 7.83
+        },
+        {
+          "text": "单片机和电脑之间没有屏幕键盘，",
+          "startSec": 8.08,
+          "endSec": 12.12
+        },
+        {
+          "text": "靠什么对话？答案就是串口。",
+          "startSec": 12.37,
+          "endSec": 16.33
+        },
+        {
+          "text": "这一讲配好波特率，",
+          "startSec": 16.58,
+          "endSec": 19.14
+        },
+        {
+          "text": "让单片机把收到的字节原样发回来，",
+          "startSec": 19.39,
+          "endSec": 23.47
+        },
+        {
+          "text": "再用串口助手联调验证。",
+          "startSec": 23.72,
+          "endSec": 26.75
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s2",
+      "start": 828,
+      "durFrames": 1125,
+      "narration": "assets/narration/stc89c52-uart/s2.mp3",
+      "subs": [
+        {
+          "text": "先认识硬件。",
+          "startSec": 0.0,
+          "endSec": 1.92
+        },
+        {
+          "text": "51 单片机的串口只用两根线：",
+          "startSec": 2.17,
+          "endSec": 5.99
+        },
+        {
+          "text": "TXD 发送，P3.1；RXD 接收，P3.0。",
+          "startSec": 6.24,
+          "endSec": 11.76
+        },
+        {
+          "text": "但电脑 USB 口不会说串口话，",
+          "startSec": 12.01,
+          "endSec": 15.82
+        },
+        {
+          "text": "中间需要一个翻译：CH340 芯片。",
+          "startSec": 16.07,
+          "endSec": 20.37
+        },
+        {
+          "text": "它一边接 USB，一边接 TXD、RXD，",
+          "startSec": 20.62,
+          "endSec": 25.51
+        },
+        {
+          "text": "把 USB 数据翻译成串口电平。",
+          "startSec": 25.76,
+          "endSec": 29.53
+        },
+        {
+          "text": "实验板上已经焊好了 CH340，",
+          "startSec": 29.78,
+          "endSec": 33.72
+        },
+        {
+          "text": "一根 Type-C 线就能连电脑。",
+          "startSec": 33.97,
+          "endSec": 37.21
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s3",
+      "start": 1965,
+      "durFrames": 814,
+      "narration": "assets/narration/stc89c52-uart/s3.mp3",
+      "subs": [
+        {
+          "text": "第一次用要先装 CH340 驱动。",
+          "startSec": 0.0,
+          "endSec": 4.01
+        },
+        {
+          "text": "装好后插上板子，",
+          "startSec": 4.26,
+          "endSec": 6.63
+        },
+        {
+          "text": "打开设备管理器，",
+          "startSec": 6.88,
+          "endSec": 9.19
+        },
+        {
+          "text": "端口里会多出一个 COM 口。",
+          "startSec": 9.44,
+          "endSec": 12.63
+        },
+        {
+          "text": "记住这个 COM 号，",
+          "startSec": 12.88,
+          "endSec": 15.02
+        },
+        {
+          "text": "串口助手和烧录软件都用它。",
+          "startSec": 15.27,
+          "endSec": 18.67
+        },
+        {
+          "text": "如果没出现，",
+          "startSec": 18.92,
+          "endSec": 20.84
+        },
+        {
+          "text": "换根数据线，",
+          "startSec": 21.09,
+          "endSec": 23.04
+        },
+        {
+          "text": "有些线只能充电不能传数据。",
+          "startSec": 23.29,
+          "endSec": 26.77
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s4",
+      "start": 2791,
+      "durFrames": 1285,
+      "narration": "assets/narration/stc89c52-uart/s4.mp3",
+      "subs": [
+        {
+          "text": "再算波特率。",
+          "startSec": 0.0,
+          "endSec": 1.92
+        },
+        {
+          "text": "波特率就是每秒传多少位，",
+          "startSec": 2.17,
+          "endSec": 5.43
+        },
+        {
+          "text": "常用 9600。",
+          "startSec": 5.68,
+          "endSec": 7.89
+        },
+        {
+          "text": "我们用定时器 1 的模式 2 来生成，",
+          "startSec": 8.14,
+          "endSec": 11.86
+        },
+        {
+          "text": "它是一个自动重装的 8 位定时器。",
+          "startSec": 12.11,
+          "endSec": 15.83
+        },
+        {
+          "text": "公式是：",
+          "startSec": 16.08,
+          "endSec": 17.47
+        },
+        {
+          "text": "波特率等于晶振频率，",
+          "startSec": 17.72,
+          "endSec": 20.44
+        },
+        {
+          "text": "除以 12，再除以 32，",
+          "startSec": 20.69,
+          "endSec": 23.85
+        },
+        {
+          "text": "再除以 256 减初值。",
+          "startSec": 24.1,
+          "endSec": 27.2
+        },
+        {
+          "text": "11.0592 兆晶振代入，",
+          "startSec": 27.45,
+          "endSec": 30.69
+        },
+        {
+          "text": "初值 0xFA 正好算出 9600。",
+          "startSec": 30.94,
+          "endSec": 34.9
+        },
+        {
+          "text": "这就是最小系统一讲说的，",
+          "startSec": 35.15,
+          "endSec": 38.29
+        },
+        {
+          "text": "11.0592 能整除出整数波特率。",
+          "startSec": 38.54,
+          "endSec": 42.72
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s5",
+      "start": 4088,
+      "durFrames": 962,
+      "narration": "assets/narration/stc89c52-uart/s5.mp3",
+      "subs": [
+        {
+          "text": "接下来配置三个寄存器。",
+          "startSec": 0.0,
+          "endSec": 3.1
+        },
+        {
+          "text": "TMOD 等于 0x20，",
+          "startSec": 3.35,
+          "endSec": 6.42
+        },
+        {
+          "text": "定时器 1 工作在模式 2。",
+          "startSec": 6.67,
+          "endSec": 9.64
+        },
+        {
+          "text": "TH1 和 TL1 都写 0xFA，",
+          "startSec": 9.89,
+          "endSec": 13.66
+        },
+        {
+          "text": "装进波特率初值。",
+          "startSec": 13.91,
+          "endSec": 16.17
+        },
+        {
+          "text": "SCON 等于 0x50，",
+          "startSec": 16.42,
+          "endSec": 19.51
+        },
+        {
+          "text": "选串口方式 1，",
+          "startSec": 19.76,
+          "endSec": 22.02
+        },
+        {
+          "text": "八位异步，允许接收。",
+          "startSec": 22.27,
+          "endSec": 24.89
+        },
+        {
+          "text": "最后 TR1 等于 1，",
+          "startSec": 25.14,
+          "endSec": 27.66
+        },
+        {
+          "text": "启动定时器 1，串口就跑起来了。",
+          "startSec": 27.91,
+          "endSec": 31.77
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s6",
+      "start": 5062,
+      "durFrames": 947,
+      "narration": "assets/narration/stc89c52-uart/s6.mp3",
+      "subs": [
+        {
+          "text": "发送一个字节很简单。",
+          "startSec": 0.0,
+          "endSec": 2.81
+        },
+        {
+          "text": "把数写进 SBUF，",
+          "startSec": 3.06,
+          "endSec": 5.77
+        },
+        {
+          "text": "硬件就开始一位一位往外发。",
+          "startSec": 6.02,
+          "endSec": 9.38
+        },
+        {
+          "text": "发完后 TI 自动置 1，",
+          "startSec": 9.63,
+          "endSec": 12.25
+        },
+        {
+          "text": "我们要负责把它清零。",
+          "startSec": 12.5,
+          "endSec": 15.28
+        },
+        {
+          "text": "写一个 sendByte 函数：",
+          "startSec": 15.53,
+          "endSec": 18.15
+        },
+        {
+          "text": "SBUF 等于 dat，",
+          "startSec": 18.4,
+          "endSec": 20.8
+        },
+        {
+          "text": "等待 TI 变 1，",
+          "startSec": 21.05,
+          "endSec": 23.11
+        },
+        {
+          "text": "TI 清零，结束。",
+          "startSec": 23.36,
+          "endSec": 25.66
+        },
+        {
+          "text": "以后所有打印输出，",
+          "startSec": 25.91,
+          "endSec": 28.53
+        },
+        {
+          "text": "底层都是这个函数。",
+          "startSec": 28.78,
+          "endSec": 31.32
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s7",
+      "start": 6021,
+      "durFrames": 936,
+      "narration": "assets/narration/stc89c52-uart/s7.mp3",
+      "subs": [
+        {
+          "text": "接收用中断做。",
+          "startSec": 0.0,
+          "endSec": 2.11
+        },
+        {
+          "text": "收到一个字节，RI 自动置 1，",
+          "startSec": 2.36,
+          "endSec": 5.79
+        },
+        {
+          "text": "同时触发串口中断。",
+          "startSec": 6.04,
+          "endSec": 8.78
+        },
+        {
+          "text": "中断号是 4，",
+          "startSec": 9.03,
+          "endSec": 10.9
+        },
+        {
+          "text": "上一讲背过的。",
+          "startSec": 11.15,
+          "endSec": 13.26
+        },
+        {
+          "text": "中断函数里做三件事：",
+          "startSec": 13.51,
+          "endSec": 16.35
+        },
+        {
+          "text": "读走 SBUF，",
+          "startSec": 16.6,
+          "endSec": 18.71
+        },
+        {
+          "text": "把 RI 清零，",
+          "startSec": 18.96,
+          "endSec": 20.9
+        },
+        {
+          "text": "再把读到的数存进变量。",
+          "startSec": 21.15,
+          "endSec": 24.08
+        },
+        {
+          "text": "注意 RI 必须软件清零，",
+          "startSec": 24.33,
+          "endSec": 27.31
+        },
+        {
+          "text": "不清零就不会收下一个字节。",
+          "startSec": 27.56,
+          "endSec": 31.01
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s8",
+      "start": 6969,
+      "durFrames": 878,
+      "narration": "assets/narration/stc89c52-uart/s8.mp3",
+      "subs": [
+        {
+          "text": "还要开中断。",
+          "startSec": 0.0,
+          "endSec": 1.94
+        },
+        {
+          "text": "EA 等于 1 开总闸，",
+          "startSec": 2.19,
+          "endSec": 4.43
+        },
+        {
+          "text": "ES 等于 1 开串口分闸，",
+          "startSec": 4.68,
+          "endSec": 7.65
+        },
+        {
+          "text": "SFR 一讲的口诀在这里兑现。",
+          "startSec": 7.9,
+          "endSec": 11.43
+        },
+        {
+          "text": "主循环里检查接收标志变量，",
+          "startSec": 11.68,
+          "endSec": 15.16
+        },
+        {
+          "text": "有新数据就调用 sendByte 原样发回。",
+          "startSec": 15.41,
+          "endSec": 19.39
+        },
+        {
+          "text": "这就是回显：",
+          "startSec": 19.64,
+          "endSec": 21.49
+        },
+        {
+          "text": "电脑发什么，单片机就回什么。",
+          "startSec": 21.74,
+          "endSec": 25.34
+        },
+        {
+          "text": "它是调试串口最常用的手段。",
+          "startSec": 25.59,
+          "endSec": 28.93
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s9",
+      "start": 7859,
+      "durFrames": 1038,
+      "narration": "assets/narration/stc89c52-uart/s9.mp3",
+      "subs": [
+        {
+          "text": "完整流程串一遍。",
+          "startSec": 0.0,
+          "endSec": 2.3
+        },
+        {
+          "text": "上电后初始化函数先跑：",
+          "startSec": 2.55,
+          "endSec": 5.67
+        },
+        {
+          "text": "配 TMOD、装初值、配 SCON、",
+          "startSec": 5.92,
+          "endSec": 9.86
+        },
+        {
+          "text": "开 TR1、开 EA 和 ES。",
+          "startSec": 10.11,
+          "endSec": 13.13
+        },
+        {
+          "text": "然后主循环待命。",
+          "startSec": 13.38,
+          "endSec": 15.81
+        },
+        {
+          "text": "电脑发一个字母 A，",
+          "startSec": 16.06,
+          "endSec": 18.36
+        },
+        {
+          "text": "CH340 翻译给 RXD，",
+          "startSec": 18.61,
+          "endSec": 21.92
+        },
+        {
+          "text": "硬件收完置 RI、进中断，",
+          "startSec": 22.17,
+          "endSec": 25.29
+        },
+        {
+          "text": "中断读走并保存，",
+          "startSec": 25.54,
+          "endSec": 27.94
+        },
+        {
+          "text": "主循环发现后把它发回去，",
+          "startSec": 28.19,
+          "endSec": 31.55
+        },
+        {
+          "text": "电脑屏幕上就出现了 A。",
+          "startSec": 31.8,
+          "endSec": 34.35
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s10",
+      "start": 8909,
+      "durFrames": 947,
+      "narration": "assets/narration/stc89c52-uart/s10.mp3",
+      "subs": [
+        {
+          "text": "现在用串口助手联调。",
+          "startSec": 0.0,
+          "endSec": 2.93
+        },
+        {
+          "text": "选对 COM 口，",
+          "startSec": 3.18,
+          "endSec": 5.12
+        },
+        {
+          "text": "波特率 9600，八位数据，无校验，",
+          "startSec": 5.37,
+          "endSec": 9.48
+        },
+        {
+          "text": "一位停止，",
+          "startSec": 9.73,
+          "endSec": 11.31
+        },
+        {
+          "text": "和代码配置完全一致。",
+          "startSec": 11.56,
+          "endSec": 14.37
+        },
+        {
+          "text": "打开串口，发送 41，",
+          "startSec": 14.62,
+          "endSec": 17.69
+        },
+        {
+          "text": "十六进制的字母 A，",
+          "startSec": 17.94,
+          "endSec": 20.03
+        },
+        {
+          "text": "接收区立刻显示 41。",
+          "startSec": 20.28,
+          "endSec": 23.33
+        },
+        {
+          "text": "改成文本模式发 A，",
+          "startSec": 23.58,
+          "endSec": 25.93
+        },
+        {
+          "text": "回显也是 A。",
+          "startSec": 26.18,
+          "endSec": 27.93
+        },
+        {
+          "text": "看到回显，实验就成功了。",
+          "startSec": 28.18,
+          "endSec": 31.32
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s11",
+      "start": 9868,
+      "durFrames": 956,
+      "narration": "assets/narration/stc89c52-uart/s11.mp3",
+      "subs": [
+        {
+          "text": "这一讲和 STM32 的 printf 实验是一对。",
+          "startSec": 0.0,
+          "endSec": 4.68
+        },
+        {
+          "text": "51 这边：寄存器直接配，",
+          "startSec": 4.93,
+          "endSec": 8.19
+        },
+        {
+          "text": "SBUF 收发一目了然；",
+          "startSec": 8.44,
+          "endSec": 11.56
+        },
+        {
+          "text": "STM32 那边：HAL 库封装好，",
+          "startSec": 11.81,
+          "endSec": 15.61
+        },
+        {
+          "text": "printf 一行输出。",
+          "startSec": 15.86,
+          "endSec": 18.02
+        },
+        {
+          "text": "底层完全一样，",
+          "startSec": 18.27,
+          "endSec": 20.43
+        },
+        {
+          "text": "都是按约定速率搬字节。",
+          "startSec": 20.68,
+          "endSec": 23.58
+        },
+        {
+          "text": "把 51 的波特率计算弄明白，",
+          "startSec": 23.83,
+          "endSec": 27.29
+        },
+        {
+          "text": "STM32 那些配置项你就都懂了。",
+          "startSec": 27.54,
+          "endSec": 31.54
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s12",
+      "start": 10836,
+      "durFrames": 1152,
+      "narration": "assets/narration/stc89c52-uart/s12.mp3",
+      "subs": [
+        {
+          "text": "小结一下。",
+          "startSec": 0.0,
+          "endSec": 1.63
+        },
+        {
+          "text": "硬件上，CH340 负责 USB 和串口互译；",
+          "startSec": 1.88,
+          "endSec": 7.11
+        },
+        {
+          "text": "配置上，TMOD 加 TH1 定波特率，",
+          "startSec": 7.36,
+          "endSec": 11.64
+        },
+        {
+          "text": "SCON 选方式，TR1 启动；",
+          "startSec": 11.89,
+          "endSec": 15.46
+        },
+        {
+          "text": "发送写 SBUF 等 TI，",
+          "startSec": 15.71,
+          "endSec": 18.78
+        },
+        {
+          "text": "接收进中断清 RI。",
+          "startSec": 19.03,
+          "endSec": 21.48
+        },
+        {
+          "text": "三个坑别踩：",
+          "startSec": 21.73,
+          "endSec": 23.68
+        },
+        {
+          "text": "波特率两边要一致，",
+          "startSec": 23.93,
+          "endSec": 26.35
+        },
+        {
+          "text": "TI 和 RI 要软件清零，",
+          "startSec": 26.6,
+          "endSec": 29.55
+        },
+        {
+          "text": "ES 和 EA 要都打开。",
+          "startSec": 29.8,
+          "endSec": 32.27
+        },
+        {
+          "text": "下一讲我们做 STM32 点灯。",
+          "startSec": 32.52,
+          "endSec": 36.12
+        },
+        {
+          "text": "我们下次见。",
+          "startSec": 36.37,
+          "endSec": 38.22
+        }
+      ],
+      "engine": "winrt"
+    }
+  ]
+}

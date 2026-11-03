@@ -1,0 +1,565 @@
+{
+  "fps": 30,
+  "total": 9714,
+  "scenes": [
+    {
+      "id": "s1",
+      "start": 0,
+      "durFrames": 692,
+      "narration": "assets/narration/toolchain-compare/s1.mp3",
+      "subs": [
+        {
+          "text": "大家好，我是曾镜源。",
+          "startSec": 0.0,
+          "endSec": 2.81
+        },
+        {
+          "text": "到这一讲为止，",
+          "startSec": 3.06,
+          "endSec": 5.0
+        },
+        {
+          "text": "我们已经在 MDK-ARM 里做了好几个实验。",
+          "startSec": 5.25,
+          "endSec": 10.05
+        },
+        {
+          "text": "但开发 STM32 的工具不止一个。",
+          "startSec": 10.3,
+          "endSec": 14.29
+        },
+        {
+          "text": "这一讲把三种主流工具链放在一起比，",
+          "startSec": 14.54,
+          "endSec": 18.81
+        },
+        {
+          "text": "帮你搞清楚它们各自适合谁。",
+          "startSec": 19.06,
+          "endSec": 22.56
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s2",
+      "start": 704,
+      "durFrames": 953,
+      "narration": "assets/narration/toolchain-compare/s2.mp3",
+      "subs": [
+        {
+          "text": "先数一数我们已经碰过的工具。",
+          "startSec": 0.0,
+          "endSec": 3.38
+        },
+        {
+          "text": "在 STC 阶段，我们用过两个组合：",
+          "startSec": 3.63,
+          "endSec": 7.81
+        },
+        {
+          "text": "STC-ISP 配 Keil，",
+          "startSec": 8.06,
+          "endSec": 10.89
+        },
+        {
+          "text": "STC-ISP 配 VS Code 加 PlatformIO。",
+          "startSec": 11.14,
+          "endSec": 15.75
+        },
+        {
+          "text": "进入 STM32 之后，",
+          "startSec": 16.0,
+          "endSec": 18.81
+        },
+        {
+          "text": "工程由 CubeMX 生成，",
+          "startSec": 19.06,
+          "endSec": 22.03
+        },
+        {
+          "text": "编译环境换成 MDK-ARM。",
+          "startSec": 22.28,
+          "endSec": 25.6
+        },
+        {
+          "text": "工具越来越多，",
+          "startSec": 25.85,
+          "endSec": 27.89
+        },
+        {
+          "text": "确实需要理一理它们的关系。",
+          "startSec": 28.14,
+          "endSec": 31.4
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s3",
+      "start": 1669,
+      "durFrames": 883,
+      "narration": "assets/narration/toolchain-compare/s3.mp3",
+      "subs": [
+        {
+          "text": "先看 MDK-ARM。",
+          "startSec": 0.0,
+          "endSec": 2.45
+        },
+        {
+          "text": "它是 ARM 官方的开发套件，",
+          "startSec": 2.7,
+          "endSec": 5.89
+        },
+        {
+          "text": "前身就是我们熟悉的 Keil。",
+          "startSec": 6.14,
+          "endSec": 9.04
+        },
+        {
+          "text": "编辑、编译、下载、调试，",
+          "startSec": 9.29,
+          "endSec": 12.61
+        },
+        {
+          "text": "全部集成在一个界面里。",
+          "startSec": 12.86,
+          "endSec": 15.71
+        },
+        {
+          "text": "它的强项是调试：",
+          "startSec": 15.96,
+          "endSec": 18.24
+        },
+        {
+          "text": "打断点、看变量、看寄存器都很直观。",
+          "startSec": 18.49,
+          "endSec": 22.79
+        },
+        {
+          "text": "国内教材和课程大多基于它，",
+          "startSec": 23.04,
+          "endSec": 26.52
+        },
+        {
+          "text": "学习资料最丰富。",
+          "startSec": 26.77,
+          "endSec": 29.1
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s4",
+      "start": 2564,
+      "durFrames": 851,
+      "narration": "assets/narration/toolchain-compare/s4.mp3",
+      "subs": [
+        {
+          "text": "再看 CMake 工具链。",
+          "startSec": 0.0,
+          "endSec": 2.5
+        },
+        {
+          "text": "它没有统一的大界面，",
+          "startSec": 2.75,
+          "endSec": 5.31
+        },
+        {
+          "text": "而是由一组命令行工具组成：",
+          "startSec": 5.56,
+          "endSec": 8.97
+        },
+        {
+          "text": "VS Code 负责编辑，",
+          "startSec": 9.22,
+          "endSec": 11.72
+        },
+        {
+          "text": "CMake 管理构建过程，",
+          "startSec": 11.97,
+          "endSec": 14.63
+        },
+        {
+          "text": "交叉编译器负责把代码变成固件。",
+          "startSec": 14.88,
+          "endSec": 18.82
+        },
+        {
+          "text": "它的强项是灵活和自动化，",
+          "startSec": 19.07,
+          "endSec": 22.21
+        },
+        {
+          "text": "一条命令完成编译，",
+          "startSec": 22.46,
+          "endSec": 24.93
+        },
+        {
+          "text": "还方便接入持续集成。",
+          "startSec": 25.18,
+          "endSec": 28.02
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s5",
+      "start": 3427,
+      "durFrames": 883,
+      "narration": "assets/narration/toolchain-compare/s5.mp3",
+      "subs": [
+        {
+          "text": "第三种是 STM32CubeIDE。",
+          "startSec": 0.0,
+          "endSec": 3.67
+        },
+        {
+          "text": "它是 ST 官方的免费集成环境，",
+          "startSec": 3.92,
+          "endSec": 7.57
+        },
+        {
+          "text": "基于 Eclipse 改造，",
+          "startSec": 7.82,
+          "endSec": 10.03
+        },
+        {
+          "text": "最大的特点是内置了 CubeMX。",
+          "startSec": 10.28,
+          "endSec": 13.71
+        },
+        {
+          "text": "配置外设、生成代码、编译调试，",
+          "startSec": 13.96,
+          "endSec": 17.73
+        },
+        {
+          "text": "在一个软件里全部完成。",
+          "startSec": 17.98,
+          "endSec": 21.0
+        },
+        {
+          "text": "缺点是界面比较重，",
+          "startSec": 21.25,
+          "endSec": 23.89
+        },
+        {
+          "text": "启动慢，",
+          "startSec": 24.14,
+          "endSec": 25.56
+        },
+        {
+          "text": "和传统教程的界面也不一样。",
+          "startSec": 25.81,
+          "endSec": 29.1
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s6",
+      "start": 4322,
+      "durFrames": 1009,
+      "narration": "assets/narration/toolchain-compare/s6.mp3",
+      "subs": [
+        {
+          "text": "放在一起比一比。",
+          "startSec": 0.0,
+          "endSec": 2.3
+        },
+        {
+          "text": "安装难度：MDK 中等，",
+          "startSec": 2.55,
+          "endSec": 5.48
+        },
+        {
+          "text": "CMake 需要装好几样，CubeIDE 一键装完。",
+          "startSec": 5.73,
+          "endSec": 10.48
+        },
+        {
+          "text": "上手速度：MDK 最快，",
+          "startSec": 10.73,
+          "endSec": 13.73
+        },
+        {
+          "text": "因为界面和教材一致。",
+          "startSec": 13.98,
+          "endSec": 16.74
+        },
+        {
+          "text": "调试体验：MDK 和 CubeIDE 都很直观，",
+          "startSec": 16.99,
+          "endSec": 21.48
+        },
+        {
+          "text": "CMake 依赖插件支持。",
+          "startSec": 21.73,
+          "endSec": 24.49
+        },
+        {
+          "text": "自动化与跨平台：CMake 遥遥领先。",
+          "startSec": 24.74,
+          "endSec": 28.77
+        },
+        {
+          "text": "费用：三者在学习阶段都能免费用。",
+          "startSec": 29.02,
+          "endSec": 33.27
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s7",
+      "start": 5343,
+      "durFrames": 850,
+      "narration": "assets/narration/toolchain-compare/s7.mp3",
+      "subs": [
+        {
+          "text": "那课程为什么主用 MDK-ARM？",
+          "startSec": 0.0,
+          "endSec": 3.6
+        },
+        {
+          "text": "第一，和教材、实验指导书一致，",
+          "startSec": 3.85,
+          "endSec": 7.76
+        },
+        {
+          "text": "你按图操作不会卡住。",
+          "startSec": 8.01,
+          "endSec": 10.92
+        },
+        {
+          "text": "第二，调试功能直观，",
+          "startSec": 11.17,
+          "endSec": 13.85
+        },
+        {
+          "text": "入门阶段看得到变量最重要。",
+          "startSec": 14.1,
+          "endSec": 17.44
+        },
+        {
+          "text": "第三，市面上资料最多，",
+          "startSec": 17.69,
+          "endSec": 20.69
+        },
+        {
+          "text": "遇到问题容易搜到答案。",
+          "startSec": 20.94,
+          "endSec": 23.82
+        },
+        {
+          "text": "所以教学阶段，它是稳妥的选择。",
+          "startSec": 24.07,
+          "endSec": 27.89
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s8",
+      "start": 6205,
+      "durFrames": 835,
+      "narration": "assets/narration/toolchain-compare/s8.mp3",
+      "subs": [
+        {
+          "text": "课程为什么还要讲 CMake？",
+          "startSec": 0.0,
+          "endSec": 3.19
+        },
+        {
+          "text": "因为真实项目越来越依赖它。",
+          "startSec": 3.44,
+          "endSec": 6.78
+        },
+        {
+          "text": "工程师在服务器上编译固件，",
+          "startSec": 7.03,
+          "endSec": 10.36
+        },
+        {
+          "text": "每天自动构建几十次，",
+          "startSec": 10.61,
+          "endSec": 13.35
+        },
+        {
+          "text": "这些只能靠命令行工具链。",
+          "startSec": 13.6,
+          "endSec": 16.82
+        },
+        {
+          "text": "你在课程里写过的构建脚本，",
+          "startSec": 17.07,
+          "endSec": 20.35
+        },
+        {
+          "text": "以后到了企业几乎原样能用。",
+          "startSec": 20.6,
+          "endSec": 23.87
+        },
+        {
+          "text": "这也是现代嵌入式的通行证。",
+          "startSec": 24.12,
+          "endSec": 27.45
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s9",
+      "start": 7052,
+      "durFrames": 830,
+      "narration": "assets/narration/toolchain-compare/s9.mp3",
+      "subs": [
+        {
+          "text": "STM32CubeIDE 什么时候用？",
+          "startSec": 0.0,
+          "endSec": 3.82
+        },
+        {
+          "text": "想做快速原型的时候。",
+          "startSec": 4.07,
+          "endSec": 6.8
+        },
+        {
+          "text": "配置外设到烧录一气呵成，",
+          "startSec": 7.05,
+          "endSec": 10.34
+        },
+        {
+          "text": "特别适合验证一个想法。",
+          "startSec": 10.59,
+          "endSec": 13.59
+        },
+        {
+          "text": "另外它对教学完全免费，",
+          "startSec": 13.84,
+          "endSec": 17.06
+        },
+        {
+          "text": "没有代码量限制，",
+          "startSec": 17.31,
+          "endSec": 19.68
+        },
+        {
+          "text": "实验室批量安装也很省事。",
+          "startSec": 19.93,
+          "endSec": 23.12
+        },
+        {
+          "text": "会介绍它，课程实验不强制使用。",
+          "startSec": 23.37,
+          "endSec": 27.31
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s10",
+      "start": 7894,
+      "durFrames": 937,
+      "narration": "assets/narration/toolchain-compare/s10.mp3",
+      "subs": [
+        {
+          "text": "给你一张场景选型表。",
+          "startSec": 0.0,
+          "endSec": 2.93
+        },
+        {
+          "text": "上课跟教材做实验，选 MDK-ARM。",
+          "startSec": 3.18,
+          "endSec": 7.47
+        },
+        {
+          "text": "想练现代工程流程，选 CMake。",
+          "startSec": 7.72,
+          "endSec": 11.37
+        },
+        {
+          "text": "快速验证一个新想法，选 CubeIDE。",
+          "startSec": 11.62,
+          "endSec": 15.73
+        },
+        {
+          "text": "参加电赛赶时间，选你最熟的。",
+          "startSec": 15.98,
+          "endSec": 19.84
+        },
+        {
+          "text": "企业项目多数是 CMake 加 CI，",
+          "startSec": 20.09,
+          "endSec": 23.45
+        },
+        {
+          "text": "或者厂商自己的工程体系。",
+          "startSec": 23.7,
+          "endSec": 26.94
+        },
+        {
+          "text": "工具没有高下，合适就是最好。",
+          "startSec": 27.19,
+          "endSec": 30.89
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s11",
+      "start": 8843,
+      "durFrames": 871,
+      "narration": "assets/narration/toolchain-compare/s11.mp3",
+      "subs": [
+        {
+          "text": "这一讲我们做了两件事。",
+          "startSec": 0.0,
+          "endSec": 2.74
+        },
+        {
+          "text": "把三种工具链的能力边界摆清楚，",
+          "startSec": 2.99,
+          "endSec": 6.92
+        },
+        {
+          "text": "给出不同场景下的选择建议。",
+          "startSec": 7.17,
+          "endSec": 10.63
+        },
+        {
+          "text": "课程的主线是 MDK-ARM 做实验，",
+          "startSec": 10.88,
+          "endSec": 14.62
+        },
+        {
+          "text": "CMake 做进阶练习，",
+          "startSec": 14.87,
+          "endSec": 17.37
+        },
+        {
+          "text": "CubeIDE 留作自助探索。",
+          "startSec": 17.62,
+          "endSec": 20.55
+        },
+        {
+          "text": "下一讲回到硬件，",
+          "startSec": 20.8,
+          "endSec": 23.15
+        },
+        {
+          "text": "讲一块单片机最小系统板。",
+          "startSec": 23.4,
+          "endSec": 26.81
+        },
+        {
+          "text": "谢谢大家。",
+          "startSec": 27.06,
+          "endSec": 28.69
+        }
+      ],
+      "engine": "winrt"
+    }
+  ]
+}

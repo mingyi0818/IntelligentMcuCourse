@@ -1,0 +1,40 @@
+{
+  "fps": 30,
+  "total": 869,
+  "scenes": [
+    {
+      "id": "s1",
+      "start": 0,
+      "durFrames": 869,
+      "narration": "assets/narration/avatar-lip-test/s1.mp3",
+      "subs": [
+        {
+          "text": "大家好，我是曾镜源，来自嘉应学院计算机学院。",
+          "startSec": 0.0,
+          "endSec": 5.3
+        },
+        {
+          "text": "现在进行照片口型同步测试。",
+          "startSec": 5.55,
+          "endSec": 9.18
+        },
+        {
+          "text": "画面中的嘴唇，会随着我的语音自动开合。",
+          "startSec": 9.43,
+          "endSec": 13.87
+        },
+        {
+          "text": "请注意观察张口的幅度、下颌的移动，以及停顿时的闭合状态。",
+          "startSec": 14.12,
+          "endSec": 20.48
+        },
+        {
+          "text": "如果这段画面看起来自然，我们就把照片头像，应用到后续的讲解视频里。",
+          "startSec": 20.73,
+          "endSec": 28.41
+        }
+      ],
+      "engine": "winrt"
+    }
+  ]
+}

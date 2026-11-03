@@ -1,0 +1,1008 @@
+{
+  "fps": 30,
+  "total": 18352,
+  "scenes": [
+    {
+      "id": "s1",
+      "start": 0,
+      "durFrames": 1498,
+      "narration": "assets/narration/theory-sfr/s1.mp3",
+      "subs": [
+        {
+          "text": "大家好，我是曾镜源。",
+          "startSec": 0.0,
+          "endSec": 2.81
+        },
+        {
+          "text": "上一讲我们打开了芯片的外壳，",
+          "startSec": 3.06,
+          "endSec": 6.51
+        },
+        {
+          "text": "看清了最小系统这副骨架。",
+          "startSec": 6.76,
+          "endSec": 9.91
+        },
+        {
+          "text": "这一讲，我们走进 STC89C52RC 的内部，",
+          "startSec": 10.16,
+          "endSec": 15.15
+        },
+        {
+          "text": "认识它真正的控制中心：",
+          "startSec": 15.4,
+          "endSec": 18.3
+        },
+        {
+          "text": "特殊功能寄存器，英文缩写 SFR。",
+          "startSec": 18.55,
+          "endSec": 22.61
+        },
+        {
+          "text": "你可以把它想象成一块操作面板，",
+          "startSec": 22.86,
+          "endSec": 26.99
+        },
+        {
+          "text": "上面布满了开关和旋钮。",
+          "startSec": 27.24,
+          "endSec": 30.26
+        },
+        {
+          "text": "想让灯亮、想定时、想串口通信，",
+          "startSec": 30.51,
+          "endSec": 34.57
+        },
+        {
+          "text": "本质上都是在拨这面板上的开关。",
+          "startSec": 34.82,
+          "endSec": 38.42
+        },
+        {
+          "text": "学完这一讲，",
+          "startSec": 38.67,
+          "endSec": 40.66
+        },
+        {
+          "text": "前面实验里出现过的 P1、TMOD、SCON，",
+          "startSec": 40.91,
+          "endSec": 45.78
+        },
+        {
+          "text": "这些神秘名字你都会彻底搞明白。",
+          "startSec": 46.03,
+          "endSec": 49.8
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s2",
+      "start": 1510,
+      "durFrames": 1287,
+      "narration": "assets/narration/theory-sfr/s2.mp3",
+      "subs": [
+        {
+          "text": "先说定义。",
+          "startSec": 0.0,
+          "endSec": 1.66
+        },
+        {
+          "text": "8051 把 256 字节的内部 RAM 分成两半：",
+          "startSec": 1.91,
+          "endSec": 7.21
+        },
+        {
+          "text": "低 128 字节是普通内存，放变量；",
+          "startSec": 7.46,
+          "endSec": 11.83
+        },
+        {
+          "text": "高 128 字节，也就是 0x80 到 0xFF，",
+          "startSec": 12.08,
+          "endSec": 17.38
+        },
+        {
+          "text": "这里住着特殊功能寄存器。",
+          "startSec": 17.63,
+          "endSec": 20.68
+        },
+        {
+          "text": "每一个寄存器都对应一个硬件部件：",
+          "startSec": 20.93,
+          "endSec": 24.77
+        },
+        {
+          "text": "P0 到 P3 对应四个 IO 口，",
+          "startSec": 25.02,
+          "endSec": 28.4
+        },
+        {
+          "text": "TMOD 和 TCON 对应定时器，",
+          "startSec": 28.65,
+          "endSec": 32.57
+        },
+        {
+          "text": "SCON 和 SBUF 对应串口。",
+          "startSec": 32.82,
+          "endSec": 36.73
+        },
+        {
+          "text": "所以说，配置寄存器，",
+          "startSec": 36.98,
+          "endSec": 39.71
+        },
+        {
+          "text": "就是在直接操控硬件。",
+          "startSec": 39.96,
+          "endSec": 42.65
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s3",
+      "start": 2809,
+      "durFrames": 1310,
+      "narration": "assets/narration/theory-sfr/s3.mp3",
+      "subs": [
+        {
+          "text": "我们把这块面板画成地图。",
+          "startSec": 0.0,
+          "endSec": 3.24
+        },
+        {
+          "text": "21 个常用寄存器散布在 0x80 到 0xFF。",
+          "startSec": 3.49,
+          "endSec": 8.87
+        },
+        {
+          "text": "注意两个规律。",
+          "startSec": 9.12,
+          "endSec": 11.11
+        },
+        {
+          "text": "第一，它们不是连续排队的，",
+          "startSec": 11.36,
+          "endSec": 14.53
+        },
+        {
+          "text": "很多地址是空的，",
+          "startSec": 14.78,
+          "endSec": 17.03
+        },
+        {
+          "text": "读空地址没有意义。",
+          "startSec": 17.28,
+          "endSec": 19.71
+        },
+        {
+          "text": "第二，地址能被 8 整除的寄存器，",
+          "startSec": 19.96,
+          "endSec": 23.7
+        },
+        {
+          "text": "是可位寻址的，",
+          "startSec": 23.95,
+          "endSec": 25.89
+        },
+        {
+          "text": "它的每一位都能单独控制。",
+          "startSec": 26.14,
+          "endSec": 29.19
+        },
+        {
+          "text": "比如 P1 的地址是 0x90，",
+          "startSec": 29.44,
+          "endSec": 32.85
+        },
+        {
+          "text": "90 能被 8 整除，",
+          "startSec": 33.1,
+          "endSec": 35.52
+        },
+        {
+          "text": "所以 P1 的 8 个引脚每一位都能单独开关。",
+          "startSec": 35.77,
+          "endSec": 40.26
+        },
+        {
+          "text": "这个特性后面会天天用到。",
+          "startSec": 40.51,
+          "endSec": 43.58
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s4",
+      "start": 4131,
+      "durFrames": 1397,
+      "narration": "assets/narration/theory-sfr/s4.mp3",
+      "subs": [
+        {
+          "text": "先认识最常用的一组：",
+          "startSec": 0.0,
+          "endSec": 2.69
+        },
+        {
+          "text": "四个 IO 口寄存器。",
+          "startSec": 2.94,
+          "endSec": 5.36
+        },
+        {
+          "text": "P0 在 0x80，P1 在 0x90，",
+          "startSec": 5.61,
+          "endSec": 9.84
+        },
+        {
+          "text": "P2 在 0xA0，P3 在 0xB0。",
+          "startSec": 10.09,
+          "endSec": 14.31
+        },
+        {
+          "text": "往 P1 这个寄存器里写 1，",
+          "startSec": 14.56,
+          "endSec": 17.68
+        },
+        {
+          "text": "P1.0 引脚就输出高电平；",
+          "startSec": 17.93,
+          "endSec": 21.36
+        },
+        {
+          "text": "写 0 就输出低电平。",
+          "startSec": 21.61,
+          "endSec": 24.25
+        },
+        {
+          "text": "反过来读这个寄存器，",
+          "startSec": 24.5,
+          "endSec": 27.29
+        },
+        {
+          "text": "就能知道引脚当前的电平。",
+          "startSec": 27.54,
+          "endSec": 30.68
+        },
+        {
+          "text": "还记得吗，实验板上的三个 LED，",
+          "startSec": 30.93,
+          "endSec": 34.31
+        },
+        {
+          "text": "接在 P3.5、P3.6、P3.7，",
+          "startSec": 34.56,
+          "endSec": 38.88
+        },
+        {
+          "text": "按键接在 P3.4。",
+          "startSec": 39.13,
+          "endSec": 41.75
+        },
+        {
+          "text": "本质上读写的就是 0xB0 这个寄存器。",
+          "startSec": 42.0,
+          "endSec": 46.46
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s5",
+      "start": 5540,
+      "durFrames": 1388,
+      "narration": "assets/narration/theory-sfr/s5.mp3",
+      "subs": [
+        {
+          "text": "写程序时我们从不写 0xB0 这种地址，",
+          "startSec": 0.0,
+          "endSec": 4.58
+        },
+        {
+          "text": "而是直接写 P3。",
+          "startSec": 4.83,
+          "endSec": 7.23
+        },
+        {
+          "text": "这靠的是 C51 的两个关键字。",
+          "startSec": 7.48,
+          "endSec": 10.82
+        },
+        {
+          "text": "第一个是 sfr，",
+          "startSec": 11.07,
+          "endSec": 13.3
+        },
+        {
+          "text": "用来声明一个 8 位寄存器。",
+          "startSec": 13.55,
+          "endSec": 16.72
+        },
+        {
+          "text": "比如 sfr P3 等于 0xB0，",
+          "startSec": 16.97,
+          "endSec": 20.76
+        },
+        {
+          "text": "意思是：给地址 0xB0 起名叫 P3。",
+          "startSec": 21.01,
+          "endSec": 25.21
+        },
+        {
+          "text": "第二个是 sbit，",
+          "startSec": 25.46,
+          "endSec": 27.33
+        },
+        {
+          "text": "用来声明寄存器里的某一位。",
+          "startSec": 27.58,
+          "endSec": 30.75
+        },
+        {
+          "text": "比如 sbit LED1 等于 P3 上标 5，",
+          "startSec": 31.0,
+          "endSec": 34.6
+        },
+        {
+          "text": "意思是 P3 的第 5 位，起名叫 LED1。",
+          "startSec": 34.85,
+          "endSec": 38.84
+        },
+        {
+          "text": "这些声明都写在头文件里，",
+          "startSec": 39.09,
+          "endSec": 42.3
+        },
+        {
+          "text": "我们包含 reg51.h 就能直接用。",
+          "startSec": 42.55,
+          "endSec": 46.18
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s6",
+      "start": 6940,
+      "durFrames": 1416,
+      "narration": "assets/narration/theory-sfr/s6.mp3",
+      "subs": [
+        {
+          "text": "位寻址到底香在哪？看个对比。",
+          "startSec": 0.0,
+          "endSec": 4.13
+        },
+        {
+          "text": "第一种写法：P3 等于 0xDF。",
+          "startSec": 4.38,
+          "endSec": 8.17
+        },
+        {
+          "text": "0DF 换成二进制，",
+          "startSec": 8.42,
+          "endSec": 11.01
+        },
+        {
+          "text": "是除了第 5 位为 0，其余全为 1。",
+          "startSec": 11.26,
+          "endSec": 14.89
+        },
+        {
+          "text": "想让一个灯灭，",
+          "startSec": 15.14,
+          "endSec": 17.2
+        },
+        {
+          "text": "却要把其他 7 位的状态都算进去，",
+          "startSec": 17.45,
+          "endSec": 21.34
+        },
+        {
+          "text": "一不留神就把别的引脚改乱了。",
+          "startSec": 21.59,
+          "endSec": 25.12
+        },
+        {
+          "text": "第二种写法：LED1 等于 0。",
+          "startSec": 25.37,
+          "endSec": 28.51
+        },
+        {
+          "text": "一行代码，只动 P3.5 这一位，",
+          "startSec": 28.76,
+          "endSec": 32.46
+        },
+        {
+          "text": "其他引脚纹丝不动。",
+          "startSec": 32.71,
+          "endSec": 35.23
+        },
+        {
+          "text": "这就是为什么课程代码里到处是 sbit。",
+          "startSec": 35.48,
+          "endSec": 39.58
+        },
+        {
+          "text": "记住口诀：",
+          "startSec": 39.83,
+          "endSec": 41.46
+        },
+        {
+          "text": "整体写字节用 sfr，",
+          "startSec": 41.71,
+          "endSec": 44.54
+        },
+        {
+          "text": "单独控一位用 sbit。",
+          "startSec": 44.79,
+          "endSec": 47.15
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s7",
+      "start": 8368,
+      "durFrames": 1479,
+      "narration": "assets/narration/theory-sfr/s7.mp3",
+      "subs": [
+        {
+          "text": "接下来是定时器家族。",
+          "startSec": 0.0,
+          "endSec": 2.88
+        },
+        {
+          "text": "TMOD 是工作方式寄存器，",
+          "startSec": 3.13,
+          "endSec": 6.44
+        },
+        {
+          "text": "用来选模式：",
+          "startSec": 6.69,
+          "endSec": 8.68
+        },
+        {
+          "text": "模式 1 是 16 位定时，最常用。",
+          "startSec": 8.93,
+          "endSec": 12.53
+        },
+        {
+          "text": "TCON 是控制寄存器，",
+          "startSec": 12.78,
+          "endSec": 15.81
+        },
+        {
+          "text": "里面最重要的两位是 TR0 和 TR1，",
+          "startSec": 16.06,
+          "endSec": 20.55
+        },
+        {
+          "text": "相当于定时器的启动开关，",
+          "startSec": 20.8,
+          "endSec": 24.01
+        },
+        {
+          "text": "写 1 启动，写 0 停下。",
+          "startSec": 24.26,
+          "endSec": 26.97
+        },
+        {
+          "text": "TCON 里还有 TF0，",
+          "startSec": 27.22,
+          "endSec": 30.42
+        },
+        {
+          "text": "这是溢出标志：",
+          "startSec": 30.67,
+          "endSec": 32.66
+        },
+        {
+          "text": "计满溢出时硬件自动置 1，",
+          "startSec": 32.91,
+          "endSec": 36.05
+        },
+        {
+          "text": "同时触发中断。",
+          "startSec": 36.3,
+          "endSec": 38.49
+        },
+        {
+          "text": "定时器实验里我们配 TMOD 等于 0x01，",
+          "startSec": 38.74,
+          "endSec": 43.68
+        },
+        {
+          "text": "再让 TR0 等于 1，",
+          "startSec": 43.93,
+          "endSec": 46.62
+        },
+        {
+          "text": "做的就是这两件事。",
+          "startSec": 46.87,
+          "endSec": 49.34
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s8",
+      "start": 9859,
+      "durFrames": 1450,
+      "narration": "assets/narration/theory-sfr/s8.mp3",
+      "subs": [
+        {
+          "text": "串口家族有三位成员。",
+          "startSec": 0.0,
+          "endSec": 2.9
+        },
+        {
+          "text": "SBUF 是收发缓冲区，",
+          "startSec": 3.15,
+          "endSec": 6.39
+        },
+        {
+          "text": "它很神奇：两个物理独立的寄存器，",
+          "startSec": 6.64,
+          "endSec": 10.53
+        },
+        {
+          "text": "共用同一个地址。",
+          "startSec": 10.78,
+          "endSec": 13.09
+        },
+        {
+          "text": "写 SBUF 就是发送，",
+          "startSec": 13.34,
+          "endSec": 16.29
+        },
+        {
+          "text": "读 SBUF 就是接收。",
+          "startSec": 16.54,
+          "endSec": 19.39
+        },
+        {
+          "text": "SCON 是串口控制寄存器，",
+          "startSec": 19.64,
+          "endSec": 23.2
+        },
+        {
+          "text": "配置工作方式和是否允许接收。",
+          "startSec": 23.45,
+          "endSec": 27.05
+        },
+        {
+          "text": "还有一位特殊的 ES，",
+          "startSec": 27.3,
+          "endSec": 29.7
+        },
+        {
+          "text": "住在 IE 寄存器里。",
+          "startSec": 29.95,
+          "endSec": 32.2
+        },
+        {
+          "text": "EA 是总中断开关，",
+          "startSec": 32.45,
+          "endSec": 34.8
+        },
+        {
+          "text": "相当于全楼的总闸；",
+          "startSec": 35.05,
+          "endSec": 37.69
+        },
+        {
+          "text": "ES 是串口中断分开关，",
+          "startSec": 37.94,
+          "endSec": 40.92
+        },
+        {
+          "text": "相当于串口这层的电闸。",
+          "startSec": 41.17,
+          "endSec": 44.12
+        },
+        {
+          "text": "两个开关都合上，串口中断才通。",
+          "startSec": 44.37,
+          "endSec": 48.33
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s9",
+      "start": 11321,
+      "durFrames": 1354,
+      "narration": "assets/narration/theory-sfr/s9.mp3",
+      "subs": [
+        {
+          "text": "既然提到了 IE，",
+          "startSec": 0.0,
+          "endSec": 1.9
+        },
+        {
+          "text": "就把中断系统一次说清。",
+          "startSec": 2.15,
+          "endSec": 5.22
+        },
+        {
+          "text": "IE 是中断允许寄存器，",
+          "startSec": 5.47,
+          "endSec": 8.32
+        },
+        {
+          "text": "里面有总开关 EA，",
+          "startSec": 8.57,
+          "endSec": 10.9
+        },
+        {
+          "text": "还有五个分开关，",
+          "startSec": 11.15,
+          "endSec": 13.53
+        },
+        {
+          "text": "分别对应外部中断 0、定时器 0，",
+          "startSec": 13.78,
+          "endSec": 17.55
+        },
+        {
+          "text": "外部中断 1、定时器 1 和串口。",
+          "startSec": 17.8,
+          "endSec": 21.44
+        },
+        {
+          "text": "IP 是中断优先级寄存器，",
+          "startSec": 21.69,
+          "endSec": 24.89
+        },
+        {
+          "text": "把某一位置 1，",
+          "startSec": 25.14,
+          "endSec": 27.1
+        },
+        {
+          "text": "对应中断就升为高优先级，",
+          "startSec": 27.35,
+          "endSec": 30.52
+        },
+        {
+          "text": "可以打断低优先级的中断。",
+          "startSec": 30.77,
+          "endSec": 33.84
+        },
+        {
+          "text": "注意，芯片复位后 IE 全是 0，",
+          "startSec": 34.09,
+          "endSec": 37.62
+        },
+        {
+          "text": "所有中断默认都是关的。",
+          "startSec": 37.87,
+          "endSec": 40.75
+        },
+        {
+          "text": "想用哪个，就得自己开总闸和分闸。",
+          "startSec": 41.0,
+          "endSec": 45.06
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s10",
+      "start": 12687,
+      "durFrames": 1341,
+      "narration": "assets/narration/theory-sfr/s10.mp3",
+      "subs": [
+        {
+          "text": "寄存器配好了，",
+          "startSec": 0.0,
+          "endSec": 2.14
+        },
+        {
+          "text": "但什么时候读、什么时候写有讲究。",
+          "startSec": 2.39,
+          "endSec": 6.42
+        },
+        {
+          "text": "写控制类寄存器，",
+          "startSec": 6.67,
+          "endSec": 9.09
+        },
+        {
+          "text": "比如 TMOD、SCON，",
+          "startSec": 9.34,
+          "endSec": 12.32
+        },
+        {
+          "text": "一般在初始化函数里一次配好。",
+          "startSec": 12.57,
+          "endSec": 16.36
+        },
+        {
+          "text": "写数据类寄存器，比如 SBUF，",
+          "startSec": 16.61,
+          "endSec": 20.52
+        },
+        {
+          "text": "是在主循环里反复读写。",
+          "startSec": 20.77,
+          "endSec": 23.8
+        },
+        {
+          "text": "而读状态类寄存器，",
+          "startSec": 24.05,
+          "endSec": 26.66
+        },
+        {
+          "text": "比如 TCON 里的 TF0，",
+          "startSec": 26.91,
+          "endSec": 30.13
+        },
+        {
+          "text": "通常是硬件写、软件读。",
+          "startSec": 30.38,
+          "endSec": 33.62
+        },
+        {
+          "text": "记住这个三分法：",
+          "startSec": 33.87,
+          "endSec": 36.1
+        },
+        {
+          "text": "控制的一次配好，",
+          "startSec": 36.35,
+          "endSec": 38.61
+        },
+        {
+          "text": "数据的循环读写，",
+          "startSec": 38.86,
+          "endSec": 41.16
+        },
+        {
+          "text": "状态的硬件置位、软件确认。",
+          "startSec": 41.41,
+          "endSec": 44.67
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s11",
+      "start": 14040,
+      "durFrames": 1547,
+      "narration": "assets/narration/theory-sfr/s11.mp3",
+      "subs": [
+        {
+          "text": "最后对比一下两块板子。",
+          "startSec": 0.0,
+          "endSec": 3.0
+        },
+        {
+          "text": "STC89C52RC 的 SFR 是直接内存映射：",
+          "startSec": 3.25,
+          "endSec": 8.53
+        },
+        {
+          "text": "寄存器地址就在 0x80 到 0xFF，",
+          "startSec": 8.78,
+          "endSec": 13.17
+        },
+        {
+          "text": "sbit 一写就能单点控制，简单粗暴。",
+          "startSec": 13.42,
+          "endSec": 17.41
+        },
+        {
+          "text": "STM32F407 则把所有外设寄存器，",
+          "startSec": 17.66,
+          "endSec": 22.53
+        },
+        {
+          "text": "映射到一张 4G 的统一地址表里，",
+          "startSec": 22.78,
+          "endSec": 26.33
+        },
+        {
+          "text": "每个外设占一段。",
+          "startSec": 26.58,
+          "endSec": 28.74
+        },
+        {
+          "text": "配置要靠 HAL 库的函数和结构体，",
+          "startSec": 28.99,
+          "endSec": 32.69
+        },
+        {
+          "text": "比如 HAL_GPIO_WritePin。",
+          "startSec": 32.94,
+          "endSec": 37.26
+        },
+        {
+          "text": "本质完全一样，",
+          "startSec": 37.51,
+          "endSec": 39.64
+        },
+        {
+          "text": "都是往特定地址写特定的值。",
+          "startSec": 39.89,
+          "endSec": 43.3
+        },
+        {
+          "text": "差别只是：",
+          "startSec": 43.55,
+          "endSec": 45.16
+        },
+        {
+          "text": "51 裸着开面板，",
+          "startSec": 45.41,
+          "endSec": 47.98
+        },
+        {
+          "text": "STM32 由 HAL 库帮你开。",
+          "startSec": 48.23,
+          "endSec": 51.47
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s12",
+      "start": 15599,
+      "durFrames": 1307,
+      "narration": "assets/narration/theory-sfr/s12.mp3",
+      "subs": [
+        {
+          "text": "这一讲的坑主要有四个。",
+          "startSec": 0.0,
+          "endSec": 2.71
+        },
+        {
+          "text": "第一，忘了写 EA 等于 1，",
+          "startSec": 2.96,
+          "endSec": 5.91
+        },
+        {
+          "text": "中断永远不进来。",
+          "startSec": 6.16,
+          "endSec": 8.54
+        },
+        {
+          "text": "查半天程序，其实总闸没开。",
+          "startSec": 8.79,
+          "endSec": 12.37
+        },
+        {
+          "text": "第二，位寻址判断错：",
+          "startSec": 12.62,
+          "endSec": 15.47
+        },
+        {
+          "text": "地址不能被 8 整除的寄存器，",
+          "startSec": 15.72,
+          "endSec": 18.96
+        },
+        {
+          "text": "不能用 sbit。",
+          "startSec": 19.21,
+          "endSec": 20.87
+        },
+        {
+          "text": "第三，直接给 P0 写值却没接上拉电阻，",
+          "startSec": 21.12,
+          "endSec": 25.68
+        },
+        {
+          "text": "P0 是开漏输出，",
+          "startSec": 25.93,
+          "endSec": 28.26
+        },
+        {
+          "text": "外部必须加上拉才能输出高电平。",
+          "startSec": 28.51,
+          "endSec": 32.42
+        },
+        {
+          "text": "第四，读引脚和读锁存器混淆：",
+          "startSec": 32.67,
+          "endSec": 36.48
+        },
+        {
+          "text": "读外部输入前要先往引脚写 1，",
+          "startSec": 36.73,
+          "endSec": 40.45
+        },
+        {
+          "text": "这是准双向口的规矩。",
+          "startSec": 40.7,
+          "endSec": 43.46
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s13",
+      "start": 16918,
+      "durFrames": 1434,
+      "narration": "assets/narration/theory-sfr/s13.mp3",
+      "subs": [
+        {
+          "text": "小结一下。",
+          "startSec": 0.0,
+          "endSec": 1.63
+        },
+        {
+          "text": "第一，SFR 住在 0x80 到 0xFF，",
+          "startSec": 1.88,
+          "endSec": 6.56
+        },
+        {
+          "text": "是硬件的控制面板，",
+          "startSec": 6.81,
+          "endSec": 9.31
+        },
+        {
+          "text": "配置寄存器就是配置硬件。",
+          "startSec": 9.56,
+          "endSec": 12.7
+        },
+        {
+          "text": "第二，sfr 声明整字节，",
+          "startSec": 12.95,
+          "endSec": 16.34
+        },
+        {
+          "text": "sbit 声明单一位，",
+          "startSec": 16.59,
+          "endSec": 19.03
+        },
+        {
+          "text": "地址能被 8 整除的才可位寻址。",
+          "startSec": 19.28,
+          "endSec": 22.88
+        },
+        {
+          "text": "第三，四大寄存器家族：",
+          "startSec": 23.13,
+          "endSec": 26.16
+        },
+        {
+          "text": "P 口管 IO，",
+          "startSec": 26.41,
+          "endSec": 27.97
+        },
+        {
+          "text": "TMOD 加 TCON 管定时器，",
+          "startSec": 28.22,
+          "endSec": 31.91
+        },
+        {
+          "text": "SBUF 加 SCON 管串口，",
+          "startSec": 32.16,
+          "endSec": 35.84
+        },
+        {
+          "text": "IE 加 IP 管中断。",
+          "startSec": 36.09,
+          "endSec": 38.41
+        },
+        {
+          "text": "下一讲我们讲 C51 编程语言，",
+          "startSec": 38.66,
+          "endSec": 42.26
+        },
+        {
+          "text": "把这些寄存器真正用起来。",
+          "startSec": 42.51,
+          "endSec": 45.71
+        },
+        {
+          "text": "我们下次见。",
+          "startSec": 45.96,
+          "endSec": 47.8
+        }
+      ],
+      "engine": "winrt"
+    }
+  ]
+}

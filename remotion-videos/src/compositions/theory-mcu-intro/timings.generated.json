@@ -1,0 +1,476 @@
+{
+  "fps": 30,
+  "total": 9417,
+  "scenes": [
+    {
+      "id": "s1",
+      "start": 0,
+      "durFrames": 760,
+      "narration": "assets/narration/theory-mcu-intro/s1.mp3",
+      "subs": [
+        {
+          "text": "大家好，我是嘉应学院计算机学院的曾镜源。",
+          "startSec": 0.0,
+          "endSec": 4.87
+        },
+        {
+          "text": "从今天起，我们系统学习单片机原理及应用。",
+          "startSec": 5.12,
+          "endSec": 10.04
+        },
+        {
+          "text": "这一讲先回答一个根本问题，",
+          "startSec": 10.29,
+          "endSec": 13.72
+        },
+        {
+          "text": "单片机到底是什么。",
+          "startSec": 13.97,
+          "endSec": 16.45
+        },
+        {
+          "text": "我会从你身边的东西讲起，",
+          "startSec": 16.7,
+          "endSec": 19.89
+        },
+        {
+          "text": "再把它和你们学过的计算机组原理连起来。",
+          "startSec": 20.14,
+          "endSec": 24.82
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s2",
+      "start": 772,
+      "durFrames": 933,
+      "narration": "assets/narration/theory-mcu-intro/s2.mp3",
+      "subs": [
+        {
+          "text": "先看看单片机藏在哪里。",
+          "startSec": 0.0,
+          "endSec": 3.12
+        },
+        {
+          "text": "家里的电饭煲、洗衣机、空调遥控器，",
+          "startSec": 3.37,
+          "endSec": 7.62
+        },
+        {
+          "text": "里面都有一颗单片机在干活。",
+          "startSec": 7.87,
+          "endSec": 11.2
+        },
+        {
+          "text": "汽车的发动机控制、安全气囊、车窗升降，",
+          "startSec": 11.45,
+          "endSec": 16.21
+        },
+        {
+          "text": "一辆车里可能有几十颗。",
+          "startSec": 16.46,
+          "endSec": 19.38
+        },
+        {
+          "text": "还有电子手表、玩具、共享单车的锁。",
+          "startSec": 19.63,
+          "endSec": 23.91
+        },
+        {
+          "text": "可以说，凡是需要自动控制的电器，",
+          "startSec": 24.16,
+          "endSec": 28.04
+        },
+        {
+          "text": "几乎都有单片机。",
+          "startSec": 28.29,
+          "endSec": 30.69
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s3",
+      "start": 1717,
+      "durFrames": 868,
+      "narration": "assets/narration/theory-mcu-intro/s3.mp3",
+      "subs": [
+        {
+          "text": "那单片机和我们用的电脑有什么区别呢。",
+          "startSec": 0.0,
+          "endSec": 4.1
+        },
+        {
+          "text": "电脑是通用计算机，什么都能干。",
+          "startSec": 4.35,
+          "endSec": 8.1
+        },
+        {
+          "text": "它有强大的处理器、大内存、硬盘和操作系统。",
+          "startSec": 8.35,
+          "endSec": 13.65
+        },
+        {
+          "text": "单片机是专用计算机，",
+          "startSec": 13.9,
+          "endSec": 16.73
+        },
+        {
+          "text": "为某一个具体任务设计，",
+          "startSec": 16.98,
+          "endSec": 19.82
+        },
+        {
+          "text": "只要成本够低、够可靠就行。",
+          "startSec": 20.07,
+          "endSec": 23.38
+        },
+        {
+          "text": "电脑追求性能，单片机追求性价比和功耗。",
+          "startSec": 23.63,
+          "endSec": 28.48
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s4",
+      "start": 2597,
+      "durFrames": 1051,
+      "narration": "assets/narration/theory-mcu-intro/s4.mp3",
+      "subs": [
+        {
+          "text": "单片机这个词本身很有意思。",
+          "startSec": 0.0,
+          "endSec": 3.36
+        },
+        {
+          "text": "所谓单片，就是把一整套计算机系统，",
+          "startSec": 3.61,
+          "endSec": 7.76
+        },
+        {
+          "text": "中央处理器、内存、存储器、输入输出接口，",
+          "startSec": 8.01,
+          "endSec": 13.03
+        },
+        {
+          "text": "全部集成在这一小片芯片里。",
+          "startSec": 13.28,
+          "endSec": 16.69
+        },
+        {
+          "text": "你们在组成原理课上学过冯诺依曼结构，",
+          "startSec": 16.94,
+          "endSec": 21.45
+        },
+        {
+          "text": "运算器、控制器、存储器、输入输出设备，",
+          "startSec": 21.7,
+          "endSec": 26.4
+        },
+        {
+          "text": "单片机就是把这些全装进一个芯片。",
+          "startSec": 26.65,
+          "endSec": 30.85
+        },
+        {
+          "text": "所以它才叫单片微型计算机。",
+          "startSec": 31.1,
+          "endSec": 34.68
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s5",
+      "start": 3660,
+      "durFrames": 1130,
+      "narration": "assets/narration/theory-mcu-intro/s5.mp3",
+      "subs": [
+        {
+          "text": "从历史看，单片机有两条主要家族。",
+          "startSec": 0.0,
+          "endSec": 4.18
+        },
+        {
+          "text": "第一条是上世纪八十年代英特尔推出的MCS51，",
+          "startSec": 4.43,
+          "endSec": 9.92
+        },
+        {
+          "text": "也叫8051内核，八位机。",
+          "startSec": 10.17,
+          "endSec": 13.84
+        },
+        {
+          "text": "它结构简单，资料丰富，最适合入门。",
+          "startSec": 14.09,
+          "endSec": 18.22
+        },
+        {
+          "text": "我们课程用的STC89C52RC就属于这一族。",
+          "startSec": 18.47,
+          "endSec": 23.9
+        },
+        {
+          "text": "第二条是ARM公司的CortexM内核，",
+          "startSec": 24.15,
+          "endSec": 28.03
+        },
+        {
+          "text": "三十二位机，性能强得多。",
+          "startSec": 28.28,
+          "endSec": 31.45
+        },
+        {
+          "text": "课程用的STM32F407ZGT6属于这一族。",
+          "startSec": 31.7,
+          "endSec": 37.25
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s6",
+      "start": 4802,
+      "durFrames": 1096,
+      "narration": "assets/narration/theory-mcu-intro/s6.mp3",
+      "subs": [
+        {
+          "text": "我们来看两款芯片的具体参数。",
+          "startSec": 0.0,
+          "endSec": 3.55
+        },
+        {
+          "text": "STC89C52RC，八位，十一兆赫兹主频，",
+          "startSec": 3.8,
+          "endSec": 8.94
+        },
+        {
+          "text": "四KB闪存，五百一十二字节内存，",
+          "startSec": 9.19,
+          "endSec": 13.22
+        },
+        {
+          "text": "三十二个输入输出引脚。",
+          "startSec": 13.47,
+          "endSec": 16.42
+        },
+        {
+          "text": "资源很少，但点个灯、读个按键足够了。",
+          "startSec": 16.67,
+          "endSec": 20.9
+        },
+        {
+          "text": "STM32F407ZGT6，三十二位，",
+          "startSec": 21.15,
+          "endSec": 25.87
+        },
+        {
+          "text": "一百六十八兆赫兹，一兆闪存，",
+          "startSec": 26.12,
+          "endSec": 29.56
+        },
+        {
+          "text": "性能是前者的几十倍。",
+          "startSec": 29.81,
+          "endSec": 32.57
+        },
+        {
+          "text": "这就是八位与三十二位的差距。",
+          "startSec": 32.82,
+          "endSec": 36.2
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s7",
+      "start": 5910,
+      "durFrames": 1063,
+      "narration": "assets/narration/theory-mcu-intro/s7.mp3",
+      "subs": [
+        {
+          "text": "本课程的学习路线分三块。",
+          "startSec": 0.0,
+          "endSec": 3.22
+        },
+        {
+          "text": "第一块是理论基础，四讲，",
+          "startSec": 3.47,
+          "endSec": 6.73
+        },
+        {
+          "text": "包括单片机结构、最小系统电路、",
+          "startSec": 6.98,
+          "endSec": 10.82
+        },
+        {
+          "text": "特殊功能寄存器和C51编程。",
+          "startSec": 11.07,
+          "endSec": 14.72
+        },
+        {
+          "text": "第二块是实验，十二讲，",
+          "startSec": 14.97,
+          "endSec": 18.04
+        },
+        {
+          "text": "覆盖三种开发工具链和两款开发板。",
+          "startSec": 18.29,
+          "endSec": 22.44
+        },
+        {
+          "text": "第三块是工程应用案例，四讲，",
+          "startSec": 22.69,
+          "endSec": 26.36
+        },
+        {
+          "text": "把学到的知识串联成真实项目。",
+          "startSec": 26.61,
+          "endSec": 30.17
+        },
+        {
+          "text": "学完这二十讲，你就能独立做单片机项目。",
+          "startSec": 30.42,
+          "endSec": 35.1
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s8",
+      "start": 6985,
+      "durFrames": 956,
+      "narration": "assets/narration/theory-mcu-intro/s8.mp3",
+      "subs": [
+        {
+          "text": "学习单片机要准备三样东西。",
+          "startSec": 0.0,
+          "endSec": 3.43
+        },
+        {
+          "text": "第一是硬件，一块开发板和一根数据线，",
+          "startSec": 3.68,
+          "endSec": 8.24
+        },
+        {
+          "text": "课程指定这两款开发板。",
+          "startSec": 8.49,
+          "endSec": 11.56
+        },
+        {
+          "text": "第二是软件，编译工具和下载工具，",
+          "startSec": 11.81,
+          "endSec": 15.85
+        },
+        {
+          "text": "我们会在后面的实验里逐一安装。",
+          "startSec": 16.1,
+          "endSec": 19.74
+        },
+        {
+          "text": "第三是基础，C语言必须熟练，",
+          "startSec": 19.99,
+          "endSec": 23.67
+        },
+        {
+          "text": "特别是指针、位运算和结构体。",
+          "startSec": 23.92,
+          "endSec": 27.59
+        },
+        {
+          "text": "你们已经学过，正好派上用场。",
+          "startSec": 27.84,
+          "endSec": 31.44
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s9",
+      "start": 7953,
+      "durFrames": 803,
+      "narration": "assets/narration/theory-mcu-intro/s9.mp3",
+      "subs": [
+        {
+          "text": "最后说说学习方法。",
+          "startSec": 0.0,
+          "endSec": 2.62
+        },
+        {
+          "text": "单片机是动手的学科，光看视频学不会。",
+          "startSec": 2.87,
+          "endSec": 7.35
+        },
+        {
+          "text": "建议每看一讲，就跟着做一遍实验。",
+          "startSec": 7.6,
+          "endSec": 11.52
+        },
+        {
+          "text": "遇到灯不亮、程序下不进去，",
+          "startSec": 11.77,
+          "endSec": 15.17
+        },
+        {
+          "text": "不要慌，排查问题正是学习的过程。",
+          "startSec": 15.42,
+          "endSec": 19.38
+        },
+        {
+          "text": "把每次的现象和解决方法记下来，",
+          "startSec": 19.63,
+          "endSec": 23.5
+        },
+        {
+          "text": "这就是你的经验积累。",
+          "startSec": 23.75,
+          "endSec": 26.32
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s10",
+      "start": 8768,
+      "durFrames": 649,
+      "narration": "assets/narration/theory-mcu-intro/s10.mp3",
+      "subs": [
+        {
+          "text": "这一讲我们知道了单片机的定义、",
+          "startSec": 0.0,
+          "endSec": 3.34
+        },
+        {
+          "text": "它和电脑的区别、两大内核家族，",
+          "startSec": 3.59,
+          "endSec": 7.33
+        },
+        {
+          "text": "以及课程的整体路线。",
+          "startSec": 7.58,
+          "endSec": 10.32
+        },
+        {
+          "text": "下一讲我们讲最小系统电路，",
+          "startSec": 10.57,
+          "endSec": 14.05
+        },
+        {
+          "text": "看看让一颗芯片跑起来，最少需要什么。",
+          "startSec": 14.3,
+          "endSec": 18.78
+        },
+        {
+          "text": "我们下一讲见。",
+          "startSec": 19.03,
+          "endSec": 21.12
+        }
+      ],
+      "engine": "winrt"
+    }
+  ]
+}

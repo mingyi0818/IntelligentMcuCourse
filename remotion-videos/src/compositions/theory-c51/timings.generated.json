@@ -1,0 +1,706 @@
+{
+  "fps": 30,
+  "total": 12172,
+  "scenes": [
+    {
+      "id": "s1",
+      "start": 0,
+      "durFrames": 953,
+      "narration": "assets/narration/theory-c51/s1.mp3",
+      "subs": [
+        {
+          "text": "大家好，我是曾镜源。",
+          "startSec": 0.0,
+          "endSec": 2.81
+        },
+        {
+          "text": "上一讲我们认识了 SFR 这块开关面板，",
+          "startSec": 3.06,
+          "endSec": 7.64
+        },
+        {
+          "text": "这一讲来学拨开关的工具：",
+          "startSec": 7.89,
+          "endSec": 10.96
+        },
+        {
+          "text": "C51 编程语言。",
+          "startSec": 11.21,
+          "endSec": 13.54
+        },
+        {
+          "text": "它是标准 C 语言的 51 特化版，",
+          "startSec": 13.79,
+          "endSec": 17.66
+        },
+        {
+          "text": "语法九成相同，",
+          "startSec": 17.91,
+          "endSec": 20.09
+        },
+        {
+          "text": "但多了几样为单片机而生的东西。",
+          "startSec": 20.34,
+          "endSec": 24.01
+        },
+        {
+          "text": "学完这一讲，",
+          "startSec": 24.26,
+          "endSec": 26.25
+        },
+        {
+          "text": "你就能看懂并写出课程里所有的 51 程序。",
+          "startSec": 26.5,
+          "endSec": 31.42
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s2",
+      "start": 965,
+      "durFrames": 1225,
+      "narration": "assets/narration/theory-c51/s2.mp3",
+      "subs": [
+        {
+          "text": "先说 C51 和标准 C 的关系。",
+          "startSec": 0.0,
+          "endSec": 3.43
+        },
+        {
+          "text": "你学过的变量、if、for、函数，",
+          "startSec": 3.68,
+          "endSec": 7.26
+        },
+        {
+          "text": "在 C51 里全部照用。",
+          "startSec": 7.51,
+          "endSec": 10.27
+        },
+        {
+          "text": "不同的是，单片机的世界多了三个概念：",
+          "startSec": 10.52,
+          "endSec": 14.6
+        },
+        {
+          "text": "第一，内存又小又分层，",
+          "startSec": 14.85,
+          "endSec": 17.99
+        },
+        {
+          "text": "要指定变量放在哪一层；",
+          "startSec": 18.24,
+          "endSec": 21.15
+        },
+        {
+          "text": "第二，寄存器是硬件，",
+          "startSec": 21.4,
+          "endSec": 24.13
+        },
+        {
+          "text": "要用 sfr 和 sbit 声明，",
+          "startSec": 24.38,
+          "endSec": 27.55
+        },
+        {
+          "text": "上一讲刚讲过；",
+          "startSec": 27.8,
+          "endSec": 29.91
+        },
+        {
+          "text": "第三，中断是常态，",
+          "startSec": 30.16,
+          "endSec": 32.71
+        },
+        {
+          "text": "函数要能声明成中断服务程序。",
+          "startSec": 32.96,
+          "endSec": 36.72
+        },
+        {
+          "text": "这三样，就是 C51 特有的核心。",
+          "startSec": 36.97,
+          "endSec": 40.69
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s3",
+      "start": 2202,
+      "durFrames": 1257,
+      "narration": "assets/narration/theory-c51/s3.mp3",
+      "subs": [
+        {
+          "text": "先讲第一个：存储区修饰符。",
+          "startSec": 0.0,
+          "endSec": 3.5
+        },
+        {
+          "text": "51 的 RAM 是分层的，",
+          "startSec": 3.75,
+          "endSec": 6.51
+        },
+        {
+          "text": "data 是低 128 字节，最快，放常用变量；",
+          "startSec": 6.76,
+          "endSec": 11.64
+        },
+        {
+          "text": "idata 是全部 256 字节；",
+          "startSec": 11.89,
+          "endSec": 15.25
+        },
+        {
+          "text": "xdata 是外部扩展的大空间，最慢；",
+          "startSec": 15.5,
+          "endSec": 19.34
+        },
+        {
+          "text": "code 是程序存储器 Flash，",
+          "startSec": 19.59,
+          "endSec": 22.54
+        },
+        {
+          "text": "放表格、字符串这类不变的数据。",
+          "startSec": 22.79,
+          "endSec": 26.44
+        },
+        {
+          "text": "写法就是在类型前面加个词，",
+          "startSec": 26.69,
+          "endSec": 30.21
+        },
+        {
+          "text": "比如 unsigned char code table，",
+          "startSec": 30.46,
+          "endSec": 33.63
+        },
+        {
+          "text": "方括号里列一组数。",
+          "startSec": 33.88,
+          "endSec": 36.38
+        },
+        {
+          "text": "数码管实验里的段码表，",
+          "startSec": 36.63,
+          "endSec": 39.56
+        },
+        {
+          "text": "就是这么存的。",
+          "startSec": 39.81,
+          "endSec": 41.75
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s4",
+      "start": 3471,
+      "durFrames": 1220,
+      "narration": "assets/narration/theory-c51/s4.mp3",
+      "subs": [
+        {
+          "text": "第二个：位类型。",
+          "startSec": 0.0,
+          "endSec": 2.23
+        },
+        {
+          "text": "C51 新增了 bit 和 sbit 两种类型。",
+          "startSec": 2.48,
+          "endSec": 6.44
+        },
+        {
+          "text": "bit 用来定义一个只占一位的变量，",
+          "startSec": 6.69,
+          "endSec": 10.17
+        },
+        {
+          "text": "比如 bit flag 等于 0，",
+          "startSec": 10.42,
+          "endSec": 13.09
+        },
+        {
+          "text": "它住在内部 RAM 的位寻址区。",
+          "startSec": 13.34,
+          "endSec": 16.55
+        },
+        {
+          "text": "sbit 上一讲讲过，",
+          "startSec": 16.8,
+          "endSec": 19.08
+        },
+        {
+          "text": "用来给寄存器的某一位起名字。",
+          "startSec": 19.33,
+          "endSec": 22.74
+        },
+        {
+          "text": "两者区别一句话：",
+          "startSec": 22.99,
+          "endSec": 25.34
+        },
+        {
+          "text": "bit 是自己开辟的位变量，",
+          "startSec": 25.59,
+          "endSec": 28.42
+        },
+        {
+          "text": "sbit 是给已有硬件位起别名。",
+          "startSec": 28.67,
+          "endSec": 32.11
+        },
+        {
+          "text": "中断标志、按键标志这类非真即假的量，",
+          "startSec": 32.36,
+          "endSec": 36.65
+        },
+        {
+          "text": "用 bit 最合适，省内存又直观。",
+          "startSec": 36.9,
+          "endSec": 40.5
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s5",
+      "start": 4703,
+      "durFrames": 1276,
+      "narration": "assets/narration/theory-c51/s5.mp3",
+      "subs": [
+        {
+          "text": "第三个：中断服务函数。",
+          "startSec": 0.0,
+          "endSec": 2.93
+        },
+        {
+          "text": "写法是 void 函数名，",
+          "startSec": 3.18,
+          "endSec": 5.82
+        },
+        {
+          "text": "括号，后面跟 interrupt 中断号。",
+          "startSec": 6.07,
+          "endSec": 9.64
+        },
+        {
+          "text": "中断号要背下来：",
+          "startSec": 9.89,
+          "endSec": 12.32
+        },
+        {
+          "text": "0 是外部中断 0，",
+          "startSec": 12.57,
+          "endSec": 14.92
+        },
+        {
+          "text": "1 是定时器 0，",
+          "startSec": 15.17,
+          "endSec": 17.26
+        },
+        {
+          "text": "2 是外部中断 1，",
+          "startSec": 17.51,
+          "endSec": 19.84
+        },
+        {
+          "text": "3 是定时器 1，",
+          "startSec": 20.09,
+          "endSec": 22.25
+        },
+        {
+          "text": "4 是串口。",
+          "startSec": 22.5,
+          "endSec": 24.22
+        },
+        {
+          "text": "规律很好记：",
+          "startSec": 24.47,
+          "endSec": 26.39
+        },
+        {
+          "text": "外部中断占偶数号，",
+          "startSec": 26.64,
+          "endSec": 29.09
+        },
+        {
+          "text": "定时器占奇数号，",
+          "startSec": 29.34,
+          "endSec": 31.62
+        },
+        {
+          "text": "串口排最后是 4。",
+          "startSec": 31.87,
+          "endSec": 34.3
+        },
+        {
+          "text": "中断函数不能有参数，",
+          "startSec": 34.55,
+          "endSec": 37.35
+        },
+        {
+          "text": "也不能被别人调用，",
+          "startSec": 37.6,
+          "endSec": 40.03
+        },
+        {
+          "text": "它只由硬件触发。",
+          "startSec": 40.28,
+          "endSec": 42.58
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s6",
+      "start": 5991,
+      "durFrames": 1114,
+      "narration": "assets/narration/theory-c51/s6.mp3",
+      "subs": [
+        {
+          "text": "来把三个特性串成一个完整程序。",
+          "startSec": 0.0,
+          "endSec": 4.06
+        },
+        {
+          "text": "这是流水灯实验的骨架：",
+          "startSec": 4.31,
+          "endSec": 7.11
+        },
+        {
+          "text": "头文件包含 reg51.h，",
+          "startSec": 7.36,
+          "endSec": 10.15
+        },
+        {
+          "text": "拿到全部 sfr 和 sbit 声明；",
+          "startSec": 10.4,
+          "endSec": 14.0
+        },
+        {
+          "text": "数据表用 code 存进 Flash，",
+          "startSec": 14.25,
+          "endSec": 17.1
+        },
+        {
+          "text": "省下宝贵的 RAM；",
+          "startSec": 17.35,
+          "endSec": 19.47
+        },
+        {
+          "text": "主循环里查表、赋值给 P1、延时；",
+          "startSec": 19.72,
+          "endSec": 23.94
+        },
+        {
+          "text": "如果是按键实验，",
+          "startSec": 24.19,
+          "endSec": 26.59
+        },
+        {
+          "text": "再加上 bit 类型的标志位，",
+          "startSec": 26.84,
+          "endSec": 29.91
+        },
+        {
+          "text": "和 interrupt 0 的中断函数。",
+          "startSec": 30.16,
+          "endSec": 33.28
+        },
+        {
+          "text": "一个程序，三个特性全用上。",
+          "startSec": 33.53,
+          "endSec": 36.92
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s7",
+      "start": 7117,
+      "durFrames": 1289,
+      "narration": "assets/narration/theory-c51/s7.mp3",
+      "subs": [
+        {
+          "text": "再讲两个容易被忽略的点。",
+          "startSec": 0.0,
+          "endSec": 3.0
+        },
+        {
+          "text": "第一，重入问题：",
+          "startSec": 3.25,
+          "endSec": 5.53
+        },
+        {
+          "text": "主循环和中断可能同时用同一个变量，",
+          "startSec": 5.78,
+          "endSec": 10.2
+        },
+        {
+          "text": "中断随时插队，",
+          "startSec": 10.45,
+          "endSec": 12.58
+        },
+        {
+          "text": "变量可能读到一半被改掉。",
+          "startSec": 12.83,
+          "endSec": 15.86
+        },
+        {
+          "text": "解决办法是给共享变量加 volatile，",
+          "startSec": 16.11,
+          "endSec": 19.87
+        },
+        {
+          "text": "告诉编译器别自作主张优化。",
+          "startSec": 20.12,
+          "endSec": 23.39
+        },
+        {
+          "text": "第二，延时函数：",
+          "startSec": 23.64,
+          "endSec": 25.94
+        },
+        {
+          "text": "C51 的延时靠空循环，",
+          "startSec": 26.19,
+          "endSec": 29.29
+        },
+        {
+          "text": "同样的循环次数，",
+          "startSec": 29.54,
+          "endSec": 31.87
+        },
+        {
+          "text": "不同优化等级时间差好几倍，",
+          "startSec": 32.12,
+          "endSec": 35.62
+        },
+        {
+          "text": "所以精确延时要么用定时器，",
+          "startSec": 35.87,
+          "endSec": 39.35
+        },
+        {
+          "text": "要么在调试器里实测校准。",
+          "startSec": 39.6,
+          "endSec": 42.89
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s8",
+      "start": 8418,
+      "durFrames": 1395,
+      "narration": "assets/narration/theory-c51/s8.mp3",
+      "subs": [
+        {
+          "text": "对比一下 STM32 这边。",
+          "startSec": 0.0,
+          "endSec": 3.17
+        },
+        {
+          "text": "STM32 用标准 C 加 HAL 库，",
+          "startSec": 3.42,
+          "endSec": 7.11
+        },
+        {
+          "text": "没有 sfr、sbit、interrupt 这些扩展，",
+          "startSec": 7.36,
+          "endSec": 11.8
+        },
+        {
+          "text": "位操作用 HAL_GPIO_WritePin 函数，",
+          "startSec": 12.05,
+          "endSec": 17.48
+        },
+        {
+          "text": "中断用普通函数加回调机制。",
+          "startSec": 17.73,
+          "endSec": 21.23
+        },
+        {
+          "text": "看起来 C51 的写法更啰嗦？",
+          "startSec": 21.48,
+          "endSec": 24.75
+        },
+        {
+          "text": "恰恰相反，",
+          "startSec": 25.0,
+          "endSec": 26.82
+        },
+        {
+          "text": "C51 把硬件直接暴露给你，",
+          "startSec": 27.07,
+          "endSec": 30.29
+        },
+        {
+          "text": "一行就是一个动作，",
+          "startSec": 30.54,
+          "endSec": 33.03
+        },
+        {
+          "text": "最适合理解底层原理。",
+          "startSec": 33.28,
+          "endSec": 36.07
+        },
+        {
+          "text": "先学 C51 看懂硬件，",
+          "startSec": 36.32,
+          "endSec": 39.17
+        },
+        {
+          "text": "再学 HAL 库学会工程化，",
+          "startSec": 39.42,
+          "endSec": 42.3
+        },
+        {
+          "text": "两边是递进关系，不是替代关系。",
+          "startSec": 42.55,
+          "endSec": 46.44
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s9",
+      "start": 9825,
+      "durFrames": 1174,
+      "narration": "assets/narration/theory-c51/s9.mp3",
+      "subs": [
+        {
+          "text": "这一讲的坑主要有三个。",
+          "startSec": 0.0,
+          "endSec": 2.74
+        },
+        {
+          "text": "第一，data 空间爆了：",
+          "startSec": 2.99,
+          "endSec": 5.63
+        },
+        {
+          "text": "低 128 字节放不下大数组，",
+          "startSec": 5.88,
+          "endSec": 9.6
+        },
+        {
+          "text": "大表一律加 code 放 Flash。",
+          "startSec": 9.85,
+          "endSec": 12.58
+        },
+        {
+          "text": "第二，中断号写错：",
+          "startSec": 12.83,
+          "endSec": 15.33
+        },
+        {
+          "text": "写错号程序看似正常，",
+          "startSec": 15.58,
+          "endSec": 18.51
+        },
+        {
+          "text": "中断就是不触发，",
+          "startSec": 18.76,
+          "endSec": 21.08
+        },
+        {
+          "text": "背熟那五个号码。",
+          "startSec": 21.33,
+          "endSec": 23.76
+        },
+        {
+          "text": "第三，在中断里调用了主循环也在用的函数，",
+          "startSec": 24.01,
+          "endSec": 28.71
+        },
+        {
+          "text": "比如同一个延时函数，",
+          "startSec": 28.96,
+          "endSec": 31.75
+        },
+        {
+          "text": "结果就是莫名的时序错乱，",
+          "startSec": 32.0,
+          "endSec": 35.21
+        },
+        {
+          "text": "中断里能不调函数就不调函数。",
+          "startSec": 35.46,
+          "endSec": 38.99
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s10",
+      "start": 11011,
+      "durFrames": 1161,
+      "narration": "assets/narration/theory-c51/s10.mp3",
+      "subs": [
+        {
+          "text": "小结一下。",
+          "startSec": 0.0,
+          "endSec": 1.63
+        },
+        {
+          "text": "C51 是标准 C 加三件套：",
+          "startSec": 1.88,
+          "endSec": 5.22
+        },
+        {
+          "text": "存储区修饰符管变量住哪，",
+          "startSec": 5.47,
+          "endSec": 8.71
+        },
+        {
+          "text": "bit 和 sbit 管位操作，",
+          "startSec": 8.96,
+          "endSec": 11.6
+        },
+        {
+          "text": "interrupt 加中断号声明中断函数。",
+          "startSec": 11.85,
+          "endSec": 15.81
+        },
+        {
+          "text": "五要背的中断号：0、1、2、3、4，",
+          "startSec": 16.06,
+          "endSec": 20.35
+        },
+        {
+          "text": "外部中断、定时器交替排列。",
+          "startSec": 20.6,
+          "endSec": 23.89
+        },
+        {
+          "text": "共享变量记得 volatile，",
+          "startSec": 24.14,
+          "endSec": 26.81
+        },
+        {
+          "text": "大表记得 code。",
+          "startSec": 27.06,
+          "endSec": 28.9
+        },
+        {
+          "text": "下一讲开始进入应用案例，",
+          "startSec": 29.15,
+          "endSec": 32.27
+        },
+        {
+          "text": "我们要用这块芯片做真正的作品了。",
+          "startSec": 32.52,
+          "endSec": 36.41
+        },
+        {
+          "text": "我们下次见。",
+          "startSec": 36.66,
+          "endSec": 38.51
+        }
+      ],
+      "engine": "winrt"
+    }
+  ]
+}

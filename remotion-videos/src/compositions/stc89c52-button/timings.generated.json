@@ -1,0 +1,535 @@
+{
+  "fps": 30,
+  "total": 8936,
+  "scenes": [
+    {
+      "id": "s1",
+      "start": 0,
+      "durFrames": 515,
+      "narration": "assets/narration/stc89c52-button/s1.mp3",
+      "subs": [
+        {
+          "text": "大家好，我是曾镜源。",
+          "startSec": 0.0,
+          "endSec": 2.81
+        },
+        {
+          "text": "上一讲我们让三颗LED闪烁了起来。",
+          "startSec": 3.06,
+          "endSec": 7.11
+        },
+        {
+          "text": "这一讲加入人的操作，",
+          "startSec": 7.36,
+          "endSec": 9.91
+        },
+        {
+          "text": "用按键控制LED的亮灭。",
+          "startSec": 10.16,
+          "endSec": 12.85
+        },
+        {
+          "text": "这是单片机第一次和人打交道。",
+          "startSec": 13.1,
+          "endSec": 16.6
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s2",
+      "start": 527,
+      "durFrames": 687,
+      "narration": "assets/narration/stc89c52-button/s2.mp3",
+      "subs": [
+        {
+          "text": "先明确实验目的。",
+          "startSec": 0.0,
+          "endSec": 2.38
+        },
+        {
+          "text": "第一，看懂轻触按键的电路接法。",
+          "startSec": 2.63,
+          "endSec": 6.49
+        },
+        {
+          "text": "第二，学会用程序读引脚的电平状态。",
+          "startSec": 6.74,
+          "endSec": 11.06
+        },
+        {
+          "text": "第三，理解为什么要做消抖。",
+          "startSec": 11.31,
+          "endSec": 14.62
+        },
+        {
+          "text": "第四，掌握按键控制灯的基本写法。",
+          "startSec": 14.87,
+          "endSec": 18.71
+        },
+        {
+          "text": "这是后面所有人机交互的基础。",
+          "startSec": 18.96,
+          "endSec": 22.39
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s3",
+      "start": 1226,
+      "durFrames": 729,
+      "narration": "assets/narration/stc89c52-button/s3.mp3",
+      "subs": [
+        {
+          "text": "先看按键是什么东西。",
+          "startSec": 0.0,
+          "endSec": 2.76
+        },
+        {
+          "text": "轻触按键内部是一个弹性触点，",
+          "startSec": 3.01,
+          "endSec": 6.71
+        },
+        {
+          "text": "按下时接通，松手就断开。",
+          "startSec": 6.96,
+          "endSec": 10.29
+        },
+        {
+          "text": "它只有两个状态，通和断。",
+          "startSec": 10.54,
+          "endSec": 13.69
+        },
+        {
+          "text": "所以单片机读到的就是一个电平。",
+          "startSec": 13.94,
+          "endSec": 17.73
+        },
+        {
+          "text": "按键看起来简单，",
+          "startSec": 17.98,
+          "endSec": 20.31
+        },
+        {
+          "text": "但它是所有输入设备的原型。",
+          "startSec": 20.56,
+          "endSec": 23.87
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s4",
+      "start": 1967,
+      "durFrames": 878,
+      "narration": "assets/narration/stc89c52-button/s4.mp3",
+      "subs": [
+        {
+          "text": "看电路怎么接。",
+          "startSec": 0.0,
+          "endSec": 2.02
+        },
+        {
+          "text": "按键一端接单片机引脚P3.4，",
+          "startSec": 2.27,
+          "endSec": 6.03
+        },
+        {
+          "text": "另一端接到地。",
+          "startSec": 6.28,
+          "endSec": 8.28
+        },
+        {
+          "text": "引脚上还接了一个上拉电阻到5伏。",
+          "startSec": 8.53,
+          "endSec": 12.53
+        },
+        {
+          "text": "不按的时候，引脚被上拉，读到高电平1。",
+          "startSec": 12.78,
+          "endSec": 17.18
+        },
+        {
+          "text": "按下时引脚接地，读到低电平0。",
+          "startSec": 17.43,
+          "endSec": 21.34
+        },
+        {
+          "text": "所以按键是低电平有效。",
+          "startSec": 21.59,
+          "endSec": 24.59
+        },
+        {
+          "text": "写程序时判断等于0就是按下了。",
+          "startSec": 24.84,
+          "endSec": 28.85
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s5",
+      "start": 2857,
+      "durFrames": 762,
+      "narration": "assets/narration/stc89c52-button/s5.mp3",
+      "subs": [
+        {
+          "text": "打开上一讲导出的Keil工程。",
+          "startSec": 0.0,
+          "endSec": 3.46
+        },
+        {
+          "text": "先定义按键引脚，",
+          "startSec": 3.71,
+          "endSec": 6.11
+        },
+        {
+          "text": "用sbit声明P3点4，取名KEY。",
+          "startSec": 6.36,
+          "endSec": 10.0
+        },
+        {
+          "text": "再定义三个LED引脚，",
+          "startSec": 10.25,
+          "endSec": 12.92
+        },
+        {
+          "text": "对应P3点5、P3点6和P3点7。",
+          "startSec": 13.17,
+          "endSec": 17.61
+        },
+        {
+          "text": "习惯上按变量含义命名，",
+          "startSec": 17.86,
+          "endSec": 20.86
+        },
+        {
+          "text": "不要用P34这种名字，可读性差。",
+          "startSec": 21.11,
+          "endSec": 24.95
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s6",
+      "start": 3631,
+      "durFrames": 864,
+      "narration": "assets/narration/stc89c52-button/s6.mp3",
+      "subs": [
+        {
+          "text": "现在写检测代码。",
+          "startSec": 0.0,
+          "endSec": 2.62
+        },
+        {
+          "text": "最简单的写法是直接判断，",
+          "startSec": 2.87,
+          "endSec": 5.94
+        },
+        {
+          "text": "如果KEY等于0，就把LED点亮，",
+          "startSec": 6.19,
+          "endSec": 9.76
+        },
+        {
+          "text": "否则熄灭。",
+          "startSec": 10.01,
+          "endSec": 11.67
+        },
+        {
+          "text": "编译下载后你会发现一个问题，",
+          "startSec": 11.92,
+          "endSec": 15.59
+        },
+        {
+          "text": "按下时灯确实亮了，但很不稳定。",
+          "startSec": 15.84,
+          "endSec": 19.59
+        },
+        {
+          "text": "有时松手了灯还亮着，",
+          "startSec": 19.84,
+          "endSec": 22.6
+        },
+        {
+          "text": "有时按一下灯闪好几下。",
+          "startSec": 22.85,
+          "endSec": 25.94
+        },
+        {
+          "text": "这就是抖动现象。",
+          "startSec": 26.19,
+          "endSec": 28.5
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s7",
+      "start": 4507,
+      "durFrames": 944,
+      "narration": "assets/narration/stc89c52-button/s7.mp3",
+      "subs": [
+        {
+          "text": "抖动是怎么产生的呢。",
+          "startSec": 0.0,
+          "endSec": 2.54
+        },
+        {
+          "text": "机械触点在接触瞬间会弹跳，",
+          "startSec": 2.79,
+          "endSec": 6.3
+        },
+        {
+          "text": "在几毫秒内反复通断很多次。",
+          "startSec": 6.55,
+          "endSec": 10.08
+        },
+        {
+          "text": "单片机速度太快了，",
+          "startSec": 10.33,
+          "endSec": 12.75
+        },
+        {
+          "text": "这些弹跳全被读到。",
+          "startSec": 13.0,
+          "endSec": 15.59
+        },
+        {
+          "text": "于是程序以为你按了很多次。",
+          "startSec": 15.84,
+          "endSec": 19.25
+        },
+        {
+          "text": "解决办法有两种，",
+          "startSec": 19.5,
+          "endSec": 21.88
+        },
+        {
+          "text": "硬件上并一个电容，",
+          "startSec": 22.13,
+          "endSec": 24.67
+        },
+        {
+          "text": "或者软件上做延时确认。",
+          "startSec": 24.92,
+          "endSec": 28.16
+        },
+        {
+          "text": "我们课程用软件消抖。",
+          "startSec": 28.41,
+          "endSec": 31.19
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s8",
+      "start": 5463,
+      "durFrames": 899,
+      "narration": "assets/narration/stc89c52-button/s8.mp3",
+      "subs": [
+        {
+          "text": "软件消抖的思路很简单。",
+          "startSec": 0.0,
+          "endSec": 2.95
+        },
+        {
+          "text": "第一次读到低电平时先别急着认，",
+          "startSec": 3.2,
+          "endSec": 6.99
+        },
+        {
+          "text": "延时二十毫秒再看一次。",
+          "startSec": 7.24,
+          "endSec": 10.41
+        },
+        {
+          "text": "如果还是低电平，才确认真的按下了。",
+          "startSec": 10.66,
+          "endSec": 14.98
+        },
+        {
+          "text": "因为抖动最多持续十几毫秒，",
+          "startSec": 15.23,
+          "endSec": 18.66
+        },
+        {
+          "text": "二十毫秒后电平已经稳定。",
+          "startSec": 18.91,
+          "endSec": 22.13
+        },
+        {
+          "text": "注意，二十毫秒这个延时，",
+          "startSec": 22.38,
+          "endSec": 25.52
+        },
+        {
+          "text": "要用前面写好的DelayMs函数。",
+          "startSec": 25.77,
+          "endSec": 29.54
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s9",
+      "start": 6374,
+      "durFrames": 790,
+      "narration": "assets/narration/stc89c52-button/s9.mp3",
+      "subs": [
+        {
+          "text": "除了按下，还要判断松手。",
+          "startSec": 0.0,
+          "endSec": 3.31
+        },
+        {
+          "text": "如果不检测松手，",
+          "startSec": 3.56,
+          "endSec": 6.01
+        },
+        {
+          "text": "按住不放就会连续触发。",
+          "startSec": 6.26,
+          "endSec": 9.24
+        },
+        {
+          "text": "所以完整的写法是，",
+          "startSec": 9.49,
+          "endSec": 11.98
+        },
+        {
+          "text": "先等按下并消抖，",
+          "startSec": 12.23,
+          "endSec": 14.78
+        },
+        {
+          "text": "执行动作，",
+          "startSec": 15.03,
+          "endSec": 16.59
+        },
+        {
+          "text": "再等松手并消抖。",
+          "startSec": 16.84,
+          "endSec": 19.36
+        },
+        {
+          "text": "这样一次按下只响应一次。",
+          "startSec": 19.61,
+          "endSec": 22.85
+        },
+        {
+          "text": "这个结构叫做边沿检测。",
+          "startSec": 23.1,
+          "endSec": 26.0
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s10",
+      "start": 7176,
+      "durFrames": 974,
+      "narration": "assets/narration/stc89c52-button/s10.mp3",
+      "subs": [
+        {
+          "text": "编译之前记得检查Output选项，",
+          "startSec": 0.0,
+          "endSec": 3.5
+        },
+        {
+          "text": "确认勾选了生成HEX文件。",
+          "startSec": 3.75,
+          "endSec": 6.99
+        },
+        {
+          "text": "编译显示零错误后，",
+          "startSec": 7.24,
+          "endSec": 9.88
+        },
+        {
+          "text": "打开ISP软件下载程序。",
+          "startSec": 10.13,
+          "endSec": 13.57
+        },
+        {
+          "text": "还是先点下载，再按复位键。",
+          "startSec": 13.82,
+          "endSec": 17.39
+        },
+        {
+          "text": "下载成功后按键测试。",
+          "startSec": 17.64,
+          "endSec": 20.47
+        },
+        {
+          "text": "按下灯亮，松手灯灭，操作跟手。",
+          "startSec": 20.72,
+          "endSec": 24.54
+        },
+        {
+          "text": "如果没反应，先检查端口号，",
+          "startSec": 24.79,
+          "endSec": 28.39
+        },
+        {
+          "text": "再确认按键有没有接错管脚。",
+          "startSec": 28.64,
+          "endSec": 32.14
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s11",
+      "start": 8162,
+      "durFrames": 774,
+      "narration": "assets/narration/stc89c52-button/s11.mp3",
+      "subs": [
+        {
+          "text": "这一讲我们学会了读按键。",
+          "startSec": 0.0,
+          "endSec": 2.98
+        },
+        {
+          "text": "关键点是低电平有效，",
+          "startSec": 3.23,
+          "endSec": 5.99
+        },
+        {
+          "text": "以及二十毫秒软件消抖。",
+          "startSec": 6.24,
+          "endSec": 9.45
+        },
+        {
+          "text": "把这两个要点记住，",
+          "startSec": 9.7,
+          "endSec": 12.22
+        },
+        {
+          "text": "后面做按键菜单、参数设置都不难。",
+          "startSec": 12.47,
+          "endSec": 16.7
+        },
+        {
+          "text": "下一讲我们讲串口通信，",
+          "startSec": 16.95,
+          "endSec": 19.99
+        },
+        {
+          "text": "让单片机和电脑对话。",
+          "startSec": 20.24,
+          "endSec": 23.08
+        },
+        {
+          "text": "我们下一讲见。",
+          "startSec": 23.33,
+          "endSec": 25.41
+        }
+      ],
+      "engine": "winrt"
+    }
+  ]
+}

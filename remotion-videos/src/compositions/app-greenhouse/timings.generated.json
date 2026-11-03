@@ -1,0 +1,581 @@
+{
+  "fps": 30,
+  "total": 9988,
+  "scenes": [
+    {
+      "id": "s1",
+      "start": 0,
+      "durFrames": 691,
+      "narration": "assets/narration/app-greenhouse/s1.mp3",
+      "subs": [
+        {
+          "text": "大家好，我是曾镜源。",
+          "startSec": 0.0,
+          "endSec": 2.81
+        },
+        {
+          "text": "应用案例第二类：智慧农业，",
+          "startSec": 3.06,
+          "endSec": 6.15
+        },
+        {
+          "text": "课程网站上共 20 个案例，",
+          "startSec": 6.4,
+          "endSec": 9.57
+        },
+        {
+          "text": "是数量最多的一类。",
+          "startSec": 9.82,
+          "endSec": 12.15
+        },
+        {
+          "text": "从水产养殖到大棚种植，",
+          "startSec": 12.4,
+          "endSec": 15.59
+        },
+        {
+          "text": "这一讲我们拆解三个代表案例，",
+          "startSec": 15.84,
+          "endSec": 19.3
+        },
+        {
+          "text": "看看单片机怎么进大棚。",
+          "startSec": 19.55,
+          "endSec": 22.6
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s2",
+      "start": 703,
+      "durFrames": 1025,
+      "narration": "assets/narration/app-greenhouse/s2.mp3",
+      "subs": [
+        {
+          "text": "智慧农业为什么值得做？",
+          "startSec": 0.0,
+          "endSec": 2.76
+        },
+        {
+          "text": "第一，测量对象真实，",
+          "startSec": 3.01,
+          "endSec": 5.94
+        },
+        {
+          "text": "温度、湿度、光照、土壤水分，",
+          "startSec": 6.19,
+          "endSec": 9.72
+        },
+        {
+          "text": "都是看得见摸得着的物理量；",
+          "startSec": 9.97,
+          "endSec": 13.21
+        },
+        {
+          "text": "第二，控制逻辑清晰，",
+          "startSec": 13.46,
+          "endSec": 16.17
+        },
+        {
+          "text": "超阈值就开风机、浇水、补光，",
+          "startSec": 16.42,
+          "endSec": 20.04
+        },
+        {
+          "text": "很适合练阈值控制这个基本功；",
+          "startSec": 20.29,
+          "endSec": 23.77
+        },
+        {
+          "text": "第三，扩展空间大，",
+          "startSec": 24.02,
+          "endSec": 26.47
+        },
+        {
+          "text": "加个云平台就是物联网项目，",
+          "startSec": 26.72,
+          "endSec": 30.25
+        },
+        {
+          "text": "加个预测算法就是数据项目。",
+          "startSec": 30.5,
+          "endSec": 33.93
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s3",
+      "start": 1740,
+      "durFrames": 1009,
+      "narration": "assets/narration/app-greenhouse/s3.mp3",
+      "subs": [
+        {
+          "text": "案例一：大棚植物养护系统。",
+          "startSec": 0.0,
+          "endSec": 3.36
+        },
+        {
+          "text": "基于单片机的经典方案。",
+          "startSec": 3.61,
+          "endSec": 6.49
+        },
+        {
+          "text": "DHT11 采集空气温湿度，",
+          "startSec": 6.74,
+          "endSec": 10.22
+        },
+        {
+          "text": "土壤湿度传感器插进盆里，",
+          "startSec": 10.47,
+          "endSec": 13.69
+        },
+        {
+          "text": "光照传感器放在棚顶，",
+          "startSec": 13.94,
+          "endSec": 16.86
+        },
+        {
+          "text": "单片机轮询读取，",
+          "startSec": 17.11,
+          "endSec": 19.49
+        },
+        {
+          "text": "超过阈值就驱动水泵浇水、",
+          "startSec": 19.74,
+          "endSec": 23.08
+        },
+        {
+          "text": "打开风机通风、点亮补光灯。",
+          "startSec": 23.33,
+          "endSec": 26.78
+        },
+        {
+          "text": "传感器、阈值判断、执行器，",
+          "startSec": 27.03,
+          "endSec": 30.37
+        },
+        {
+          "text": "三段式结构一目了然。",
+          "startSec": 30.62,
+          "endSec": 33.31
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s4",
+      "start": 2761,
+      "durFrames": 1067,
+      "narration": "assets/narration/app-greenhouse/s4.mp3",
+      "subs": [
+        {
+          "text": "案例二：云平台智能农业大棚。",
+          "startSec": 0.0,
+          "endSec": 3.5
+        },
+        {
+          "text": "在养护系统基础上加通信：",
+          "startSec": 3.75,
+          "endSec": 7.07
+        },
+        {
+          "text": "STM32 或 ESP32 把数据传上云，",
+          "startSec": 7.32,
+          "endSec": 12.16
+        },
+        {
+          "text": "手机远程查看加远程控制。",
+          "startSec": 12.41,
+          "endSec": 15.89
+        },
+        {
+          "text": "升级版还带摄像头做图像识别，",
+          "startSec": 16.14,
+          "endSec": 19.94
+        },
+        {
+          "text": "判断作物长势。",
+          "startSec": 20.19,
+          "endSec": 22.27
+        },
+        {
+          "text": "技术增量就一块：",
+          "startSec": 22.52,
+          "endSec": 24.76
+        },
+        {
+          "text": "把本地控制扩展成云边协同，",
+          "startSec": 25.01,
+          "endSec": 28.58
+        },
+        {
+          "text": "但要记住本地逻辑必须保留，",
+          "startSec": 28.83,
+          "endSec": 32.14
+        },
+        {
+          "text": "断网时大棚不能停摆。",
+          "startSec": 32.39,
+          "endSec": 35.27
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s5",
+      "start": 3840,
+      "durFrames": 1039,
+      "narration": "assets/narration/app-greenhouse/s5.mp3",
+      "subs": [
+        {
+          "text": "案例三：智能水产养殖系统。",
+          "startSec": 0.0,
+          "endSec": 3.55
+        },
+        {
+          "text": "基于 STM32 实现，",
+          "startSec": 3.8,
+          "endSec": 6.66
+        },
+        {
+          "text": "溶解氧、pH、水温三种传感器，",
+          "startSec": 6.91,
+          "endSec": 11.01
+        },
+        {
+          "text": "通过 RS485 总线接入主控，",
+          "startSec": 11.26,
+          "endSec": 14.86
+        },
+        {
+          "text": "增氧机按溶氧阈值自动启停，",
+          "startSec": 15.11,
+          "endSec": 18.5
+        },
+        {
+          "text": "投料机定时定量投喂。",
+          "startSec": 18.75,
+          "endSec": 21.6
+        },
+        {
+          "text": "亮点是 RS485 差分总线，",
+          "startSec": 21.85,
+          "endSec": 25.38
+        },
+        {
+          "text": "一根线挂多个传感器，",
+          "startSec": 25.63,
+          "endSec": 28.39
+        },
+        {
+          "text": "抗干扰强、距离远，",
+          "startSec": 28.64,
+          "endSec": 31.23
+        },
+        {
+          "text": "是工业现场的标准做法。",
+          "startSec": 31.48,
+          "endSec": 34.34
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s6",
+      "start": 4891,
+      "durFrames": 1047,
+      "narration": "assets/narration/app-greenhouse/s6.mp3",
+      "subs": [
+        {
+          "text": "三个案例的共同骨架：",
+          "startSec": 0.0,
+          "endSec": 2.54
+        },
+        {
+          "text": "第一层感知，",
+          "startSec": 2.79,
+          "endSec": 4.62
+        },
+        {
+          "text": "温湿度、土壤、水质传感器布点；",
+          "startSec": 4.87,
+          "endSec": 8.76
+        },
+        {
+          "text": "第二层决策，",
+          "startSec": 9.01,
+          "endSec": 10.81
+        },
+        {
+          "text": "阈值判断或简单联动规则；",
+          "startSec": 11.06,
+          "endSec": 14.25
+        },
+        {
+          "text": "第三层执行，",
+          "startSec": 14.5,
+          "endSec": 16.37
+        },
+        {
+          "text": "水泵、风机、补光灯、增氧机；",
+          "startSec": 16.62,
+          "endSec": 20.2
+        },
+        {
+          "text": "第四层管理，",
+          "startSec": 20.45,
+          "endSec": 22.25
+        },
+        {
+          "text": "本地屏幕加云端平台。",
+          "startSec": 22.5,
+          "endSec": 25.28
+        },
+        {
+          "text": "农业项目比家居多的一层是：",
+          "startSec": 25.53,
+          "endSec": 28.75
+        },
+        {
+          "text": "环境参数的标定，",
+          "startSec": 29.0,
+          "endSec": 31.2
+        },
+        {
+          "text": "土壤湿度多少算干，要实测。",
+          "startSec": 31.45,
+          "endSec": 34.69
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s7",
+      "start": 5950,
+      "durFrames": 1014,
+      "narration": "assets/narration/app-greenhouse/s7.mp3",
+      "subs": [
+        {
+          "text": "课程知识怎么对接？",
+          "startSec": 0.0,
+          "endSec": 2.35
+        },
+        {
+          "text": "模拟量采集是新增技能：",
+          "startSec": 2.6,
+          "endSec": 5.7
+        },
+        {
+          "text": "DHT11 走单总线，",
+          "startSec": 5.95,
+          "endSec": 8.73
+        },
+        {
+          "text": "土壤湿度走 ADC，",
+          "startSec": 8.98,
+          "endSec": 11.38
+        },
+        {
+          "text": "课程 STM32 部分正好覆盖。",
+          "startSec": 11.63,
+          "endSec": 15.3
+        },
+        {
+          "text": "执行端，继电器控制水泵，",
+          "startSec": 15.55,
+          "endSec": 18.72
+        },
+        {
+          "text": "PWM 调速风机，全是实验内容。",
+          "startSec": 18.97,
+          "endSec": 23.29
+        },
+        {
+          "text": "定时投喂就是定时器中断的翻版。",
+          "startSec": 23.54,
+          "endSec": 27.29
+        },
+        {
+          "text": "想加云平台的，",
+          "startSec": 27.54,
+          "endSec": 29.65
+        },
+        {
+          "text": "串口实验的通信框架直接沿用。",
+          "startSec": 29.9,
+          "endSec": 33.52
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s8",
+      "start": 6976,
+      "durFrames": 1000,
+      "narration": "assets/narration/app-greenhouse/s8.mp3",
+      "subs": [
+        {
+          "text": "选题建议三条。",
+          "startSec": 0.0,
+          "endSec": 2.3
+        },
+        {
+          "text": "第一，从大棚缩小到花盆：",
+          "startSec": 2.55,
+          "endSec": 5.91
+        },
+        {
+          "text": "一棵盆栽的养护系统，",
+          "startSec": 6.16,
+          "endSec": 8.9
+        },
+        {
+          "text": "实验室里就能完整演示；",
+          "startSec": 9.15,
+          "endSec": 12.1
+        },
+        {
+          "text": "第二，传感器选带校准的，",
+          "startSec": 12.35,
+          "endSec": 15.54
+        },
+        {
+          "text": "土壤湿度裸探头漂移严重，",
+          "startSec": 15.79,
+          "endSec": 19.01
+        },
+        {
+          "text": "答辩时数据说不清很被动；",
+          "startSec": 19.26,
+          "endSec": 22.48
+        },
+        {
+          "text": "第三，执行器注意功率：",
+          "startSec": 22.73,
+          "endSec": 25.58
+        },
+        {
+          "text": "水泵和风机要用继电器或 MOS 管驱动，",
+          "startSec": 25.83,
+          "endSec": 29.96
+        },
+        {
+          "text": "别直接接单片机引脚。",
+          "startSec": 30.21,
+          "endSec": 33.09
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s9",
+      "start": 7988,
+      "durFrames": 1107,
+      "narration": "assets/narration/app-greenhouse/s9.mp3",
+      "subs": [
+        {
+          "text": "这一类的坑主要有三个。",
+          "startSec": 0.0,
+          "endSec": 2.71
+        },
+        {
+          "text": "第一，传感器受潮：",
+          "startSec": 2.96,
+          "endSec": 5.6
+        },
+        {
+          "text": "大棚湿度高，裸露电路板几天就发霉，",
+          "startSec": 5.85,
+          "endSec": 10.08
+        },
+        {
+          "text": "要三防漆加防水盒；",
+          "startSec": 10.33,
+          "endSec": 13.09
+        },
+        {
+          "text": "第二，DHT11 精度低，",
+          "startSec": 13.34,
+          "endSec": 16.55
+        },
+        {
+          "text": " ±2 度的误差对育苗不够用，",
+          "startSec": 16.8,
+          "endSec": 20.21
+        },
+        {
+          "text": "重要场景换 DHT22 或 SHT 系列；",
+          "startSec": 20.46,
+          "endSec": 25.31
+        },
+        {
+          "text": "第三，浇水逻辑太天真，",
+          "startSec": 25.56,
+          "endSec": 28.58
+        },
+        {
+          "text": "湿度低就浇水会反复启停，",
+          "startSec": 28.83,
+          "endSec": 32.07
+        },
+        {
+          "text": "要加回差：低于下限开，高于上限停。",
+          "startSec": 32.32,
+          "endSec": 36.62
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s10",
+      "start": 9107,
+      "durFrames": 881,
+      "narration": "assets/narration/app-greenhouse/s10.mp3",
+      "subs": [
+        {
+          "text": "小结一下。",
+          "startSec": 0.0,
+          "endSec": 1.63
+        },
+        {
+          "text": "智慧农业类 20 个案例都已上网，",
+          "startSec": 1.88,
+          "endSec": 5.6
+        },
+        {
+          "text": "核心结构是感知、决策、执行、管理四层，",
+          "startSec": 5.85,
+          "endSec": 10.56
+        },
+        {
+          "text": "外加环境标定这一农业特色。",
+          "startSec": 10.81,
+          "endSec": 14.19
+        },
+        {
+          "text": "它和智能家居技术同源，",
+          "startSec": 14.44,
+          "endSec": 17.49
+        },
+        {
+          "text": "但多了模拟量采集和现场工况这两个训练点。",
+          "startSec": 17.74,
+          "endSec": 22.97
+        },
+        {
+          "text": "下一讲我们看第三类：智能交通。",
+          "startSec": 23.22,
+          "endSec": 26.87
+        },
+        {
+          "text": "我们下次见。",
+          "startSec": 27.12,
+          "endSec": 28.97
+        }
+      ],
+      "engine": "winrt"
+    }
+  ]
+}

@@ -1,0 +1,820 @@
+{
+  "fps": 30,
+  "total": 14619,
+  "scenes": [
+    {
+      "id": "s1",
+      "start": 0,
+      "durFrames": 716,
+      "narration": "assets/narration/stm32-breathing/s1.mp3",
+      "subs": [
+        {
+          "text": "大家好，我是曾镜源。",
+          "startSec": 0.0,
+          "endSec": 2.81
+        },
+        {
+          "text": "上一讲我们用 HAL 库点亮了 LED。",
+          "startSec": 3.06,
+          "endSec": 6.32
+        },
+        {
+          "text": "这一讲让它慢慢变亮再慢慢变暗，",
+          "startSec": 6.57,
+          "endSec": 10.48
+        },
+        {
+          "text": "也就是常说的呼吸灯。",
+          "startSec": 10.73,
+          "endSec": 13.47
+        },
+        {
+          "text": "在 STC 上我们用软件模拟 PWM，",
+          "startSec": 13.72,
+          "endSec": 18.38
+        },
+        {
+          "text": "在 STM32 上，直接用硬件 PWM。",
+          "startSec": 18.63,
+          "endSec": 23.38
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s2",
+      "start": 728,
+      "durFrames": 996,
+      "narration": "assets/narration/stm32-breathing/s2.mp3",
+      "subs": [
+        {
+          "text": "先说为什么要换成硬件 PWM。",
+          "startSec": 0.0,
+          "endSec": 3.98
+        },
+        {
+          "text": "软件 PWM 靠定时器中断翻转引脚，",
+          "startSec": 4.23,
+          "endSec": 8.94
+        },
+        {
+          "text": "输出一千赫兹波形，",
+          "startSec": 9.19,
+          "endSec": 11.76
+        },
+        {
+          "text": "每秒就要进两万次中断。",
+          "startSec": 12.01,
+          "endSec": 14.93
+        },
+        {
+          "text": "CPU 大部分时间都在进出中断，",
+          "startSec": 15.18,
+          "endSec": 18.98
+        },
+        {
+          "text": "主循环几乎干不了别的事。",
+          "startSec": 19.23,
+          "endSec": 22.44
+        },
+        {
+          "text": "硬件 PWM 不一样，",
+          "startSec": 22.69,
+          "endSec": 25.67
+        },
+        {
+          "text": "波形由定时器自己产生，",
+          "startSec": 25.92,
+          "endSec": 28.97
+        },
+        {
+          "text": "CPU 只要改一个占空比数字。",
+          "startSec": 29.22,
+          "endSec": 32.86
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s3",
+      "start": 1736,
+      "durFrames": 867,
+      "narration": "assets/narration/stm32-breathing/s3.mp3",
+      "subs": [
+        {
+          "text": "硬件 PWM 靠三个寄存器配合。",
+          "startSec": 0.0,
+          "endSec": 4.22
+        },
+        {
+          "text": "第一个是计数器 CNT，",
+          "startSec": 4.47,
+          "endSec": 7.38
+        },
+        {
+          "text": "它在时钟驱动下不断加一。",
+          "startSec": 7.63,
+          "endSec": 10.82
+        },
+        {
+          "text": "第二个是自动重装载寄存器 ARR，",
+          "startSec": 11.07,
+          "endSec": 14.98
+        },
+        {
+          "text": "它决定计数的上限，",
+          "startSec": 15.23,
+          "endSec": 17.66
+        },
+        {
+          "text": "加到 ARR 就回到零重新开始。",
+          "startSec": 17.91,
+          "endSec": 21.72
+        },
+        {
+          "text": "第三个是捕获比较寄存器 CCR，",
+          "startSec": 21.97,
+          "endSec": 25.86
+        },
+        {
+          "text": "它决定翻转的时刻。",
+          "startSec": 26.11,
+          "endSec": 28.53
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s4",
+      "start": 2615,
+      "durFrames": 878,
+      "narration": "assets/narration/stm32-breathing/s4.mp3",
+      "subs": [
+        {
+          "text": "比较逻辑只有一句话。",
+          "startSec": 0.0,
+          "endSec": 2.66
+        },
+        {
+          "text": "CNT 小于 CCR 时输出一种电平，",
+          "startSec": 2.91,
+          "endSec": 7.31
+        },
+        {
+          "text": "CNT 大于等于 CCR 时输出另一种。",
+          "startSec": 7.56,
+          "endSec": 12.02
+        },
+        {
+          "text": "我们用的是 PWM 模式一，",
+          "startSec": 12.27,
+          "endSec": 15.75
+        },
+        {
+          "text": "有效电平是高电平，",
+          "startSec": 16.0,
+          "endSec": 18.62
+        },
+        {
+          "text": "所以 CNT 小于 CCR 时输出高。",
+          "startSec": 18.87,
+          "endSec": 23.04
+        },
+        {
+          "text": "CCR 越大，高电平时间越长，",
+          "startSec": 23.29,
+          "endSec": 27.06
+        },
+        {
+          "text": "灯就越亮。",
+          "startSec": 27.31,
+          "endSec": 28.87
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s5",
+      "start": 3505,
+      "durFrames": 868,
+      "narration": "assets/narration/stm32-breathing/s5.mp3",
+      "subs": [
+        {
+          "text": "占空比就是高电平占整个周期的比值。",
+          "startSec": 0.0,
+          "endSec": 4.15
+        },
+        {
+          "text": "比如 CCR 设成二百五十，",
+          "startSec": 4.4,
+          "endSec": 7.81
+        },
+        {
+          "text": "ARR 是九百九十九，",
+          "startSec": 8.06,
+          "endSec": 10.89
+        },
+        {
+          "text": "周期一共一千个计数，",
+          "startSec": 11.14,
+          "endSec": 13.88
+        },
+        {
+          "text": "占空比就是百分之二十五。",
+          "startSec": 14.13,
+          "endSec": 17.3
+        },
+        {
+          "text": "改成五百，占空比百分之五十。",
+          "startSec": 17.55,
+          "endSec": 21.19
+        },
+        {
+          "text": "改成七百五十，就是百分之七十五。",
+          "startSec": 21.44,
+          "endSec": 25.5
+        },
+        {
+          "text": "改一个数，亮度就变了。",
+          "startSec": 25.75,
+          "endSec": 28.56
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s6",
+      "start": 4385,
+      "durFrames": 631,
+      "narration": "assets/narration/stm32-breathing/s6.mp3",
+      "subs": [
+        {
+          "text": "接下来算频率，这是关键一步。",
+          "startSec": 0.0,
+          "endSec": 3.55
+        },
+        {
+          "text": "TIM3 挂在 APB1 总线上，",
+          "startSec": 3.8,
+          "endSec": 7.04
+        },
+        {
+          "text": "APB1 的频率是四十二兆。",
+          "startSec": 7.29,
+          "endSec": 10.41
+        },
+        {
+          "text": "但定时器时钟要乘以二，",
+          "startSec": 10.66,
+          "endSec": 13.61
+        },
+        {
+          "text": "所以 TIM3 实际时钟是八十四兆。",
+          "startSec": 13.86,
+          "endSec": 17.61
+        },
+        {
+          "text": "这一步很多人会算错。",
+          "startSec": 17.86,
+          "endSec": 20.52
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s7",
+      "start": 5028,
+      "durFrames": 612,
+      "narration": "assets/narration/stm32-breathing/s7.mp3",
+      "subs": [
+        {
+          "text": "然后设预分频器 PSC。",
+          "startSec": 0.0,
+          "endSec": 3.12
+        },
+        {
+          "text": "计数频率等于定时器时钟除以 PSC 加一。",
+          "startSec": 3.37,
+          "endSec": 8.27
+        },
+        {
+          "text": "PSC 取八十三，",
+          "startSec": 8.52,
+          "endSec": 10.89
+        },
+        {
+          "text": "八十四兆除以八十四，",
+          "startSec": 11.14,
+          "endSec": 13.88
+        },
+        {
+          "text": "得到一兆赫兹的计数频率，",
+          "startSec": 14.13,
+          "endSec": 17.08
+        },
+        {
+          "text": "也就是每微秒加一。",
+          "startSec": 17.33,
+          "endSec": 19.9
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s8",
+      "start": 5652,
+      "durFrames": 919,
+      "narration": "assets/narration/stm32-breathing/s8.mp3",
+      "subs": [
+        {
+          "text": "再设 ARR。",
+          "startSec": 0.0,
+          "endSec": 1.82
+        },
+        {
+          "text": "PWM 频率等于计数频率除以 ARR 加一。",
+          "startSec": 2.07,
+          "endSec": 7.19
+        },
+        {
+          "text": "ARR 取九百九十九，",
+          "startSec": 7.44,
+          "endSec": 10.27
+        },
+        {
+          "text": "一兆除以一千，",
+          "startSec": 10.52,
+          "endSec": 12.51
+        },
+        {
+          "text": "得到一千赫兹的 PWM 频率。",
+          "startSec": 12.76,
+          "endSec": 16.55
+        },
+        {
+          "text": "周期就是一毫秒。",
+          "startSec": 16.8,
+          "endSec": 19.13
+        },
+        {
+          "text": "一千赫兹是个常用选择，",
+          "startSec": 19.38,
+          "endSec": 22.4
+        },
+        {
+          "text": "频率太低人眼会看到闪烁，",
+          "startSec": 22.65,
+          "endSec": 26.01
+        },
+        {
+          "text": "太高则开关损耗和干扰都会变大。",
+          "startSec": 26.26,
+          "endSec": 30.27
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s9",
+      "start": 6583,
+      "durFrames": 1133,
+      "narration": "assets/narration/stm32-breathing/s9.mp3",
+      "subs": [
+        {
+          "text": "打开 CubeMX 开始配置。",
+          "startSec": 0.0,
+          "endSec": 3.0
+        },
+        {
+          "text": "第一步，在左侧找到 Timers 下的 TIM3。",
+          "startSec": 3.25,
+          "endSec": 7.45
+        },
+        {
+          "text": "第二步，时钟源选内部时钟。",
+          "startSec": 7.7,
+          "endSec": 11.06
+        },
+        {
+          "text": "第三步，通道一选 PWM 生成通道一，",
+          "startSec": 11.31,
+          "endSec": 16.18
+        },
+        {
+          "text": "引脚会自动映射到 PA6。",
+          "startSec": 16.43,
+          "endSec": 19.67
+        },
+        {
+          "text": "第四步，填参数。",
+          "startSec": 19.92,
+          "endSec": 22.18
+        },
+        {
+          "text": "预分频八十三，",
+          "startSec": 22.43,
+          "endSec": 24.54
+        },
+        {
+          "text": "计数周期九百九十九，",
+          "startSec": 24.79,
+          "endSec": 27.57
+        },
+        {
+          "text": "脉冲也就是 CCR 先填零。",
+          "startSec": 27.82,
+          "endSec": 31.28
+        },
+        {
+          "text": "模式选 PWM 模式一。",
+          "startSec": 31.53,
+          "endSec": 34.84
+        },
+        {
+          "text": "第五步，生成代码。",
+          "startSec": 35.09,
+          "endSec": 37.56
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s10",
+      "start": 7728,
+      "durFrames": 1055,
+      "narration": "assets/narration/stm32-breathing/s10.mp3",
+      "subs": [
+        {
+          "text": "生成的代码里有两部分。",
+          "startSec": 0.0,
+          "endSec": 2.95
+        },
+        {
+          "text": "一个是 MX 下划线 TIM3 下划线 Init，",
+          "startSec": 3.2,
+          "endSec": 7.47
+        },
+        {
+          "text": "它完成初始化，我们不改。",
+          "startSec": 7.72,
+          "endSec": 10.77
+        },
+        {
+          "text": "另一个是我们要补的启动函数。",
+          "startSec": 11.02,
+          "endSec": 14.36
+        },
+        {
+          "text": "在用户代码区调用 HAL 下划线 TIM 下划线 PWM 下划线 Start，",
+          "startSec": 14.61,
+          "endSec": 21.71
+        },
+        {
+          "text": "第一个参数是定时器句柄 htim3，",
+          "startSec": 21.96,
+          "endSec": 25.63
+        },
+        {
+          "text": "第二个参数是通道 TIM 下划线 CHANNEL 下划线 1。",
+          "startSec": 25.88,
+          "endSec": 31.02
+        },
+        {
+          "text": "不调用它，引脚不会有波形。",
+          "startSec": 31.27,
+          "endSec": 34.75
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s11",
+      "start": 8795,
+      "durFrames": 963,
+      "narration": "assets/narration/stm32-breathing/s11.mp3",
+      "subs": [
+        {
+          "text": "主循环里改占空比。",
+          "startSec": 0.0,
+          "endSec": 2.62
+        },
+        {
+          "text": "用宏 HAL 下划线 TIM 下划线 SET 下划线 COMPARE，",
+          "startSec": 2.87,
+          "endSec": 7.93
+        },
+        {
+          "text": "把 CCR 写成新的数值。",
+          "startSec": 8.18,
+          "endSec": 11.42
+        },
+        {
+          "text": "这里有两个变量。",
+          "startSec": 11.67,
+          "endSec": 13.9
+        },
+        {
+          "text": "duty 记录当前占空比，",
+          "startSec": 14.15,
+          "endSec": 16.77
+        },
+        {
+          "text": "dir 记录变化方向。",
+          "startSec": 17.02,
+          "endSec": 19.66
+        },
+        {
+          "text": "duty 每次加一，",
+          "startSec": 19.91,
+          "endSec": 21.85
+        },
+        {
+          "text": "到九百九十九就把 dir 改成减。",
+          "startSec": 22.1,
+          "endSec": 26.09
+        },
+        {
+          "text": "减到零再改回加。",
+          "startSec": 26.34,
+          "endSec": 28.71
+        },
+        {
+          "text": "每改一次延时两毫秒。",
+          "startSec": 28.96,
+          "endSec": 31.87
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s12",
+      "start": 9770,
+      "durFrames": 720,
+      "narration": "assets/narration/stm32-breathing/s12.mp3",
+      "subs": [
+        {
+          "text": "算一下呼吸周期。",
+          "startSec": 0.0,
+          "endSec": 2.38
+        },
+        {
+          "text": "从零加到九百九十九，",
+          "startSec": 2.63,
+          "endSec": 5.55
+        },
+        {
+          "text": "一共一千步，每步两毫秒，",
+          "startSec": 5.8,
+          "endSec": 8.88
+        },
+        {
+          "text": "亮起来要两秒。",
+          "startSec": 9.13,
+          "endSec": 11.31
+        },
+        {
+          "text": "再减回去又是两秒，",
+          "startSec": 11.56,
+          "endSec": 14.2
+        },
+        {
+          "text": "一个完整呼吸大约四秒。",
+          "startSec": 14.45,
+          "endSec": 17.38
+        },
+        {
+          "text": "想要更快，就把步长加大，",
+          "startSec": 17.63,
+          "endSec": 20.77
+        },
+        {
+          "text": "或者把延时缩短。",
+          "startSec": 21.02,
+          "endSec": 23.59
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s13",
+      "start": 10502,
+      "durFrames": 1026,
+      "narration": "assets/narration/stm32-breathing/s13.mp3",
+      "subs": [
+        {
+          "text": "下载之前确认三件事。",
+          "startSec": 0.0,
+          "endSec": 2.95
+        },
+        {
+          "text": "第一，PA6 要串二百二十欧电阻再接 LED，",
+          "startSec": 3.2,
+          "endSec": 7.76
+        },
+        {
+          "text": "不能直接把 LED 接到引脚上。",
+          "startSec": 8.01,
+          "endSec": 11.16
+        },
+        {
+          "text": "第二，PC13 那颗灯没有定时器通道，",
+          "startSec": 11.41,
+          "endSec": 15.92
+        },
+        {
+          "text": "硬件 PWM 必须换到 PA6。",
+          "startSec": 16.17,
+          "endSec": 20.1
+        },
+        {
+          "text": "第三，烧录后按一次复位键。",
+          "startSec": 20.35,
+          "endSec": 23.79
+        },
+        {
+          "text": "正常现象是灯缓慢变亮再变暗，",
+          "startSec": 24.04,
+          "endSec": 27.92
+        },
+        {
+          "text": "用示波器看 PA6，",
+          "startSec": 28.17,
+          "endSec": 30.77
+        },
+        {
+          "text": "能看到一千赫兹的方波。",
+          "startSec": 31.02,
+          "endSec": 33.87
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s14",
+      "start": 11540,
+      "durFrames": 912,
+      "narration": "assets/narration/stm32-breathing/s14.mp3",
+      "subs": [
+        {
+          "text": "做不出来，先看这四个问题。",
+          "startSec": 0.0,
+          "endSec": 3.38
+        },
+        {
+          "text": "灯完全不亮，",
+          "startSec": 3.63,
+          "endSec": 5.55
+        },
+        {
+          "text": "多半是漏了启动函数，",
+          "startSec": 5.8,
+          "endSec": 8.52
+        },
+        {
+          "text": "或者 LED 方向接反。",
+          "startSec": 8.77,
+          "endSec": 11.33
+        },
+        {
+          "text": "灯一直最亮，",
+          "startSec": 11.58,
+          "endSec": 13.38
+        },
+        {
+          "text": "检查 CCR 有没有真的在改。",
+          "startSec": 13.63,
+          "endSec": 17.23
+        },
+        {
+          "text": "看不到呼吸只看到闪烁，",
+          "startSec": 17.48,
+          "endSec": 20.46
+        },
+        {
+          "text": "说明 PWM 频率太低。",
+          "startSec": 20.71,
+          "endSec": 24.02
+        },
+        {
+          "text": "呼吸不够顺滑，",
+          "startSec": 24.27,
+          "endSec": 26.41
+        },
+        {
+          "text": "把步长调小，延时也调小。",
+          "startSec": 26.66,
+          "endSec": 30.11
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s15",
+      "start": 12464,
+      "durFrames": 1146,
+      "narration": "assets/narration/stm32-breathing/s15.mp3",
+      "subs": [
+        {
+          "text": "最后和 STC 的软件 PWM 做个对比。",
+          "startSec": 0.0,
+          "endSec": 4.85
+        },
+        {
+          "text": "软件 PWM 每翻转一次都要进中断，",
+          "startSec": 5.1,
+          "endSec": 9.63
+        },
+        {
+          "text": "硬件 PWM 全程不进中断。",
+          "startSec": 9.88,
+          "endSec": 13.65
+        },
+        {
+          "text": "软件 PWM 的精度受中断抖动影响，",
+          "startSec": 13.9,
+          "endSec": 18.41
+        },
+        {
+          "text": "硬件 PWM 由时钟保证，非常稳。",
+          "startSec": 18.66,
+          "endSec": 22.96
+        },
+        {
+          "text": "软件 PWM 占用大量 CPU，",
+          "startSec": 23.21,
+          "endSec": 27.17
+        },
+        {
+          "text": "硬件 PWM 几乎不占 CPU。",
+          "startSec": 27.42,
+          "endSec": 31.28
+        },
+        {
+          "text": "代价是引脚被限定在定时器通道上，",
+          "startSec": 31.53,
+          "endSec": 35.66
+        },
+        {
+          "text": "不能随便换。",
+          "startSec": 35.91,
+          "endSec": 37.83
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s16",
+      "start": 13622,
+      "durFrames": 997,
+      "narration": "assets/narration/stm32-breathing/s16.mp3",
+      "subs": [
+        {
+          "text": "这一讲我们做了三件事。",
+          "startSec": 0.0,
+          "endSec": 2.78
+        },
+        {
+          "text": "理解了 CNT、ARR、CCR 三个寄存器，",
+          "startSec": 3.03,
+          "endSec": 7.93
+        },
+        {
+          "text": "算出了一千赫兹对应的参数，",
+          "startSec": 8.18,
+          "endSec": 11.47
+        },
+        {
+          "text": "用 CubeMX 配置 TIM3 并写出呼吸效果。",
+          "startSec": 11.72,
+          "endSec": 16.3
+        },
+        {
+          "text": "硬件 PWM 是电机调速、",
+          "startSec": 16.55,
+          "endSec": 20.06
+        },
+        {
+          "text": "舵机控制、调光调温的共同基础。",
+          "startSec": 20.31,
+          "endSec": 24.03
+        },
+        {
+          "text": "下一讲我们回到按键，",
+          "startSec": 24.28,
+          "endSec": 26.94
+        },
+        {
+          "text": "用外部中断 EXTI 做按键响应。",
+          "startSec": 27.19,
+          "endSec": 31.01
+        },
+        {
+          "text": "谢谢大家。",
+          "startSec": 31.26,
+          "endSec": 32.89
+        }
+      ],
+      "engine": "winrt"
+    }
+  ]
+}

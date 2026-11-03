@@ -38,5 +38,10 @@ fix_relative_paths.py
 # 本地参考资料（含个人信息，不公开推送）
 ref/
 
+# Remotion 视频工程（含大体积 node_modules 与渲染产物，不公开推送）
+remotion-videos/node_modules/
+remotion-videos/output/
+remotion-videos/.remotion/
+
 # 评审与草稿文件（不公开推送）
 review_feedback.md

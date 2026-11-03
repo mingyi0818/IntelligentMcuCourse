@@ -1,0 +1,561 @@
+{
+  "fps": 30,
+  "total": 9574,
+  "scenes": [
+    {
+      "id": "s1",
+      "start": 0,
+      "durFrames": 809,
+      "narration": "assets/narration/app-smart-car/s1.mp3",
+      "subs": [
+        {
+          "text": "大家好，我是曾镜源。",
+          "startSec": 0.0,
+          "endSec": 2.81
+        },
+        {
+          "text": "应用案例第三类：智能小车，",
+          "startSec": 3.06,
+          "endSec": 6.2
+        },
+        {
+          "text": "对应课程网站的智能交通类",
+          "startSec": 6.45,
+          "endSec": 9.76
+        },
+        {
+          "text": "和机器人无人系统类，",
+          "startSec": 10.01,
+          "endSec": 12.85
+        },
+        {
+          "text": "合计二十多个案例。",
+          "startSec": 13.1,
+          "endSec": 15.54
+        },
+        {
+          "text": "小车是单片机竞赛里的常青树，",
+          "startSec": 15.79,
+          "endSec": 19.47
+        },
+        {
+          "text": "这一讲拆解三个代表案例，",
+          "startSec": 19.72,
+          "endSec": 22.88
+        },
+        {
+          "text": "看懂一辆车怎么从零造出来。",
+          "startSec": 23.13,
+          "endSec": 26.59
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s2",
+      "start": 821,
+      "durFrames": 843,
+      "narration": "assets/narration/app-smart-car/s2.mp3",
+      "subs": [
+        {
+          "text": "智能小车为什么是经典选题？",
+          "startSec": 0.0,
+          "endSec": 3.41
+        },
+        {
+          "text": "因为它是移动的综合实验平台：",
+          "startSec": 3.66,
+          "endSec": 7.35
+        },
+        {
+          "text": "电机控制、传感器融合、",
+          "startSec": 7.6,
+          "endSec": 10.6
+        },
+        {
+          "text": "路径决策、无线通信，",
+          "startSec": 10.85,
+          "endSec": 13.52
+        },
+        {
+          "text": "全都能在四个轮子上练习。",
+          "startSec": 13.77,
+          "endSec": 16.96
+        },
+        {
+          "text": "而且调试过程看得见摸得着，",
+          "startSec": 17.21,
+          "endSec": 20.52
+        },
+        {
+          "text": "车跑偏了、撞墙了，问题直观，",
+          "startSec": 20.77,
+          "endSec": 24.25
+        },
+        {
+          "text": "非常适合团队分工和迭代。",
+          "startSec": 24.5,
+          "endSec": 27.72
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s3",
+      "start": 1676,
+      "durFrames": 1022,
+      "narration": "assets/narration/app-smart-car/s3.mp3",
+      "subs": [
+        {
+          "text": "案例一：循迹避障小车，",
+          "startSec": 0.0,
+          "endSec": 2.95
+        },
+        {
+          "text": "所有人的第一辆车。",
+          "startSec": 3.2,
+          "endSec": 5.58
+        },
+        {
+          "text": "红外对管贴地检测黑线，",
+          "startSec": 5.83,
+          "endSec": 8.95
+        },
+        {
+          "text": "超声波模块测前方距离，",
+          "startSec": 9.2,
+          "endSec": 12.34
+        },
+        {
+          "text": "STM32 输出 PWM 控制两路电机，",
+          "startSec": 12.59,
+          "endSec": 17.44
+        },
+        {
+          "text": "差速实现转向。",
+          "startSec": 17.69,
+          "endSec": 19.92
+        },
+        {
+          "text": "循迹靠比较左右探头的状态，",
+          "startSec": 20.17,
+          "endSec": 23.63
+        },
+        {
+          "text": "避障靠距离阈值刹车。",
+          "startSec": 23.88,
+          "endSec": 26.59
+        },
+        {
+          "text": "技术核心是 PWM 调速，",
+          "startSec": 26.84,
+          "endSec": 30.42
+        },
+        {
+          "text": "正是呼吸灯实验的放大版。",
+          "startSec": 30.67,
+          "endSec": 33.79
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s4",
+      "start": 2710,
+      "durFrames": 931,
+      "narration": "assets/narration/app-smart-car/s4.mp3",
+      "subs": [
+        {
+          "text": "案例二：自动泊车系统。",
+          "startSec": 0.0,
+          "endSec": 2.93
+        },
+        {
+          "text": "基于多传感器融合，",
+          "startSec": 3.18,
+          "endSec": 5.79
+        },
+        {
+          "text": "超声波阵列探测车位，",
+          "startSec": 6.04,
+          "endSec": 8.9
+        },
+        {
+          "text": "编码器测量轮速和位移，",
+          "startSec": 9.15,
+          "endSec": 12.2
+        },
+        {
+          "text": "陀螺仪感知车身姿态，",
+          "startSec": 12.45,
+          "endSec": 15.21
+        },
+        {
+          "text": "主控融合三路数据规划泊车路径。",
+          "startSec": 15.46,
+          "endSec": 19.39
+        },
+        {
+          "text": "难点在融合：",
+          "startSec": 19.64,
+          "endSec": 21.61
+        },
+        {
+          "text": "单一传感器都有误差，",
+          "startSec": 21.86,
+          "endSec": 24.65
+        },
+        {
+          "text": "互补才能定位。",
+          "startSec": 24.9,
+          "endSec": 27.03
+        },
+        {
+          "text": "这是往机器人方向进阶的一步。",
+          "startSec": 27.28,
+          "endSec": 30.74
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s5",
+      "start": 3653,
+      "durFrames": 879,
+      "narration": "assets/narration/app-smart-car/s5.mp3",
+      "subs": [
+        {
+          "text": "案例三：自动货物搬运小车，",
+          "startSec": 0.0,
+          "endSec": 3.26
+        },
+        {
+          "text": "工业与安防类里的代表。",
+          "startSec": 3.51,
+          "endSec": 6.25
+        },
+        {
+          "text": "车体加机械臂或者托盘，",
+          "startSec": 6.5,
+          "endSec": 9.57
+        },
+        {
+          "text": "沿磁条或色带规划的路线行驶，",
+          "startSec": 9.82,
+          "endSec": 13.73
+        },
+        {
+          "text": "到站停靠、装载、返回，",
+          "startSec": 13.98,
+          "endSec": 17.06
+        },
+        {
+          "text": "本质是 AGV 的缩小版。",
+          "startSec": 17.31,
+          "endSec": 20.31
+        },
+        {
+          "text": "它考察的是系统可靠性：",
+          "startSec": 20.56,
+          "endSec": 23.6
+        },
+        {
+          "text": "连续运行不出错，",
+          "startSec": 23.85,
+          "endSec": 26.21
+        },
+        {
+          "text": "比炫酷功能更重要。",
+          "startSec": 26.46,
+          "endSec": 28.95
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s6",
+      "start": 4544,
+      "durFrames": 926,
+      "narration": "assets/narration/app-smart-car/s6.mp3",
+      "subs": [
+        {
+          "text": "小车的通用骨架：",
+          "startSec": 0.0,
+          "endSec": 2.23
+        },
+        {
+          "text": "动力层，电机加驱动模块，",
+          "startSec": 2.48,
+          "endSec": 5.65
+        },
+        {
+          "text": "PWM 调速、差速转向；",
+          "startSec": 5.9,
+          "endSec": 9.26
+        },
+        {
+          "text": "感知层，红外、超声波、编码器、陀螺仪；",
+          "startSec": 9.51,
+          "endSec": 14.31
+        },
+        {
+          "text": "决策层，循迹逻辑、避障逻辑、路径规划；",
+          "startSec": 14.56,
+          "endSec": 19.12
+        },
+        {
+          "text": "电源层，电池加稳压，",
+          "startSec": 19.37,
+          "endSec": 22.23
+        },
+        {
+          "text": "电机噪音大，数字电路要单独供电。",
+          "startSec": 22.48,
+          "endSec": 26.39
+        },
+        {
+          "text": "四层里任何一层薄弱，车都不听话。",
+          "startSec": 26.64,
+          "endSec": 30.45
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s7",
+      "start": 5482,
+      "durFrames": 1134,
+      "narration": "assets/narration/app-smart-car/s7.mp3",
+      "subs": [
+        {
+          "text": "课程知识怎么对接？",
+          "startSec": 0.0,
+          "endSec": 2.35
+        },
+        {
+          "text": "PWM 调速对应呼吸灯实验，",
+          "startSec": 2.6,
+          "endSec": 6.39
+        },
+        {
+          "text": "同一个定时器输出，从调光变成调转速；",
+          "startSec": 6.64,
+          "endSec": 11.3
+        },
+        {
+          "text": "超声波测距用定时器捕获脉宽，",
+          "startSec": 11.55,
+          "endSec": 15.27
+        },
+        {
+          "text": "对应定时器中断实验；",
+          "startSec": 15.52,
+          "endSec": 18.26
+        },
+        {
+          "text": "按键遥控对应按键与中断实验；",
+          "startSec": 18.51,
+          "endSec": 22.13
+        },
+        {
+          "text": "循迹判断就是 if 条件的组合。",
+          "startSec": 22.38,
+          "endSec": 25.86
+        },
+        {
+          "text": "新课是电机驱动模块，",
+          "startSec": 26.11,
+          "endSec": 28.89
+        },
+        {
+          "text": "TB6612 或 L298N，",
+          "startSec": 29.14,
+          "endSec": 32.55
+        },
+        {
+          "text": "学会一路 PWM 加两个方向引脚就够。",
+          "startSec": 32.8,
+          "endSec": 37.53
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s8",
+      "start": 6628,
+      "durFrames": 1027,
+      "narration": "assets/narration/app-smart-car/s8.mp3",
+      "subs": [
+        {
+          "text": "选题建议三条。",
+          "startSec": 0.0,
+          "endSec": 2.3
+        },
+        {
+          "text": "第一，底盘先买现成的，",
+          "startSec": 2.55,
+          "endSec": 5.67
+        },
+        {
+          "text": "自己焊车架费时且跑不直，",
+          "startSec": 5.92,
+          "endSec": 9.45
+        },
+        {
+          "text": "把精力留给控制和感知；",
+          "startSec": 9.7,
+          "endSec": 12.73
+        },
+        {
+          "text": "第二，供电认真设计，",
+          "startSec": 12.98,
+          "endSec": 15.64
+        },
+        {
+          "text": "电机启动瞬间电流大，",
+          "startSec": 15.89,
+          "endSec": 18.7
+        },
+        {
+          "text": "单片机最好由独立稳压供电，",
+          "startSec": 18.95,
+          "endSec": 22.36
+        },
+        {
+          "text": "否则动不动就复位；",
+          "startSec": 22.61,
+          "endSec": 25.15
+        },
+        {
+          "text": "第三，加状态指示，",
+          "startSec": 25.4,
+          "endSec": 27.87
+        },
+        {
+          "text": "几个 LED 标明循迹和避障状态，",
+          "startSec": 28.12,
+          "endSec": 31.7
+        },
+        {
+          "text": "调试效率翻倍。",
+          "startSec": 31.95,
+          "endSec": 34.01
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s9",
+      "start": 7667,
+      "durFrames": 985,
+      "narration": "assets/narration/app-smart-car/s9.mp3",
+      "subs": [
+        {
+          "text": "这一类的坑主要有三个。",
+          "startSec": 0.0,
+          "endSec": 2.71
+        },
+        {
+          "text": "第一，PWM 频率选错，",
+          "startSec": 2.96,
+          "endSec": 6.39
+        },
+        {
+          "text": "低于 1 千赫兹电机会有啸叫，",
+          "startSec": 6.64,
+          "endSec": 9.98
+        },
+        {
+          "text": "一般选 10 到 20 千赫兹；",
+          "startSec": 10.23,
+          "endSec": 13.28
+        },
+        {
+          "text": "第二，红外循迹怕光，",
+          "startSec": 13.53,
+          "endSec": 16.41
+        },
+        {
+          "text": "阳光和灯光干扰探头，",
+          "startSec": 16.66,
+          "endSec": 19.61
+        },
+        {
+          "text": "现场答辩要备遮光条；",
+          "startSec": 19.86,
+          "endSec": 22.72
+        },
+        {
+          "text": "第三，超声波有盲区，",
+          "startSec": 22.97,
+          "endSec": 25.85
+        },
+        {
+          "text": "两厘米以内读数不可信，",
+          "startSec": 26.1,
+          "endSec": 28.95
+        },
+        {
+          "text": "急停逻辑要加最小距离保护。",
+          "startSec": 29.2,
+          "endSec": 32.54
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s10",
+      "start": 8664,
+      "durFrames": 910,
+      "narration": "assets/narration/app-smart-car/s10.mp3",
+      "subs": [
+        {
+          "text": "小结一下。",
+          "startSec": 0.0,
+          "endSec": 1.63
+        },
+        {
+          "text": "智能小车是移动的综合实验台，",
+          "startSec": 1.88,
+          "endSec": 5.39
+        },
+        {
+          "text": "骨架是动力、感知、决策、电源四层。",
+          "startSec": 5.64,
+          "endSec": 9.91
+        },
+        {
+          "text": "课程里的 PWM、定时器、中断实验",
+          "startSec": 10.16,
+          "endSec": 14.67
+        },
+        {
+          "text": "全部直接复用，",
+          "startSec": 14.92,
+          "endSec": 17.03
+        },
+        {
+          "text": "新增的只有电机驱动模块。",
+          "startSec": 17.28,
+          "endSec": 20.35
+        },
+        {
+          "text": "推荐作为小组项目练手。",
+          "startSec": 20.6,
+          "endSec": 23.7
+        },
+        {
+          "text": "下一讲我们看最后一类：能耗监测。",
+          "startSec": 23.95,
+          "endSec": 27.93
+        },
+        {
+          "text": "我们下次见。",
+          "startSec": 28.18,
+          "endSec": 30.03
+        }
+      ],
+      "engine": "winrt"
+    }
+  ]
+}

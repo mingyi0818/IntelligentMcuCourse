@@ -1,0 +1,628 @@
+{
+  "fps": 30,
+  "total": 10681,
+  "scenes": [
+    {
+      "id": "s1",
+      "start": 0,
+      "durFrames": 557,
+      "narration": "assets/narration/stc-timer-interrupt/s1.mp3",
+      "subs": [
+        {
+          "text": "大家好，我是曾镜源。",
+          "startSec": 0.0,
+          "endSec": 2.81
+        },
+        {
+          "text": "前面几讲我们一直用 DelayMs 做延时。",
+          "startSec": 3.06,
+          "endSec": 7.38
+        },
+        {
+          "text": "这一讲要解决它的问题，",
+          "startSec": 7.63,
+          "endSec": 10.46
+        },
+        {
+          "text": "学习单片机的定时器中断。",
+          "startSec": 10.71,
+          "endSec": 13.9
+        },
+        {
+          "text": "这是从能用，到跑得准的关键一步。",
+          "startSec": 14.15,
+          "endSec": 17.99
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s2",
+      "start": 569,
+      "durFrames": 858,
+      "narration": "assets/narration/stc-timer-interrupt/s2.mp3",
+      "subs": [
+        {
+          "text": "先看软件延时的问题在哪。",
+          "startSec": 0.0,
+          "endSec": 3.1
+        },
+        {
+          "text": "DelayMs 的本质是空转，",
+          "startSec": 3.35,
+          "endSec": 6.08
+        },
+        {
+          "text": "CPU 什么也不能干，只能数数。",
+          "startSec": 6.33,
+          "endSec": 10.1
+        },
+        {
+          "text": "而且它不准。",
+          "startSec": 10.35,
+          "endSec": 12.27
+        },
+        {
+          "text": "换一个晶振频率，延时就变了。",
+          "startSec": 12.52,
+          "endSec": 16.07
+        },
+        {
+          "text": "编译器一优化，循环次数也会变。",
+          "startSec": 16.32,
+          "endSec": 20.16
+        },
+        {
+          "text": "更麻烦的是，它会把整个程序卡住。",
+          "startSec": 20.41,
+          "endSec": 24.28
+        },
+        {
+          "text": "这三点决定了它只能做粗延时。",
+          "startSec": 24.53,
+          "endSec": 28.17
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s3",
+      "start": 1439,
+      "durFrames": 866,
+      "narration": "assets/narration/stc-timer-interrupt/s3.mp3",
+      "subs": [
+        {
+          "text": "那精确定时靠什么？靠定时器。",
+          "startSec": 0.0,
+          "endSec": 4.32
+        },
+        {
+          "text": "51 单片机内部有两个定时器，",
+          "startSec": 4.57,
+          "endSec": 8.43
+        },
+        {
+          "text": "分别叫 T0 和 T1。",
+          "startSec": 8.68,
+          "endSec": 11.32
+        },
+        {
+          "text": "它本质上是一个计数器，",
+          "startSec": 11.57,
+          "endSec": 14.43
+        },
+        {
+          "text": "每来一个机器周期就加一。",
+          "startSec": 14.68,
+          "endSec": 17.82
+        },
+        {
+          "text": "加到最大值溢出时，",
+          "startSec": 18.07,
+          "endSec": 20.69
+        },
+        {
+          "text": "硬件自动置位溢出标志，",
+          "startSec": 20.94,
+          "endSec": 23.82
+        },
+        {
+          "text": "如果开了中断，就会跳去执行中断函数。",
+          "startSec": 24.07,
+          "endSec": 28.46
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s4",
+      "start": 2317,
+      "durFrames": 834,
+      "narration": "assets/narration/stc-timer-interrupt/s4.mp3",
+      "subs": [
+        {
+          "text": "定时器有四种工作方式。",
+          "startSec": 0.0,
+          "endSec": 2.9
+        },
+        {
+          "text": "方式零是十三位定时器，很少用。",
+          "startSec": 3.15,
+          "endSec": 7.19
+        },
+        {
+          "text": "方式一是十六位定时器，最常用。",
+          "startSec": 7.44,
+          "endSec": 11.3
+        },
+        {
+          "text": "方式二是八位自动重装，",
+          "startSec": 11.55,
+          "endSec": 14.62
+        },
+        {
+          "text": "适合做串口波特率发生器。",
+          "startSec": 14.87,
+          "endSec": 18.21
+        },
+        {
+          "text": "方式三只用得到 T0，拆成两个八位，",
+          "startSec": 18.46,
+          "endSec": 22.8
+        },
+        {
+          "text": "一般不用。",
+          "startSec": 23.05,
+          "endSec": 24.59
+        },
+        {
+          "text": "我们这一讲用方式一。",
+          "startSec": 24.84,
+          "endSec": 27.43
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s5",
+      "start": 3163,
+      "durFrames": 891,
+      "narration": "assets/narration/stc-timer-interrupt/s5.mp3",
+      "subs": [
+        {
+          "text": "接下来算初值，这是重点。",
+          "startSec": 0.0,
+          "endSec": 3.24
+        },
+        {
+          "text": "定时器是加计数，加到六万五千五百三十六溢出。",
+          "startSec": 3.49,
+          "endSec": 8.67
+        },
+        {
+          "text": "所以我们要从某个初值开始数。",
+          "startSec": 8.92,
+          "endSec": 12.55
+        },
+        {
+          "text": "先算一个机器周期多长。",
+          "startSec": 12.8,
+          "endSec": 15.85
+        },
+        {
+          "text": "晶振是十一点零五九二兆，",
+          "startSec": 16.1,
+          "endSec": 19.12
+        },
+        {
+          "text": "机器周期等于十二除以晶振，",
+          "startSec": 19.37,
+          "endSec": 22.75
+        },
+        {
+          "text": "大约是零点一零八五微秒，",
+          "startSec": 23.0,
+          "endSec": 26.15
+        },
+        {
+          "text": "也就是一点零八五微秒。",
+          "startSec": 26.4,
+          "endSec": 29.33
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s6",
+      "start": 4066,
+      "durFrames": 889,
+      "narration": "assets/narration/stc-timer-interrupt/s6.mp3",
+      "subs": [
+        {
+          "text": "假设我们要定时五十毫秒。",
+          "startSec": 0.0,
+          "endSec": 3.24
+        },
+        {
+          "text": "五十毫秒等于五万个微秒。",
+          "startSec": 3.49,
+          "endSec": 6.71
+        },
+        {
+          "text": "除以一点零八五微秒，",
+          "startSec": 6.96,
+          "endSec": 9.64
+        },
+        {
+          "text": "大约需要四万六千零八十五个机器周期。",
+          "startSec": 9.89,
+          "endSec": 14.21
+        },
+        {
+          "text": "用六万五千五百三十六减掉它，",
+          "startSec": 14.46,
+          "endSec": 18.02
+        },
+        {
+          "text": "得到一万九千四百五十一，",
+          "startSec": 18.27,
+          "endSec": 21.34
+        },
+        {
+          "text": "换算成十六进制是四 B F D。",
+          "startSec": 21.59,
+          "endSec": 24.97
+        },
+        {
+          "text": "所以高八位写四 B，低八位写 F D。",
+          "startSec": 25.22,
+          "endSec": 29.28
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s7",
+      "start": 4967,
+      "durFrames": 832,
+      "narration": "assets/narration/stc-timer-interrupt/s7.mp3",
+      "subs": [
+        {
+          "text": "配置定时器要操作两个寄存器。",
+          "startSec": 0.0,
+          "endSec": 3.74
+        },
+        {
+          "text": "TMOD 决定工作方式，",
+          "startSec": 3.99,
+          "endSec": 6.83
+        },
+        {
+          "text": "低四位管 T0，高四位管 T1。",
+          "startSec": 7.08,
+          "endSec": 10.68
+        },
+        {
+          "text": "TCON 里有启动位和溢出标志。",
+          "startSec": 10.93,
+          "endSec": 14.69
+        },
+        {
+          "text": "程序里这样写：",
+          "startSec": 14.94,
+          "endSec": 17.06
+        },
+        {
+          "text": "TMOD 先清零再或上一，",
+          "startSec": 17.31,
+          "endSec": 20.67
+        },
+        {
+          "text": "表示 T0 方式一。",
+          "startSec": 20.92,
+          "endSec": 23.2
+        },
+        {
+          "text": "然后给 TH0 和 TL0 赋初值。",
+          "startSec": 23.45,
+          "endSec": 27.29
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s8",
+      "start": 5811,
+      "durFrames": 812,
+      "narration": "assets/narration/stc-timer-interrupt/s8.mp3",
+      "subs": [
+        {
+          "text": "还要开三个开关。",
+          "startSec": 0.0,
+          "endSec": 2.47
+        },
+        {
+          "text": "ET0 是定时器零中断允许，",
+          "startSec": 2.72,
+          "endSec": 6.25
+        },
+        {
+          "text": "TR0 是定时器零启动位，",
+          "startSec": 6.5,
+          "endSec": 9.88
+        },
+        {
+          "text": "EA 是总中断开关。",
+          "startSec": 10.13,
+          "endSec": 12.49
+        },
+        {
+          "text": "三个都要打开，缺一不可。",
+          "startSec": 12.74,
+          "endSec": 15.9
+        },
+        {
+          "text": "很多人写完发现没反应，",
+          "startSec": 16.15,
+          "endSec": 19.35
+        },
+        {
+          "text": "就是忘了开 EA。",
+          "startSec": 19.6,
+          "endSec": 21.61
+        },
+        {
+          "text": "记住：中断就像门，ET 是门锁，EA 是大门。",
+          "startSec": 21.86,
+          "endSec": 26.69
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s9",
+      "start": 6635,
+      "durFrames": 757,
+      "narration": "assets/narration/stc-timer-interrupt/s9.mp3",
+      "subs": [
+        {
+          "text": "中断函数有固定的写法。",
+          "startSec": 0.0,
+          "endSec": 2.76
+        },
+        {
+          "text": "函数名随便起，",
+          "startSec": 3.01,
+          "endSec": 5.36
+        },
+        {
+          "text": "但后面必须跟 interrupt 加编号。",
+          "startSec": 5.61,
+          "endSec": 9.16
+        },
+        {
+          "text": "定时器零的编号是一。",
+          "startSec": 9.41,
+          "endSec": 12.27
+        },
+        {
+          "text": "另外这个函数不能有返回值，",
+          "startSec": 12.52,
+          "endSec": 15.98
+        },
+        {
+          "text": "也不能被别的地方调用。",
+          "startSec": 16.23,
+          "endSec": 19.01
+        },
+        {
+          "text": "最关键的，",
+          "startSec": 19.26,
+          "endSec": 20.82
+        },
+        {
+          "text": "进入函数后要重新装一次初值。",
+          "startSec": 21.07,
+          "endSec": 24.81
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s10",
+      "start": 7404,
+      "durFrames": 814,
+      "narration": "assets/narration/stc-timer-interrupt/s10.mp3",
+      "subs": [
+        {
+          "text": "为什么要重装初值呢。",
+          "startSec": 0.0,
+          "endSec": 2.76
+        },
+        {
+          "text": "方式一不是自动重装的，",
+          "startSec": 3.01,
+          "endSec": 5.87
+        },
+        {
+          "text": "溢出后计数器会从零开始继续数，",
+          "startSec": 6.12,
+          "endSec": 10.12
+        },
+        {
+          "text": "这样定时就变成了六万五千多个周期，",
+          "startSec": 10.37,
+          "endSec": 14.5
+        },
+        {
+          "text": "误差非常大。",
+          "startSec": 14.75,
+          "endSec": 16.67
+        },
+        {
+          "text": "所以每次进中断，",
+          "startSec": 16.92,
+          "endSec": 19.35
+        },
+        {
+          "text": "都要把 TH0 和 TL0 再写一遍。",
+          "startSec": 19.6,
+          "endSec": 23.65
+        },
+        {
+          "text": "这一点和方式二不一样。",
+          "startSec": 23.9,
+          "endSec": 26.78
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s11",
+      "start": 8230,
+      "durFrames": 816,
+      "narration": "assets/narration/stc-timer-interrupt/s11.mp3",
+      "subs": [
+        {
+          "text": "我们把 LED 和定时器结合起来。",
+          "startSec": 0.0,
+          "endSec": 3.58
+        },
+        {
+          "text": "让 T0 每五十毫秒中断一次，",
+          "startSec": 3.83,
+          "endSec": 7.23
+        },
+        {
+          "text": "中断里累加计数，",
+          "startSec": 7.48,
+          "endSec": 9.74
+        },
+        {
+          "text": "累计二十次就是整整一秒。",
+          "startSec": 9.99,
+          "endSec": 13.23
+        },
+        {
+          "text": "再用秒数控制 LED 翻转，",
+          "startSec": 13.48,
+          "endSec": 16.34
+        },
+        {
+          "text": "就得到一个精确的一秒闪烁。",
+          "startSec": 16.59,
+          "endSec": 19.78
+        },
+        {
+          "text": "和 DelayMs 版本对比着看，",
+          "startSec": 20.03,
+          "endSec": 23.27
+        },
+        {
+          "text": "你会发现主循环完全空着。",
+          "startSec": 23.52,
+          "endSec": 26.78
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s12",
+      "start": 9058,
+      "durFrames": 737,
+      "narration": "assets/narration/stc-timer-interrupt/s12.mp3",
+      "subs": [
+        {
+          "text": "程序跑起来后我们对一下时间。",
+          "startSec": 0.0,
+          "endSec": 3.6
+        },
+        {
+          "text": "用手机秒表对照，",
+          "startSec": 3.85,
+          "endSec": 6.23
+        },
+        {
+          "text": "一分钟内几乎看不出偏差。",
+          "startSec": 6.48,
+          "endSec": 9.55
+        },
+        {
+          "text": "这就是晶振定时的好处。",
+          "startSec": 9.8,
+          "endSec": 12.65
+        },
+        {
+          "text": "主循环空出来以后，",
+          "startSec": 12.9,
+          "endSec": 15.42
+        },
+        {
+          "text": "你可以同时做按键扫描、",
+          "startSec": 15.67,
+          "endSec": 18.84
+        },
+        {
+          "text": "数码管刷新、串口收发，",
+          "startSec": 19.09,
+          "endSec": 22.24
+        },
+        {
+          "text": "互不干扰。",
+          "startSec": 22.49,
+          "endSec": 24.12
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s13",
+      "start": 9807,
+      "durFrames": 874,
+      "narration": "assets/narration/stc-timer-interrupt/s13.mp3",
+      "subs": [
+        {
+          "text": "这一讲的核心是三件事。",
+          "startSec": 0.0,
+          "endSec": 2.9
+        },
+        {
+          "text": "第一，定时器是硬件计数器，不占 CPU。",
+          "startSec": 3.15,
+          "endSec": 7.81
+        },
+        {
+          "text": "第二，方式一必须手动重装初值。",
+          "startSec": 8.06,
+          "endSec": 11.95
+        },
+        {
+          "text": "第三，ET、TR、EA 三个开关都要开。",
+          "startSec": 12.2,
+          "endSec": 16.54
+        },
+        {
+          "text": "把这三条记住，",
+          "startSec": 16.79,
+          "endSec": 18.93
+        },
+        {
+          "text": "定时器就掌握了大半。",
+          "startSec": 19.18,
+          "endSec": 21.75
+        },
+        {
+          "text": "下一讲用定时器做 PWM 呼吸灯，",
+          "startSec": 22.0,
+          "endSec": 26.41
+        },
+        {
+          "text": "我们下一讲见。",
+          "startSec": 26.66,
+          "endSec": 28.75
+        }
+      ],
+      "engine": "winrt"
+    }
+  ]
+}

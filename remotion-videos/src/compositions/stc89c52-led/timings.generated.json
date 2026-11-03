@@ -1,0 +1,540 @@
+{
+  "fps": 30,
+  "total": 10849,
+  "scenes": [
+    {
+      "id": "s1",
+      "start": 0,
+      "durFrames": 678,
+      "narration": "assets/narration/stc89c52-led/s1.mp3",
+      "subs": [
+        {
+          "text": "大家好，我是嘉应学院计算机学院的曾镜源。",
+          "startSec": 0.0,
+          "endSec": 5.13
+        },
+        {
+          "text": "今天我们来完成第一个单片机实验，",
+          "startSec": 5.38,
+          "endSec": 9.48
+        },
+        {
+          "text": "用STC89C52RC让三颗LED闪烁起来。",
+          "startSec": 9.73,
+          "endSec": 15.37
+        },
+        {
+          "text": "视频全长约六分钟，",
+          "startSec": 15.62,
+          "endSec": 17.93
+        },
+        {
+          "text": "建议准备好开发板，边看边做。",
+          "startSec": 18.18,
+          "endSec": 21.77
+        }
+      ],
+      "engine": "edge-tts"
+    },
+    {
+      "id": "s2",
+      "start": 690,
+      "durFrames": 1007,
+      "narration": "assets/narration/stc89c52-led/s2.mp3",
+      "subs": [
+        {
+          "text": "先看本次实验的内容和目的。",
+          "startSec": 0.0,
+          "endSec": 3.46
+        },
+        {
+          "text": "第一，学会用ISP软件导出Keil工程。",
+          "startSec": 3.71,
+          "endSec": 8.91
+        },
+        {
+          "text": "第二，学会在Keil里修改和编译C程序。",
+          "startSec": 9.16,
+          "endSec": 13.94
+        },
+        {
+          "text": "第三，把程序烧录到单片机并观察效果。",
+          "startSec": 14.19,
+          "endSec": 19.01
+        },
+        {
+          "text": "最后，把过程和结果整理成实验报告。",
+          "startSec": 19.26,
+          "endSec": 24.23
+        },
+        {
+          "text": "这是单片机课程的基础实验，",
+          "startSec": 24.48,
+          "endSec": 27.67
+        },
+        {
+          "text": "后面的定时器、串口都沿用这套流程。",
+          "startSec": 27.92,
+          "endSec": 32.68
+        }
+      ],
+      "engine": "edge-tts"
+    },
+    {
+      "id": "s3",
+      "start": 1709,
+      "durFrames": 1069,
+      "narration": "assets/narration/stc89c52-led/s3.mp3",
+      "subs": [
+        {
+          "text": "先来认识主控芯片STC89C52RC。",
+          "startSec": 0.0,
+          "endSec": 5.23
+        },
+        {
+          "text": "它是8051内核的8位单片机。",
+          "startSec": 5.48,
+          "endSec": 9.42
+        },
+        {
+          "text": "片内有4KB闪存和512B内存。",
+          "startSec": 9.67,
+          "endSec": 14.01
+        },
+        {
+          "text": "共有32个输入输出引脚，",
+          "startSec": 14.26,
+          "endSec": 17.41
+        },
+        {
+          "text": "分成P0到P3四个8位口。",
+          "startSec": 17.66,
+          "endSec": 21.26
+        },
+        {
+          "text": "本次就用P3.5、P3.6和P3.7。",
+          "startSec": 21.51,
+          "endSec": 26.79
+        },
+        {
+          "text": "芯片使用11.0592兆赫兹晶振，",
+          "startSec": 27.04,
+          "endSec": 31.09
+        },
+        {
+          "text": "延时的计算全靠这个频率。",
+          "startSec": 31.34,
+          "endSec": 34.77
+        }
+      ],
+      "engine": "edge-tts"
+    },
+    {
+      "id": "s4",
+      "start": 2790,
+      "durFrames": 930,
+      "narration": "assets/narration/stc89c52-led/s4.mp3",
+      "subs": [
+        {
+          "text": "接下来看硬件怎么接。",
+          "startSec": 0.0,
+          "endSec": 2.59
+        },
+        {
+          "text": "LED阳极经220欧电阻接5伏电源。",
+          "startSec": 2.84,
+          "endSec": 7.28
+        },
+        {
+          "text": "阴极接到单片机引脚上。",
+          "startSec": 7.53,
+          "endSec": 10.58
+        },
+        {
+          "text": "三颗LED各配一个电阻。",
+          "startSec": 10.83,
+          "endSec": 13.95
+        },
+        {
+          "text": "这叫灌电流接法，低电平点亮。",
+          "startSec": 14.2,
+          "endSec": 17.9
+        },
+        {
+          "text": "写0灯亮，写1灯灭。",
+          "startSec": 18.15,
+          "endSec": 21.24
+        },
+        {
+          "text": "电阻取220到470欧都可以。",
+          "startSec": 21.49,
+          "endSec": 25.6
+        },
+        {
+          "text": "接反了灯就不会亮，要注意方向。",
+          "startSec": 25.85,
+          "endSec": 30.14
+        }
+      ],
+      "engine": "edge-tts"
+    },
+    {
+      "id": "s5",
+      "start": 3732,
+      "durFrames": 1482,
+      "narration": "assets/narration/stc89c52-led/s5.mp3",
+      "subs": [
+        {
+          "text": "第一步，打开STC-ISP软件。",
+          "startSec": 0.0,
+          "endSec": 3.98
+        },
+        {
+          "text": "先选好单片机型号STC89C52RC，",
+          "startSec": 4.23,
+          "endSec": 9.71
+        },
+        {
+          "text": "一定要和开发板匹配。",
+          "startSec": 9.96,
+          "endSec": 12.52
+        },
+        {
+          "text": "再切换到范例程序页面。",
+          "startSec": 12.77,
+          "endSec": 15.73
+        },
+        {
+          "text": "在分类里找IO口的C语言例程。",
+          "startSec": 15.98,
+          "endSec": 19.91
+        },
+        {
+          "text": "点击导出，保存到指定文件夹。",
+          "startSec": 20.16,
+          "endSec": 24.15
+        },
+        {
+          "text": "建议专门建一个文件夹存放。",
+          "startSec": 24.4,
+          "endSec": 27.56
+        },
+        {
+          "text": "导出的就是现成的C语言工程文件。",
+          "startSec": 27.81,
+          "endSec": 31.77
+        },
+        {
+          "text": "这样框架就不用从零写。",
+          "startSec": 32.02,
+          "endSec": 34.93
+        },
+        {
+          "text": "延时函数用软件延时计算器生成，",
+          "startSec": 35.18,
+          "endSec": 39.45
+        },
+        {
+          "text": "时钟选11.0592兆赫兹，延时1毫秒。",
+          "startSec": 39.7,
+          "endSec": 44.6
+        },
+        {
+          "text": "把生成的延时函数加进工程。",
+          "startSec": 44.85,
+          "endSec": 48.54
+        }
+      ],
+      "engine": "edge-tts"
+    },
+    {
+      "id": "s6",
+      "start": 5226,
+      "durFrames": 1572,
+      "narration": "assets/narration/stc89c52-led/s6.mp3",
+      "subs": [
+        {
+          "text": "第二步，到Keil里修改程序。",
+          "startSec": 0.0,
+          "endSec": 3.24
+        },
+        {
+          "text": "第一次用Keil要先装STC器件库，",
+          "startSec": 3.49,
+          "endSec": 7.86
+        },
+        {
+          "text": "在ISP软件的Keil仿真设置里添加。",
+          "startSec": 8.11,
+          "endSec": 12.57
+        },
+        {
+          "text": "打开刚才导出的工程。",
+          "startSec": 12.82,
+          "endSec": 15.8
+        },
+        {
+          "text": "用sbit定义三个引脚，",
+          "startSec": 16.05,
+          "endSec": 19.12
+        },
+        {
+          "text": "对应P3.5、P3.6和P3.7。",
+          "startSec": 19.37,
+          "endSec": 24.36
+        },
+        {
+          "text": "主循环里先输出0，三灯全亮。",
+          "startSec": 24.61,
+          "endSec": 28.74
+        },
+        {
+          "text": "延时半秒后输出1，三灯全灭。",
+          "startSec": 28.99,
+          "endSec": 32.97
+        },
+        {
+          "text": "循环往复，就是三灯同步闪烁。",
+          "startSec": 33.22,
+          "endSec": 37.09
+        },
+        {
+          "text": "改完代码先保存再编译。",
+          "startSec": 37.34,
+          "endSec": 40.39
+        },
+        {
+          "text": "关键一步，在Output选项里",
+          "startSec": 40.64,
+          "endSec": 44.0
+        },
+        {
+          "text": "勾选生成HEX文件。",
+          "startSec": 44.25,
+          "endSec": 47.29
+        },
+        {
+          "text": "编译提示零错误，hex就生成了。",
+          "startSec": 47.54,
+          "endSec": 51.53
+        }
+      ],
+      "engine": "edge-tts"
+    },
+    {
+      "id": "s7",
+      "start": 6810,
+      "durFrames": 883,
+      "narration": "assets/narration/stc89c52-led/s7.mp3",
+      "subs": [
+        {
+          "text": "第三步，连接开发板。",
+          "startSec": 0.0,
+          "endSec": 2.9
+        },
+        {
+          "text": "板上的USB转串口芯片是CH340。",
+          "startSec": 3.15,
+          "endSec": 8.65
+        },
+        {
+          "text": "第一次使用要先装CH340驱动。",
+          "startSec": 8.9,
+          "endSec": 13.34
+        },
+        {
+          "text": "装好后用USB线连接电脑。",
+          "startSec": 13.59,
+          "endSec": 17.43
+        },
+        {
+          "text": "在设备管理器确认端口号，比如COM3。",
+          "startSec": 17.68,
+          "endSec": 22.38
+        },
+        {
+          "text": "端口号可能会变，",
+          "startSec": 22.63,
+          "endSec": 25.01
+        },
+        {
+          "text": "每次下载前确认一下最稳妥。",
+          "startSec": 25.26,
+          "endSec": 28.55
+        }
+      ],
+      "engine": "edge-tts"
+    },
+    {
+      "id": "s8",
+      "start": 7705,
+      "durFrames": 1033,
+      "narration": "assets/narration/stc89c52-led/s8.mp3",
+      "subs": [
+        {
+          "text": "第四步，下载程序。",
+          "startSec": 0.0,
+          "endSec": 2.71
+        },
+        {
+          "text": "回到ISP软件，选好型号和串口。",
+          "startSec": 2.96,
+          "endSec": 7.69
+        },
+        {
+          "text": "打开程序文件，选中编译好的hex。",
+          "startSec": 7.94,
+          "endSec": 12.04
+        },
+        {
+          "text": "它在Keil工程目录的Objects文件夹里。",
+          "startSec": 12.29,
+          "endSec": 16.47
+        },
+        {
+          "text": "注意顺序，先点下载，",
+          "startSec": 16.72,
+          "endSec": 19.77
+        },
+        {
+          "text": "再按板上的复位键。",
+          "startSec": 20.02,
+          "endSec": 22.47
+        },
+        {
+          "text": "单片机冷启动后才开始下载，",
+          "startSec": 22.72,
+          "endSec": 26.24
+        },
+        {
+          "text": "提示下载成功就完成了。",
+          "startSec": 26.49,
+          "endSec": 29.45
+        },
+        {
+          "text": "如果失败，检查串口有没有选对。",
+          "startSec": 29.7,
+          "endSec": 33.56
+        }
+      ],
+      "engine": "edge-tts"
+    },
+    {
+      "id": "s9",
+      "start": 8750,
+      "durFrames": 682,
+      "narration": "assets/narration/stc89c52-led/s9.mp3",
+      "subs": [
+        {
+          "text": "现在看看运行效果。",
+          "startSec": 0.0,
+          "endSec": 2.54
+        },
+        {
+          "text": "程序运行后，三颗LED同步闪烁。",
+          "startSec": 2.79,
+          "endSec": 7.09
+        },
+        {
+          "text": "亮半秒，灭半秒，周期一秒。",
+          "startSec": 7.34,
+          "endSec": 11.3
+        },
+        {
+          "text": "和程序里写的一样。",
+          "startSec": 11.55,
+          "endSec": 13.95
+        },
+        {
+          "text": "如果灯不亮，先查接线和电阻，",
+          "startSec": 14.2,
+          "endSec": 17.99
+        },
+        {
+          "text": "再确认程序有没有下载成功。",
+          "startSec": 18.24,
+          "endSec": 21.84
+        }
+      ],
+      "engine": "edge-tts"
+    },
+    {
+      "id": "s10",
+      "start": 9444,
+      "durFrames": 937,
+      "narration": "assets/narration/stc89c52-led/s10.mp3",
+      "subs": [
+        {
+          "text": "实验做完，还要记录总结。",
+          "startSec": 0.0,
+          "endSec": 3.31
+        },
+        {
+          "text": "现象和预期一致时，整理成实验报告。",
+          "startSec": 3.56,
+          "endSec": 7.95
+        },
+        {
+          "text": "报告包括实验目的、原理、器材，",
+          "startSec": 8.2,
+          "endSec": 12.33
+        },
+        {
+          "text": "操作步骤、源程序、现象记录，",
+          "startSec": 12.58,
+          "endSec": 16.78
+        },
+        {
+          "text": "还有遇到的问题和解决方法，",
+          "startSec": 17.03,
+          "endSec": 20.27
+        },
+        {
+          "text": "最后是实验结论。",
+          "startSec": 20.52,
+          "endSec": 22.99
+        },
+        {
+          "text": "现象可以拍照或录屏留档。",
+          "startSec": 23.24,
+          "endSec": 26.72
+        },
+        {
+          "text": "写清楚每一步，别人才能复现。",
+          "startSec": 26.97,
+          "endSec": 30.36
+        }
+      ],
+      "engine": "edge-tts"
+    },
+    {
+      "id": "s11",
+      "start": 10393,
+      "durFrames": 456,
+      "narration": "assets/narration/stc89c52-led/s11.mp3",
+      "subs": [
+        {
+          "text": "这就是第一个单片机实验的完整流程。",
+          "startSec": 0.0,
+          "endSec": 4.73
+        },
+        {
+          "text": "下一期我们用定时器让闪烁更精准。",
+          "startSec": 4.98,
+          "endSec": 9.43
+        },
+        {
+          "text": "有问题欢迎随时交流。",
+          "startSec": 9.68,
+          "endSec": 12.46
+        },
+        {
+          "text": "我们下次见。",
+          "startSec": 12.71,
+          "endSec": 14.38
+        }
+      ],
+      "engine": "edge-tts"
+    }
+  ]
+}

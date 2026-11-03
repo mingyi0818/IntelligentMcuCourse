@@ -1,0 +1,613 @@
+{
+  "fps": 30,
+  "total": 10520,
+  "scenes": [
+    {
+      "id": "s1",
+      "start": 0,
+      "durFrames": 539,
+      "narration": "assets/narration/stc89c52-breathing/s1.mp3",
+      "subs": [
+        {
+          "text": "大家好，我是曾镜源。",
+          "startSec": 0.0,
+          "endSec": 2.81
+        },
+        {
+          "text": "前面几讲我们的 LED 只有亮和灭两种状态。",
+          "startSec": 3.06,
+          "endSec": 7.57
+        },
+        {
+          "text": "这一讲让它亮得可深可浅，",
+          "startSec": 7.82,
+          "endSec": 11.06
+        },
+        {
+          "text": "做出一个会呼吸的灯。",
+          "startSec": 11.31,
+          "endSec": 13.93
+        },
+        {
+          "text": "核心概念叫做 PWM。",
+          "startSec": 14.18,
+          "endSec": 17.42
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s2",
+      "start": 551,
+      "durFrames": 716,
+      "narration": "assets/narration/stc89c52-breathing/s2.mp3",
+      "subs": [
+        {
+          "text": "先解释什么是 PWM。",
+          "startSec": 0.0,
+          "endSec": 3.12
+        },
+        {
+          "text": "PWM 的全称是脉冲宽度调制。",
+          "startSec": 3.37,
+          "endSec": 7.28
+        },
+        {
+          "text": "意思是在一个固定周期里，",
+          "startSec": 7.53,
+          "endSec": 10.58
+        },
+        {
+          "text": "改变高电平占的时间比例。",
+          "startSec": 10.83,
+          "endSec": 14.0
+        },
+        {
+          "text": "这个比例叫做占空比。",
+          "startSec": 14.25,
+          "endSec": 16.86
+        },
+        {
+          "text": "占空比高，平均电压就高。",
+          "startSec": 17.11,
+          "endSec": 20.14
+        },
+        {
+          "text": "占空比低，平均电压就低。",
+          "startSec": 20.39,
+          "endSec": 23.39
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s3",
+      "start": 1279,
+      "durFrames": 811,
+      "narration": "assets/narration/stc89c52-breathing/s3.mp3",
+      "subs": [
+        {
+          "text": "为什么改变占空比就能调亮度。",
+          "startSec": 0.0,
+          "endSec": 3.5
+        },
+        {
+          "text": "因为 LED 的亮度取决于平均电流。",
+          "startSec": 3.75,
+          "endSec": 7.31
+        },
+        {
+          "text": "如果一秒钟里灯亮一半时间、灭一半时间，",
+          "startSec": 7.56,
+          "endSec": 12.21
+        },
+        {
+          "text": "人眼看到的就是半亮。",
+          "startSec": 12.46,
+          "endSec": 15.08
+        },
+        {
+          "text": "只要开关的频率足够快，",
+          "startSec": 15.33,
+          "endSec": 18.06
+        },
+        {
+          "text": "比如超过一百赫兹，",
+          "startSec": 18.31,
+          "endSec": 20.79
+        },
+        {
+          "text": "人眼就分辨不出闪烁，",
+          "startSec": 21.04,
+          "endSec": 23.82
+        },
+        {
+          "text": "只感觉到亮度变化。",
+          "startSec": 24.07,
+          "endSec": 26.61
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s4",
+      "start": 2102,
+      "durFrames": 901,
+      "narration": "assets/narration/stc89c52-breathing/s4.mp3",
+      "subs": [
+        {
+          "text": "这里要提醒一个关键差异。",
+          "startSec": 0.0,
+          "endSec": 3.05
+        },
+        {
+          "text": "STM32 有硬件 PWM，",
+          "startSec": 3.3,
+          "endSec": 6.97
+        },
+        {
+          "text": "配好定时器之后引脚自动输出，",
+          "startSec": 7.22,
+          "endSec": 10.94
+        },
+        {
+          "text": "CPU 完全不参与。",
+          "startSec": 11.19,
+          "endSec": 13.93
+        },
+        {
+          "text": "但 STC89C52RC 没有硬件 PWM 模块。",
+          "startSec": 14.18,
+          "endSec": 19.79
+        },
+        {
+          "text": "它的定时器只能定时和计数，",
+          "startSec": 20.04,
+          "endSec": 23.4
+        },
+        {
+          "text": "不能直接输出波形。",
+          "startSec": 23.65,
+          "endSec": 26.2
+        },
+        {
+          "text": "所以我们必须用软件模拟。",
+          "startSec": 26.45,
+          "endSec": 29.61
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s5",
+      "start": 3015,
+      "durFrames": 955,
+      "narration": "assets/narration/stc89c52-breathing/s5.mp3",
+      "subs": [
+        {
+          "text": "软件模拟的思路是这样的。",
+          "startSec": 0.0,
+          "endSec": 2.95
+        },
+        {
+          "text": "让定时器固定周期中断，",
+          "startSec": 3.2,
+          "endSec": 6.08
+        },
+        {
+          "text": "比如每一百微秒进一次。",
+          "startSec": 6.33,
+          "endSec": 9.21
+        },
+        {
+          "text": "中断里做一个计数器，从零数到九十九。",
+          "startSec": 9.46,
+          "endSec": 14.0
+        },
+        {
+          "text": "把计数器的值和一个目标值比较，",
+          "startSec": 14.25,
+          "endSec": 17.8
+        },
+        {
+          "text": "小于目标值就输出低电平，点亮。",
+          "startSec": 18.05,
+          "endSec": 21.91
+        },
+        {
+          "text": "大于等于就输出高电平，熄灭。",
+          "startSec": 22.16,
+          "endSec": 25.76
+        },
+        {
+          "text": "这样一百次中断就构成一个完整的 PWM 周期。",
+          "startSec": 26.01,
+          "endSec": 31.41
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s6",
+      "start": 3982,
+      "durFrames": 737,
+      "narration": "assets/narration/stc89c52-breathing/s6.mp3",
+      "subs": [
+        {
+          "text": "算一下这个周期的频率。",
+          "startSec": 0.0,
+          "endSec": 2.71
+        },
+        {
+          "text": "一次中断一百微秒，",
+          "startSec": 2.96,
+          "endSec": 5.46
+        },
+        {
+          "text": "一百次就是一万微秒，",
+          "startSec": 5.71,
+          "endSec": 8.42
+        },
+        {
+          "text": "也就是十毫秒。",
+          "startSec": 8.67,
+          "endSec": 10.88
+        },
+        {
+          "text": "频率等于一除以十毫秒，",
+          "startSec": 11.13,
+          "endSec": 14.32
+        },
+        {
+          "text": "得到一百赫兹。",
+          "startSec": 14.57,
+          "endSec": 16.63
+        },
+        {
+          "text": "这个频率高于人眼的闪烁融合频率，",
+          "startSec": 16.88,
+          "endSec": 20.92
+        },
+        {
+          "text": "所以看起来是连续的光。",
+          "startSec": 21.17,
+          "endSec": 24.14
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s7",
+      "start": 4731,
+      "durFrames": 886,
+      "narration": "assets/narration/stc89c52-breathing/s7.mp3",
+      "subs": [
+        {
+          "text": "光有 PWM 还不够，还要让亮度变化。",
+          "startSec": 0.0,
+          "endSec": 4.68
+        },
+        {
+          "text": "如果占空比固定在五十，",
+          "startSec": 4.93,
+          "endSec": 7.93
+        },
+        {
+          "text": "那灯就一直半亮着。",
+          "startSec": 8.18,
+          "endSec": 10.58
+        },
+        {
+          "text": "要让灯呼吸，得让占空比慢慢变。",
+          "startSec": 10.83,
+          "endSec": 14.72
+        },
+        {
+          "text": "我们设定每二十毫秒调整一次，",
+          "startSec": 14.97,
+          "endSec": 18.59
+        },
+        {
+          "text": "每次加一或者减一。",
+          "startSec": 18.84,
+          "endSec": 21.46
+        },
+        {
+          "text": "从零慢慢涨到一百，再降回零。",
+          "startSec": 21.71,
+          "endSec": 25.48
+        },
+        {
+          "text": "这样一次完整的呼吸大约四秒。",
+          "startSec": 25.73,
+          "endSec": 29.13
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s8",
+      "start": 5629,
+      "durFrames": 852,
+      "narration": "assets/narration/stc89c52-breathing/s8.mp3",
+      "subs": [
+        {
+          "text": "来看中断服务函数怎么写。",
+          "startSec": 0.0,
+          "endSec": 3.14
+        },
+        {
+          "text": "第一件事是重装定时器初值，",
+          "startSec": 3.39,
+          "endSec": 6.83
+        },
+        {
+          "text": "因为用的是方式一，不会自动重装。",
+          "startSec": 7.08,
+          "endSec": 11.06
+        },
+        {
+          "text": "接着做亮灭判断，",
+          "startSec": 11.31,
+          "endSec": 13.54
+        },
+        {
+          "text": "把 pwm 计数器和 duty 比较。",
+          "startSec": 13.79,
+          "endSec": 17.61
+        },
+        {
+          "text": "然后计数器加一并判断是否到一百。",
+          "startSec": 17.86,
+          "endSec": 22.08
+        },
+        {
+          "text": "最后累加一到两百，",
+          "startSec": 22.33,
+          "endSec": 24.92
+        },
+        {
+          "text": "到两百就调整一次 duty。",
+          "startSec": 25.17,
+          "endSec": 27.98
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s9",
+      "start": 6493,
+      "durFrames": 805,
+      "narration": "assets/narration/stc89c52-breathing/s9.mp3",
+      "subs": [
+        {
+          "text": "主循环里什么都不用写。",
+          "startSec": 0.0,
+          "endSec": 2.9
+        },
+        {
+          "text": "所有逻辑都在中断里，",
+          "startSec": 3.15,
+          "endSec": 5.89
+        },
+        {
+          "text": "主函数只要初始化并打开中断，",
+          "startSec": 6.14,
+          "endSec": 9.81
+        },
+        {
+          "text": "然后就进入空循环。",
+          "startSec": 10.06,
+          "endSec": 12.75
+        },
+        {
+          "text": "这就是中断驱动编程的思路：",
+          "startSec": 13.0,
+          "endSec": 16.24
+        },
+        {
+          "text": "把周期性的工作交给中断，",
+          "startSec": 16.49,
+          "endSec": 19.51
+        },
+        {
+          "text": "主循环留给业务逻辑。",
+          "startSec": 19.76,
+          "endSec": 22.57
+        },
+        {
+          "text": "后面做复杂项目都靠这个结构。",
+          "startSec": 22.82,
+          "endSec": 26.42
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s10",
+      "start": 7310,
+      "durFrames": 770,
+      "narration": "assets/narration/stc89c52-breathing/s10.mp3",
+      "subs": [
+        {
+          "text": "代码写完就下载测试。",
+          "startSec": 0.0,
+          "endSec": 3.02
+        },
+        {
+          "text": "在 PlatformIO 里点编译，",
+          "startSec": 3.27,
+          "endSec": 6.2
+        },
+        {
+          "text": "或者用 Keil 编译生成 HEX。",
+          "startSec": 6.45,
+          "endSec": 9.72
+        },
+        {
+          "text": "然后用 STC-ISP 下载，",
+          "startSec": 9.97,
+          "endSec": 13.61
+        },
+        {
+          "text": "还是先点下载再按复位键。",
+          "startSec": 13.86,
+          "endSec": 17.25
+        },
+        {
+          "text": "观察 LED 亮度变化，",
+          "startSec": 17.5,
+          "endSec": 19.97
+        },
+        {
+          "text": "应该是平滑的，",
+          "startSec": 20.22,
+          "endSec": 22.33
+        },
+        {
+          "text": "没有跳变也没有闪烁。",
+          "startSec": 22.58,
+          "endSec": 25.27
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s11",
+      "start": 8092,
+      "durFrames": 701,
+      "narration": "assets/narration/stc89c52-breathing/s11.mp3",
+      "subs": [
+        {
+          "text": "如果效果不对，检查三处。",
+          "startSec": 0.0,
+          "endSec": 3.29
+        },
+        {
+          "text": "第一，初值算对了吗，",
+          "startSec": 3.54,
+          "endSec": 6.18
+        },
+        {
+          "text": "一百微秒对应 FF 和 A4。",
+          "startSec": 6.43,
+          "endSec": 9.64
+        },
+        {
+          "text": "第二，进中断后有没有重装初值。",
+          "startSec": 9.89,
+          "endSec": 13.71
+        },
+        {
+          "text": "第三，ET0、TR0、EA 是否都开了。",
+          "startSec": 13.96,
+          "endSec": 18.5
+        },
+        {
+          "text": "这三点对了，呼吸效果就一定出来。",
+          "startSec": 18.75,
+          "endSec": 22.83
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s12",
+      "start": 8805,
+      "durFrames": 911,
+      "narration": "assets/narration/stc89c52-breathing/s12.mp3",
+      "subs": [
+        {
+          "text": "最后说说这个方案的代价。",
+          "startSec": 0.0,
+          "endSec": 2.93
+        },
+        {
+          "text": "每一百微秒进一次中断，",
+          "startSec": 3.18,
+          "endSec": 6.01
+        },
+        {
+          "text": "意味着 CPU 有相当一部分时间在响应中断。",
+          "startSec": 6.26,
+          "endSec": 11.18
+        },
+        {
+          "text": "如果系统里还有串口、按键要处理，",
+          "startSec": 11.43,
+          "endSec": 15.58
+        },
+        {
+          "text": "就要注意中断的执行时间。",
+          "startSec": 15.83,
+          "endSec": 18.86
+        },
+        {
+          "text": "中断函数里尽量只做必要的判断，",
+          "startSec": 19.11,
+          "endSec": 22.87
+        },
+        {
+          "text": "不要放长循环和浮点运算。",
+          "startSec": 23.12,
+          "endSec": 26.44
+        },
+        {
+          "text": "这是单片机编程的基本纪律。",
+          "startSec": 26.69,
+          "endSec": 29.95
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s13",
+      "start": 9728,
+      "durFrames": 792,
+      "narration": "assets/narration/stc89c52-breathing/s13.mp3",
+      "subs": [
+        {
+          "text": "这一讲我们实现了呼吸灯。",
+          "startSec": 0.0,
+          "endSec": 2.95
+        },
+        {
+          "text": "记住三个词：占空比、频率、比较。",
+          "startSec": 3.2,
+          "endSec": 7.28
+        },
+        {
+          "text": "占空比决定亮度，",
+          "startSec": 7.53,
+          "endSec": 9.79
+        },
+        {
+          "text": "频率决定会不会闪，",
+          "startSec": 10.04,
+          "endSec": 12.61
+        },
+        {
+          "text": "比较决定波形怎么翻转。",
+          "startSec": 12.86,
+          "endSec": 15.81
+        },
+        {
+          "text": "下一讲我们把按键和定时器结合，",
+          "startSec": 16.06,
+          "endSec": 20.02
+        },
+        {
+          "text": "做一个按键控制亮度的调光灯。",
+          "startSec": 20.27,
+          "endSec": 23.7
+        },
+        {
+          "text": "我们下一讲见。",
+          "startSec": 23.95,
+          "endSec": 26.04
+        }
+      ],
+      "engine": "winrt"
+    }
+  ]
+}

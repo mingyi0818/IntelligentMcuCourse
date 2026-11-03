@@ -1,0 +1,731 @@
+{
+  "fps": 30,
+  "total": 12948,
+  "scenes": [
+    {
+      "id": "s1",
+      "start": 0,
+      "durFrames": 773,
+      "narration": "assets/narration/stm32-led/s1.mp3",
+      "subs": [
+        {
+          "text": "大家好，我是曾镜源。",
+          "startSec": 0.0,
+          "endSec": 2.81
+        },
+        {
+          "text": "从这一讲开始，我们进入 STM32 部分。",
+          "startSec": 3.06,
+          "endSec": 7.64
+        },
+        {
+          "text": "开发板换成 STM32F407ZGT6，",
+          "startSec": 7.89,
+          "endSec": 12.86
+        },
+        {
+          "text": "主频一百六十八兆，内核是 Cortex-M4。",
+          "startSec": 13.11,
+          "endSec": 17.65
+        },
+        {
+          "text": "工具链换成 CubeMX 加 MDK-ARM。",
+          "startSec": 17.9,
+          "endSec": 22.17
+        },
+        {
+          "text": "点亮 LED 仍然是第一课。",
+          "startSec": 22.42,
+          "endSec": 25.25
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s2",
+      "start": 785,
+      "durFrames": 793,
+      "narration": "assets/narration/stm32-led/s2.mp3",
+      "subs": [
+        {
+          "text": "先说明两条纪律。",
+          "startSec": 0.0,
+          "endSec": 2.45
+        },
+        {
+          "text": "第一，全程使用 HAL 库。",
+          "startSec": 2.7,
+          "endSec": 5.67
+        },
+        {
+          "text": "不要用标准外设库，",
+          "startSec": 5.92,
+          "endSec": 8.44
+        },
+        {
+          "text": "也不要直接操作寄存器。",
+          "startSec": 8.69,
+          "endSec": 11.69
+        },
+        {
+          "text": "除非在注释里说明原因，",
+          "startSec": 11.94,
+          "endSec": 14.94
+        },
+        {
+          "text": "否则一律用 HAL 提供的函数。",
+          "startSec": 15.19,
+          "endSec": 18.36
+        },
+        {
+          "text": "第二，所有外设都要用 CubeMX 配置，",
+          "startSec": 18.61,
+          "endSec": 22.84
+        },
+        {
+          "text": "不要手工写初始化代码。",
+          "startSec": 23.09,
+          "endSec": 26.01
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s3",
+      "start": 1590,
+      "durFrames": 948,
+      "narration": "assets/narration/stm32-led/s3.mp3",
+      "subs": [
+        {
+          "text": "那 HAL 库是什么呢。",
+          "startSec": 0.0,
+          "endSec": 2.3
+        },
+        {
+          "text": "它是 ST 官方提供的一套硬件抽象层，",
+          "startSec": 2.55,
+          "endSec": 7.04
+        },
+        {
+          "text": "全称是 Hardware Abstraction Layer。",
+          "startSec": 7.29,
+          "endSec": 10.89
+        },
+        {
+          "text": "它把寄存器操作封装成函数，",
+          "startSec": 11.14,
+          "endSec": 14.72
+        },
+        {
+          "text": "比如点亮一个引脚，",
+          "startSec": 14.97,
+          "endSec": 17.56
+        },
+        {
+          "text": "只要调用 HAL 下划线 GPIO 下划线写引脚。",
+          "startSec": 17.81,
+          "endSec": 22.75
+        },
+        {
+          "text": "好处是可读性好、跨芯片移植容易。",
+          "startSec": 23.0,
+          "endSec": 27.13
+        },
+        {
+          "text": "代价是代码体积略大、效率稍低。",
+          "startSec": 27.38,
+          "endSec": 31.22
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s4",
+      "start": 2550,
+      "durFrames": 802,
+      "narration": "assets/narration/stm32-led/s4.mp3",
+      "subs": [
+        {
+          "text": "再看开发板。",
+          "startSec": 0.0,
+          "endSec": 1.9
+        },
+        {
+          "text": "STM32F407ZGT6 有一百四十四根引脚，",
+          "startSec": 2.15,
+          "endSec": 7.69
+        },
+        {
+          "text": "内部一兆字节 Flash，",
+          "startSec": 7.94,
+          "endSec": 10.27
+        },
+        {
+          "text": "一百九十二千字节内存。",
+          "startSec": 10.52,
+          "endSec": 13.4
+        },
+        {
+          "text": "我们板子上 PC13 接了一颗 LED，",
+          "startSec": 13.65,
+          "endSec": 17.32
+        },
+        {
+          "text": "低电平点亮。",
+          "startSec": 17.57,
+          "endSec": 19.49
+        },
+        {
+          "text": "另有 PA15 接了一个用户按键。",
+          "startSec": 19.74,
+          "endSec": 23.48
+        },
+        {
+          "text": "这两个是本讲的主角。",
+          "startSec": 23.73,
+          "endSec": 26.3
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s5",
+      "start": 3364,
+      "durFrames": 906,
+      "narration": "assets/narration/stm32-led/s5.mp3",
+      "subs": [
+        {
+          "text": "打开 STM32CubeMX，新建工程。",
+          "startSec": 0.0,
+          "endSec": 4.49
+        },
+        {
+          "text": "第一步，在搜索框输入型号，",
+          "startSec": 4.74,
+          "endSec": 8.12
+        },
+        {
+          "text": "选中 STM32F407ZGTx。",
+          "startSec": 8.37,
+          "endSec": 12.67
+        },
+        {
+          "text": "第二步，进入引脚配置界面。",
+          "startSec": 12.92,
+          "endSec": 16.28
+        },
+        {
+          "text": "在搜索框输入 PC13，",
+          "startSec": 16.53,
+          "endSec": 19.74
+        },
+        {
+          "text": "左键单击这颗引脚，",
+          "startSec": 19.99,
+          "endSec": 22.54
+        },
+        {
+          "text": "选择 GPIO 下划线 Output。",
+          "startSec": 22.79,
+          "endSec": 26.1
+        },
+        {
+          "text": "这样就把它配置成输出模式了。",
+          "startSec": 26.35,
+          "endSec": 29.81
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s6",
+      "start": 4282,
+      "durFrames": 780,
+      "narration": "assets/narration/stm32-led/s6.mp3",
+      "subs": [
+        {
+          "text": "接着配置输出参数。",
+          "startSec": 0.0,
+          "endSec": 2.47
+        },
+        {
+          "text": "在左侧找到 System Core 里的 GPIO。",
+          "startSec": 2.72,
+          "endSec": 6.56
+        },
+        {
+          "text": "点开 PC13 那一行。",
+          "startSec": 6.81,
+          "endSec": 9.79
+        },
+        {
+          "text": "把输出电平设成 High，",
+          "startSec": 10.04,
+          "endSec": 12.61
+        },
+        {
+          "text": "这样上电默认熄灭。",
+          "startSec": 12.86,
+          "endSec": 15.3
+        },
+        {
+          "text": "输出模式选推挽输出，",
+          "startSec": 15.55,
+          "endSec": 18.46
+        },
+        {
+          "text": "速度选 Low 就够了。",
+          "startSec": 18.71,
+          "endSec": 20.99
+        },
+        {
+          "text": "如果做开漏输出，这里要改成 Open Drain。",
+          "startSec": 21.24,
+          "endSec": 25.65
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s7",
+      "start": 5074,
+      "durFrames": 910,
+      "narration": "assets/narration/stm32-led/s7.mp3",
+      "subs": [
+        {
+          "text": "然后是时钟配置，这是关键。",
+          "startSec": 0.0,
+          "endSec": 3.36
+        },
+        {
+          "text": "切到 Clock Configuration 页面。",
+          "startSec": 3.61,
+          "endSec": 6.85
+        },
+        {
+          "text": "外部晶振是八兆赫兹，",
+          "startSec": 7.1,
+          "endSec": 9.88
+        },
+        {
+          "text": "经过分频、倍频，",
+          "startSec": 10.13,
+          "endSec": 12.51
+        },
+        {
+          "text": "把系统时钟拉到一百六十八兆。",
+          "startSec": 12.76,
+          "endSec": 16.24
+        },
+        {
+          "text": "CubeMX 会自动算分频系数，",
+          "startSec": 16.49,
+          "endSec": 19.9
+        },
+        {
+          "text": "你只需要在 HCLK 那一栏填 168。",
+          "startSec": 20.15,
+          "endSec": 24.97
+        },
+        {
+          "text": "如果显示红色就说明超频了，要往下调。",
+          "startSec": 25.22,
+          "endSec": 29.93
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s8",
+      "start": 5996,
+      "durFrames": 882,
+      "narration": "assets/narration/stm32-led/s8.mp3",
+      "subs": [
+        {
+          "text": "还有两个重要设置。",
+          "startSec": 0.0,
+          "endSec": 2.45
+        },
+        {
+          "text": "第一个是调试接口，",
+          "startSec": 2.7,
+          "endSec": 5.17
+        },
+        {
+          "text": "在 SYS 里把 Debug 改成 Serial Wire，",
+          "startSec": 5.42,
+          "endSec": 9.76
+        },
+        {
+          "text": "否则下载一次以后芯片就锁了。",
+          "startSec": 10.01,
+          "endSec": 13.71
+        },
+        {
+          "text": "第二个是工程选项，",
+          "startSec": 13.96,
+          "endSec": 16.43
+        },
+        {
+          "text": "在 Project Manager 里设置工程名和路径。",
+          "startSec": 16.68,
+          "endSec": 21.03
+        },
+        {
+          "text": "工具链选 MDK-ARM，版本选五。",
+          "startSec": 21.28,
+          "endSec": 25.31
+        },
+        {
+          "text": "最后点右上角的 Generate Code。",
+          "startSec": 25.56,
+          "endSec": 28.99
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s9",
+      "start": 6890,
+      "durFrames": 870,
+      "narration": "assets/narration/stm32-led/s9.mp3",
+      "subs": [
+        {
+          "text": "生成完会提示打开工程。",
+          "startSec": 0.0,
+          "endSec": 3.17
+        },
+        {
+          "text": "用 MDK-ARM 打开后，",
+          "startSec": 3.42,
+          "endSec": 6.23
+        },
+        {
+          "text": "在左侧找到 main 点 c 文件。",
+          "startSec": 6.48,
+          "endSec": 9.64
+        },
+        {
+          "text": "CubeMX 已经把初始化都写好了，",
+          "startSec": 9.89,
+          "endSec": 13.71
+        },
+        {
+          "text": "注意看 while 循环前面，",
+          "startSec": 13.96,
+          "endSec": 16.82
+        },
+        {
+          "text": "有一行注释写着用户代码开始。",
+          "startSec": 17.07,
+          "endSec": 20.74
+        },
+        {
+          "text": "你自己写的代码必须写在注释之间，",
+          "startSec": 20.99,
+          "endSec": 24.73
+        },
+        {
+          "text": "否则下次重新生成会被覆盖。",
+          "startSec": 24.98,
+          "endSec": 28.58
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s10",
+      "start": 7772,
+      "durFrames": 850,
+      "narration": "assets/narration/stm32-led/s10.mp3",
+      "subs": [
+        {
+          "text": "现在写点灯的代码。",
+          "startSec": 0.0,
+          "endSec": 2.52
+        },
+        {
+          "text": "点亮用写引脚函数，",
+          "startSec": 2.77,
+          "endSec": 5.34
+        },
+        {
+          "text": "第一个参数是端口，写 GPIOC；",
+          "startSec": 5.59,
+          "endSec": 8.97
+        },
+        {
+          "text": "第二个参数是引脚号，写 GPIO 下划线 PIN 下划线 13；",
+          "startSec": 9.22,
+          "endSec": 15.46
+        },
+        {
+          "text": "第三个参数是电平，",
+          "startSec": 15.71,
+          "endSec": 18.26
+        },
+        {
+          "text": "写 RESET 表示低电平点亮。",
+          "startSec": 18.51,
+          "endSec": 21.7
+        },
+        {
+          "text": "写 SET 就是高电平熄灭。",
+          "startSec": 21.95,
+          "endSec": 24.9
+        },
+        {
+          "text": "中间加一个延时函数。",
+          "startSec": 25.15,
+          "endSec": 27.93
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s11",
+      "start": 8634,
+      "durFrames": 760,
+      "narration": "assets/narration/stm32-led/s11.mp3",
+      "subs": [
+        {
+          "text": "延时用 HAL 库提供的延时函数，",
+          "startSec": 0.0,
+          "endSec": 3.62
+        },
+        {
+          "text": "单位是毫秒，",
+          "startSec": 3.87,
+          "endSec": 5.82
+        },
+        {
+          "text": "在系统初始化之后就可以直接用。",
+          "startSec": 6.07,
+          "endSec": 9.86
+        },
+        {
+          "text": "但要注意，",
+          "startSec": 10.11,
+          "endSec": 11.65
+        },
+        {
+          "text": "它依赖系统滴答定时器。",
+          "startSec": 11.9,
+          "endSec": 14.8
+        },
+        {
+          "text": "如果中断或滴答配置有问题，",
+          "startSec": 15.05,
+          "endSec": 18.58
+        },
+        {
+          "text": "它就会卡住不动。",
+          "startSec": 18.83,
+          "endSec": 21.11
+        },
+        {
+          "text": "遇到卡死先检查时钟和滴答。",
+          "startSec": 21.36,
+          "endSec": 24.96
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s12",
+      "start": 9406,
+      "durFrames": 869,
+      "narration": "assets/narration/stm32-led/s12.mp3",
+      "subs": [
+        {
+          "text": "编译之前在 MDK 里做三个设置。",
+          "startSec": 0.0,
+          "endSec": 3.96
+        },
+        {
+          "text": "第一，在 Options 的 Debug 页",
+          "startSec": 4.21,
+          "endSec": 7.35
+        },
+        {
+          "text": "选择 ST-Link 或 DAP 调试器。",
+          "startSec": 7.6,
+          "endSec": 11.11
+        },
+        {
+          "text": "第二，在 Utilities 页勾选",
+          "startSec": 11.36,
+          "endSec": 14.62
+        },
+        {
+          "text": "下载后自动复位运行。",
+          "startSec": 14.87,
+          "endSec": 17.68
+        },
+        {
+          "text": "第三，勾选生成 HEX 文件，",
+          "startSec": 17.93,
+          "endSec": 21.12
+        },
+        {
+          "text": "方便以后用 ISP 工具烧写。",
+          "startSec": 21.37,
+          "endSec": 24.83
+        },
+        {
+          "text": "然后按 F7 编译，F8 下载。",
+          "startSec": 25.08,
+          "endSec": 28.56
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s13",
+      "start": 10287,
+      "durFrames": 845,
+      "narration": "assets/narration/stm32-led/s13.mp3",
+      "subs": [
+        {
+          "text": "下载成功后 LED 开始闪烁。",
+          "startSec": 0.0,
+          "endSec": 3.24
+        },
+        {
+          "text": "和 STC 板子对比一下，",
+          "startSec": 3.49,
+          "endSec": 6.56
+        },
+        {
+          "text": "这边整个工程有几百个文件，",
+          "startSec": 6.81,
+          "endSec": 10.15
+        },
+        {
+          "text": "但真正需要你写的只有几行。",
+          "startSec": 10.4,
+          "endSec": 13.73
+        },
+        {
+          "text": "这就是 HAL 加 CubeMX 的价值：",
+          "startSec": 13.98,
+          "endSec": 17.46
+        },
+        {
+          "text": "把复杂的底层配置自动化，",
+          "startSec": 17.71,
+          "endSec": 20.81
+        },
+        {
+          "text": "让你专注在业务逻辑上。",
+          "startSec": 21.06,
+          "endSec": 23.89
+        },
+        {
+          "text": "代价是你要理解这套生成规则。",
+          "startSec": 24.14,
+          "endSec": 27.79
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s14",
+      "start": 11144,
+      "durFrames": 852,
+      "narration": "assets/narration/stm32-led/s14.mp3",
+      "subs": [
+        {
+          "text": "有两个新手常见的坑。",
+          "startSec": 0.0,
+          "endSec": 2.76
+        },
+        {
+          "text": "第一，忘记配 Serial Wire，",
+          "startSec": 3.01,
+          "endSec": 6.2
+        },
+        {
+          "text": "下载一次后芯片被锁，",
+          "startSec": 6.45,
+          "endSec": 9.38
+        },
+        {
+          "text": "要用 BOOT0 拉高才能救回来。",
+          "startSec": 9.63,
+          "endSec": 13.04
+        },
+        {
+          "text": "第二，代码写在用户区外，",
+          "startSec": 13.29,
+          "endSec": 16.48
+        },
+        {
+          "text": "重新生成工程就被清掉了。",
+          "startSec": 16.73,
+          "endSec": 19.92
+        },
+        {
+          "text": "记住这两条，能省很多时间。",
+          "startSec": 20.17,
+          "endSec": 23.7
+        },
+        {
+          "text": "调试时别用延时函数做精确计时。",
+          "startSec": 23.95,
+          "endSec": 28.03
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s15",
+      "start": 12008,
+      "durFrames": 940,
+      "narration": "assets/narration/stm32-led/s15.mp3",
+      "subs": [
+        {
+          "text": "这一讲我们点亮了 STM32 的第一颗灯。",
+          "startSec": 0.0,
+          "endSec": 4.37
+        },
+        {
+          "text": "流程是五步：新建工程、配引脚、",
+          "startSec": 4.62,
+          "endSec": 8.51
+        },
+        {
+          "text": "配时钟、生成代码、写用户代码。",
+          "startSec": 8.76,
+          "endSec": 12.67
+        },
+        {
+          "text": "记住 HAL 库和 CubeMX 这两个关键词。",
+          "startSec": 12.92,
+          "endSec": 17.17
+        },
+        {
+          "text": "下一讲我们讲硬件 PWM，",
+          "startSec": 17.42,
+          "endSec": 20.92
+        },
+        {
+          "text": "看看 STM32 的呼吸灯",
+          "startSec": 21.17,
+          "endSec": 24.39
+        },
+        {
+          "text": "和 STC 的软件模拟有什么不同。",
+          "startSec": 24.64,
+          "endSec": 28.6
+        },
+        {
+          "text": "我们下一讲见。",
+          "startSec": 28.85,
+          "endSec": 30.93
+        }
+      ],
+      "engine": "winrt"
+    }
+  ]
+}

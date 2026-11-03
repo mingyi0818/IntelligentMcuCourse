@@ -1,0 +1,556 @@
+{
+  "fps": 30,
+  "total": 10210,
+  "scenes": [
+    {
+      "id": "s1",
+      "start": 0,
+      "durFrames": 899,
+      "narration": "assets/narration/app-smart-home/s1.mp3",
+      "subs": [
+        {
+          "text": "大家好，我是曾镜源。",
+          "startSec": 0.0,
+          "endSec": 2.81
+        },
+        {
+          "text": "从这一讲开始，进入应用案例篇。",
+          "startSec": 3.06,
+          "endSec": 6.8
+        },
+        {
+          "text": "课程网站上整理了 131 个单片机应用案例，",
+          "startSec": 7.05,
+          "endSec": 12.14
+        },
+        {
+          "text": "我们会挑四类最有代表性的，",
+          "startSec": 12.39,
+          "endSec": 15.8
+        },
+        {
+          "text": "拆解它们的系统骨架，",
+          "startSec": 16.05,
+          "endSec": 18.74
+        },
+        {
+          "text": "并告诉你：哪些课程实验直接用得上。",
+          "startSec": 18.99,
+          "endSec": 23.02
+        },
+        {
+          "text": "第一类，智能家居，共 13 项，",
+          "startSec": 23.27,
+          "endSec": 26.63
+        },
+        {
+          "text": "是选题热度最高的一类。",
+          "startSec": 26.88,
+          "endSec": 29.59
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s2",
+      "start": 911,
+      "durFrames": 976,
+      "narration": "assets/narration/app-smart-home/s2.mp3",
+      "subs": [
+        {
+          "text": "为什么智能家居适合入门选题？",
+          "startSec": 0.0,
+          "endSec": 3.55
+        },
+        {
+          "text": "三个原因。",
+          "startSec": 3.8,
+          "endSec": 5.43
+        },
+        {
+          "text": "第一，需求人人熟悉，",
+          "startSec": 5.68,
+          "endSec": 8.52
+        },
+        {
+          "text": "开关灯、控温、安防，不用解释场景；",
+          "startSec": 8.77,
+          "endSec": 13.18
+        },
+        {
+          "text": "第二，硬件门槛低，",
+          "startSec": 13.43,
+          "endSec": 15.98
+        },
+        {
+          "text": "继电器、传感器、WiFi 模块都是廉价通用件；",
+          "startSec": 16.23,
+          "endSec": 21.39
+        },
+        {
+          "text": "第三，技术链完整，",
+          "startSec": 21.64,
+          "endSec": 24.08
+        },
+        {
+          "text": "感知、控制、通信、交互一个不少，",
+          "startSec": 24.33,
+          "endSec": 28.39
+        },
+        {
+          "text": "正好把课程实验全部串起来。",
+          "startSec": 28.64,
+          "endSec": 32.19
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s3",
+      "start": 1899,
+      "durFrames": 1055,
+      "narration": "assets/narration/app-smart-home/s3.mp3",
+      "subs": [
+        {
+          "text": "案例一：智能插座系统。",
+          "startSec": 0.0,
+          "endSec": 2.98
+        },
+        {
+          "text": "这是智能家居里最经典的入门项目。",
+          "startSec": 3.23,
+          "endSec": 7.04
+        },
+        {
+          "text": "系统链路是：",
+          "startSec": 7.29,
+          "endSec": 9.09
+        },
+        {
+          "text": "市电经过继电器被单片机通断控制，",
+          "startSec": 9.34,
+          "endSec": 13.33
+        },
+        {
+          "text": "PZEM 电能计量芯片通过串口上报电压电流，",
+          "startSec": 13.58,
+          "endSec": 18.83
+        },
+        {
+          "text": "ESP32 主控通过 WiFi 把数据发到云平台，",
+          "startSec": 19.08,
+          "endSec": 24.22
+        },
+        {
+          "text": "手机小程序远程开关插座。",
+          "startSec": 24.47,
+          "endSec": 27.85
+        },
+        {
+          "text": "你看，一个插座，",
+          "startSec": 28.1,
+          "endSec": 30.24
+        },
+        {
+          "text": "串口、继电器、WiFi、云平台全占了。",
+          "startSec": 30.49,
+          "endSec": 34.83
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s4",
+      "start": 2966,
+      "durFrames": 989,
+      "narration": "assets/narration/app-smart-home/s4.mp3",
+      "subs": [
+        {
+          "text": "案例二：智能语音台灯。",
+          "startSec": 0.0,
+          "endSec": 2.78
+        },
+        {
+          "text": "基于 STM32 实现，",
+          "startSec": 3.03,
+          "endSec": 5.89
+        },
+        {
+          "text": "语音识别模块通过串口接收指令，",
+          "startSec": 6.14,
+          "endSec": 10.1
+        },
+        {
+          "text": "STM32 解析后输出 PWM，",
+          "startSec": 10.35,
+          "endSec": 14.48
+        },
+        {
+          "text": "驱动 LED 无级调光。",
+          "startSec": 14.73,
+          "endSec": 17.15
+        },
+        {
+          "text": "对应课程实验非常直接：",
+          "startSec": 17.4,
+          "endSec": 20.38
+        },
+        {
+          "text": "串口实验教过怎么收指令，",
+          "startSec": 20.63,
+          "endSec": 23.87
+        },
+        {
+          "text": "呼吸灯实验教过硬件 PWM 调光。",
+          "startSec": 24.12,
+          "endSec": 28.56
+        },
+        {
+          "text": "把两者拼起来，这个项目就成了。",
+          "startSec": 28.81,
+          "endSec": 32.62
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s5",
+      "start": 3967,
+      "durFrames": 1075,
+      "narration": "assets/narration/app-smart-home/s5.mp3",
+      "subs": [
+        {
+          "text": "案例三：智能门锁安防系统。",
+          "startSec": 0.0,
+          "endSec": 3.43
+        },
+        {
+          "text": "典型方案是指纹或 RFID 模块做身份识别，",
+          "startSec": 3.68,
+          "endSec": 8.79
+        },
+        {
+          "text": "舵机或电磁锁做执行，",
+          "startSec": 9.04,
+          "endSec": 11.97
+        },
+        {
+          "text": "门磁传感器检测门状态，",
+          "startSec": 12.22,
+          "endSec": 15.39
+        },
+        {
+          "text": "异常开锁时蜂鸣器报警并推送消息。",
+          "startSec": 15.64,
+          "endSec": 19.96
+        },
+        {
+          "text": "技术核心是：",
+          "startSec": 20.21,
+          "endSec": 22.03
+        },
+        {
+          "text": "多传感器输入的判断逻辑，",
+          "startSec": 22.28,
+          "endSec": 25.52
+        },
+        {
+          "text": "和一条可靠的开锁执行链。",
+          "startSec": 25.77,
+          "endSec": 29.06
+        },
+        {
+          "text": "中断、按键消抖这些实验技能，",
+          "startSec": 29.31,
+          "endSec": 32.94
+        },
+        {
+          "text": "在这里全部要用。",
+          "startSec": 33.19,
+          "endSec": 35.54
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s6",
+      "start": 5054,
+      "durFrames": 958,
+      "narration": "assets/narration/app-smart-home/s6.mp3",
+      "subs": [
+        {
+          "text": "把三个案例放一起看，",
+          "startSec": 0.0,
+          "endSec": 2.76
+        },
+        {
+          "text": "智能家居有一个共同骨架：",
+          "startSec": 3.01,
+          "endSec": 6.06
+        },
+        {
+          "text": "感知层，传感器收数据；",
+          "startSec": 6.31,
+          "endSec": 9.4
+        },
+        {
+          "text": "控制层，单片机做判断；",
+          "startSec": 9.65,
+          "endSec": 12.65
+        },
+        {
+          "text": "执行层，继电器、舵机、PWM 动手；",
+          "startSec": 12.9,
+          "endSec": 17.66
+        },
+        {
+          "text": "交互层，按键、屏幕、语音；",
+          "startSec": 17.91,
+          "endSec": 21.36
+        },
+        {
+          "text": "通信层，WiFi 或蓝牙连手机。",
+          "startSec": 21.61,
+          "endSec": 25.19
+        },
+        {
+          "text": "任何智能家居选题，",
+          "startSec": 25.44,
+          "endSec": 27.93
+        },
+        {
+          "text": "都是往这五层里填具体模块。",
+          "startSec": 28.18,
+          "endSec": 31.59
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s7",
+      "start": 6024,
+      "durFrames": 1135,
+      "narration": "assets/narration/app-smart-home/s7.mp3",
+      "subs": [
+        {
+          "text": "课程知识怎么对接？",
+          "startSec": 0.0,
+          "endSec": 2.35
+        },
+        {
+          "text": "STC89C52 这边：",
+          "startSec": 2.6,
+          "endSec": 5.46
+        },
+        {
+          "text": "LED、按键、数码管实验支撑交互层，",
+          "startSec": 5.71,
+          "endSec": 9.98
+        },
+        {
+          "text": "定时器中断实验支撑控制层。",
+          "startSec": 10.23,
+          "endSec": 13.76
+        },
+        {
+          "text": "STM32 这边：",
+          "startSec": 14.01,
+          "endSec": 16.31
+        },
+        {
+          "text": "串口 printf 实验支撑模块通信，",
+          "startSec": 16.56,
+          "endSec": 20.26
+        },
+        {
+          "text": "呼吸灯实验支撑执行层 PWM，",
+          "startSec": 20.51,
+          "endSec": 24.61
+        },
+        {
+          "text": "外部中断实验支撑安防触发。",
+          "startSec": 24.86,
+          "endSec": 28.29
+        },
+        {
+          "text": "也就是说，",
+          "startSec": 28.54,
+          "endSec": 30.13
+        },
+        {
+          "text": "课程 20 个实验做完，",
+          "startSec": 30.38,
+          "endSec": 33.19
+        },
+        {
+          "text": "智能家居的核心技术你已经全学过了。",
+          "startSec": 33.44,
+          "endSec": 37.59
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s8",
+      "start": 7171,
+      "durFrames": 1182,
+      "narration": "assets/narration/app-smart-home/s8.mp3",
+      "subs": [
+        {
+          "text": "选题建议三条。",
+          "startSec": 0.0,
+          "endSec": 2.3
+        },
+        {
+          "text": "第一，主控别贪高：",
+          "startSec": 2.55,
+          "endSec": 5.03
+        },
+        {
+          "text": "只用开关和显示的，STC89C52 够用；",
+          "startSec": 5.28,
+          "endSec": 10.0
+        },
+        {
+          "text": "要联网或语音的，选 STM32 或 ESP32。",
+          "startSec": 10.25,
+          "endSec": 15.58
+        },
+        {
+          "text": "第二，通信想清楚：",
+          "startSec": 15.83,
+          "endSec": 18.54
+        },
+        {
+          "text": "WiFi 走家庭路由，蓝牙直连手机，",
+          "startSec": 18.79,
+          "endSec": 22.68
+        },
+        {
+          "text": "不要为了时髦上 4G 模组，成本翻几倍。",
+          "startSec": 22.93,
+          "endSec": 27.59
+        },
+        {
+          "text": "第三，先做最小闭环：",
+          "startSec": 27.84,
+          "endSec": 30.72
+        },
+        {
+          "text": "一个传感器加一路执行器先跑通，",
+          "startSec": 30.97,
+          "endSec": 34.83
+        },
+        {
+          "text": "再逐步加功能，别一上来铺满五层。",
+          "startSec": 35.08,
+          "endSec": 39.16
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s9",
+      "start": 8365,
+      "durFrames": 941,
+      "narration": "assets/narration/app-smart-home/s9.mp3",
+      "subs": [
+        {
+          "text": "这一类的坑主要有三个。",
+          "startSec": 0.0,
+          "endSec": 2.71
+        },
+        {
+          "text": "第一，继电器驱动电流不够，",
+          "startSec": 2.96,
+          "endSec": 6.3
+        },
+        {
+          "text": "单片机引脚带不动线圈，要加三极管驱动；",
+          "startSec": 6.55,
+          "endSec": 11.44
+        },
+        {
+          "text": "第二，市电安全：",
+          "startSec": 11.69,
+          "endSec": 14.0
+        },
+        {
+          "text": "强电部分必须隔离，",
+          "startSec": 14.25,
+          "endSec": 16.7
+        },
+        {
+          "text": "调试时优先用低压灯珠代替市电；",
+          "startSec": 16.95,
+          "endSec": 20.88
+        },
+        {
+          "text": "第三，WiFi 断线没有兜底，",
+          "startSec": 21.13,
+          "endSec": 24.4
+        },
+        {
+          "text": "本地控制逻辑必须能独立工作，",
+          "startSec": 24.65,
+          "endSec": 28.2
+        },
+        {
+          "text": "不能云一断家就瘫。",
+          "startSec": 28.45,
+          "endSec": 31.04
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s10",
+      "start": 9318,
+      "durFrames": 892,
+      "narration": "assets/narration/app-smart-home/s10.mp3",
+      "subs": [
+        {
+          "text": "小结一下。",
+          "startSec": 0.0,
+          "endSec": 1.63
+        },
+        {
+          "text": "智能家居类 13 个案例都在课程网站上，",
+          "startSec": 1.88,
+          "endSec": 6.32
+        },
+        {
+          "text": "每个都标注了主控、通信和难度星级。",
+          "startSec": 6.57,
+          "endSec": 10.77
+        },
+        {
+          "text": "共同骨架是感知、控制、执行、交互、通信五层。",
+          "startSec": 11.02,
+          "endSec": 16.4
+        },
+        {
+          "text": "课程实验与它一一对应，",
+          "startSec": 16.65,
+          "endSec": 19.58
+        },
+        {
+          "text": "推荐作为第一个综合项目方向。",
+          "startSec": 19.83,
+          "endSec": 23.45
+        },
+        {
+          "text": "下一讲我们看第二类：智慧农业。",
+          "startSec": 23.7,
+          "endSec": 27.25
+        },
+        {
+          "text": "我们下次见。",
+          "startSec": 27.5,
+          "endSec": 29.35
+        }
+      ],
+      "engine": "winrt"
+    }
+  ]
+}

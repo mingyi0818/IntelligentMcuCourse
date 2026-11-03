@@ -1,0 +1,752 @@
+{
+  "fps": 30,
+  "total": 13492,
+  "scenes": [
+    {
+      "id": "s1",
+      "start": 0,
+      "durFrames": 643,
+      "narration": "assets/narration/stm32-button/s1.mp3",
+      "subs": [
+        {
+          "text": "大家好，我是曾镜源。",
+          "startSec": 0.0,
+          "endSec": 2.81
+        },
+        {
+          "text": "前面做按键，我们一直在主循环里查询。",
+          "startSec": 3.06,
+          "endSec": 7.55
+        },
+        {
+          "text": "这一讲换一种思路，",
+          "startSec": 7.8,
+          "endSec": 10.24
+        },
+        {
+          "text": "让按键主动来找 CPU，",
+          "startSec": 10.49,
+          "endSec": 13.49
+        },
+        {
+          "text": "也就是外部中断 EXTI。",
+          "startSec": 13.74,
+          "endSec": 16.67
+        },
+        {
+          "text": "看完你会明白事件驱动是怎么回事。",
+          "startSec": 16.92,
+          "endSec": 20.91
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s2",
+      "start": 655,
+      "durFrames": 891,
+      "narration": "assets/narration/stm32-button/s2.mp3",
+      "subs": [
+        {
+          "text": "先说查询方式有什么问题。",
+          "startSec": 0.0,
+          "endSec": 3.26
+        },
+        {
+          "text": "第一，CPU 必须反复去看引脚，",
+          "startSec": 3.51,
+          "endSec": 7.57
+        },
+        {
+          "text": "主循环里别的活就被拖慢。",
+          "startSec": 7.82,
+          "endSec": 10.94
+        },
+        {
+          "text": "第二，如果主循环某处耗时较长，",
+          "startSec": 11.19,
+          "endSec": 15.15
+        },
+        {
+          "text": "这次按键很可能就被漏掉。",
+          "startSec": 15.4,
+          "endSec": 18.5
+        },
+        {
+          "text": "第三，按键逻辑和业务逻辑混在一起，",
+          "startSec": 18.75,
+          "endSec": 23.07
+        },
+        {
+          "text": "代码越写越乱。",
+          "startSec": 23.32,
+          "endSec": 25.4
+        },
+        {
+          "text": "中断方式能同时解决这三点。",
+          "startSec": 25.65,
+          "endSec": 29.28
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s3",
+      "start": 1558,
+      "durFrames": 1019,
+      "narration": "assets/narration/stm32-button/s3.mp3",
+      "subs": [
+        {
+          "text": "EXTI 是外部中断和事件控制器，",
+          "startSec": 0.0,
+          "endSec": 4.01
+        },
+        {
+          "text": "全称是 Extended Interrupt and Event Controller。",
+          "startSec": 4.26,
+          "endSec": 8.77
+        },
+        {
+          "text": "它一共管理二十三条线，",
+          "startSec": 9.02,
+          "endSec": 11.9
+        },
+        {
+          "text": "其中前十六条专门接 GPIO 引脚。",
+          "startSec": 12.15,
+          "endSec": 16.35
+        },
+        {
+          "text": "引脚上出现指定的边沿，",
+          "startSec": 16.6,
+          "endSec": 19.5
+        },
+        {
+          "text": "它就向内核发出中断请求。",
+          "startSec": 19.75,
+          "endSec": 23.09
+        },
+        {
+          "text": "CPU 会暂停当前代码，",
+          "startSec": 23.34,
+          "endSec": 26.56
+        },
+        {
+          "text": "转去执行中断服务函数，",
+          "startSec": 26.81,
+          "endSec": 29.85
+        },
+        {
+          "text": "执行完再回到原来的地方继续。",
+          "startSec": 30.1,
+          "endSec": 33.61
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s4",
+      "start": 2589,
+      "durFrames": 1049,
+      "narration": "assets/narration/stm32-button/s4.mp3",
+      "subs": [
+        {
+          "text": "EXTI 线和引脚的对应关系要记清。",
+          "startSec": 0.0,
+          "endSec": 4.2
+        },
+        {
+          "text": "线号等于引脚号。",
+          "startSec": 4.45,
+          "endSec": 6.92
+        },
+        {
+          "text": "比如我们的按键接在 PA15，",
+          "startSec": 7.17,
+          "endSec": 10.58
+        },
+        {
+          "text": "它用的就是 EXTI 十五号线。",
+          "startSec": 10.83,
+          "endSec": 14.31
+        },
+        {
+          "text": "一条线可以接在多个端口上，",
+          "startSec": 14.56,
+          "endSec": 17.9
+        },
+        {
+          "text": "PA15、PB15、PC15 都行，",
+          "startSec": 18.15,
+          "endSec": 22.44
+        },
+        {
+          "text": "但同一时刻只能选一个端口。",
+          "startSec": 22.69,
+          "endSec": 26.08
+        },
+        {
+          "text": "这个选择由系统配置寄存器决定，",
+          "startSec": 26.33,
+          "endSec": 30.17
+        },
+        {
+          "text": "CubeMX 里选好引脚就自动配好了。",
+          "startSec": 30.42,
+          "endSec": 34.62
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s5",
+      "start": 3650,
+      "durFrames": 988,
+      "narration": "assets/narration/stm32-button/s5.mp3",
+      "subs": [
+        {
+          "text": "接着选触发方式，一共三种。",
+          "startSec": 0.0,
+          "endSec": 3.38
+        },
+        {
+          "text": "上升沿，也就是电平从低变高。",
+          "startSec": 3.63,
+          "endSec": 7.35
+        },
+        {
+          "text": "下降沿，也就是从高变低。",
+          "startSec": 7.6,
+          "endSec": 10.87
+        },
+        {
+          "text": "还有双边沿，两次变化都触发。",
+          "startSec": 11.12,
+          "endSec": 14.81
+        },
+        {
+          "text": "我们的按键平时被上拉电阻拉高，",
+          "startSec": 15.06,
+          "endSec": 18.86
+        },
+        {
+          "text": "按下后接到地变成低电平，",
+          "startSec": 19.11,
+          "endSec": 22.44
+        },
+        {
+          "text": "所以这里选下降沿触发。",
+          "startSec": 22.69,
+          "endSec": 25.81
+        },
+        {
+          "text": "如果你的按键是接电源那边，",
+          "startSec": 26.06,
+          "endSec": 29.4
+        },
+        {
+          "text": "就要反过来选上升沿。",
+          "startSec": 29.65,
+          "endSec": 32.62
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s6",
+      "start": 4650,
+      "durFrames": 936,
+      "narration": "assets/narration/stm32-button/s6.mp3",
+      "subs": [
+        {
+          "text": "还有一道开关不能忘。",
+          "startSec": 0.0,
+          "endSec": 2.59
+        },
+        {
+          "text": "EXTI 发出请求后，",
+          "startSec": 2.84,
+          "endSec": 5.67
+        },
+        {
+          "text": "要经过 NVIC 这个中断控制器。",
+          "startSec": 5.92,
+          "endSec": 9.64
+        },
+        {
+          "text": "NVIC 里这一路要是没打开，",
+          "startSec": 9.89,
+          "endSec": 13.42
+        },
+        {
+          "text": "中断根本进不到内核。",
+          "startSec": 13.67,
+          "endSec": 16.26
+        },
+        {
+          "text": "另外还要设置优先级，",
+          "startSec": 16.51,
+          "endSec": 19.39
+        },
+        {
+          "text": "抢占优先级高的可以打断低的，",
+          "startSec": 19.64,
+          "endSec": 23.22
+        },
+        {
+          "text": "子优先级只在相同时才比较。",
+          "startSec": 23.47,
+          "endSec": 27.12
+        },
+        {
+          "text": "我们只有一个中断，默认就行。",
+          "startSec": 27.37,
+          "endSec": 30.82
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s7",
+      "start": 5598,
+      "durFrames": 1090,
+      "narration": "assets/narration/stm32-button/s7.mp3",
+      "subs": [
+        {
+          "text": "打开 CubeMX 开始配置。",
+          "startSec": 0.0,
+          "endSec": 3.0
+        },
+        {
+          "text": "第一步，把 PA15 设成 GPIO 下划线 EXTI 十五。",
+          "startSec": 3.25,
+          "endSec": 9.18
+        },
+        {
+          "text": "第二步，模式选带下降沿检测的外部中断。",
+          "startSec": 9.43,
+          "endSec": 14.16
+        },
+        {
+          "text": "第三步，上下拉选上拉，",
+          "startSec": 14.41,
+          "endSec": 17.48
+        },
+        {
+          "text": "这样按键没按下时是高电平。",
+          "startSec": 17.73,
+          "endSec": 21.28
+        },
+        {
+          "text": "第四步，进入 NVIC 配置页，",
+          "startSec": 21.53,
+          "endSec": 24.99
+        },
+        {
+          "text": "勾选 EXTI 十五杠十这一路中断。",
+          "startSec": 25.24,
+          "endSec": 29.2
+        },
+        {
+          "text": "注意它是十到十五共用一个入口。",
+          "startSec": 29.45,
+          "endSec": 33.26
+        },
+        {
+          "text": "第五步，生成代码。",
+          "startSec": 33.51,
+          "endSec": 35.98
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s8",
+      "start": 6700,
+      "durFrames": 983,
+      "narration": "assets/narration/stm32-button/s8.mp3",
+      "subs": [
+        {
+          "text": "生成的代码里有一处关键结构。",
+          "startSec": 0.0,
+          "endSec": 3.65
+        },
+        {
+          "text": "在中断向量表里，",
+          "startSec": 3.9,
+          "endSec": 6.23
+        },
+        {
+          "text": "对应的服务函数叫 EXTI15 下划线 10 下划线 IRQHandler。",
+          "startSec": 6.48,
+          "endSec": 13.15
+        },
+        {
+          "text": "它内部调用 HAL 的通用处理函数，",
+          "startSec": 13.4,
+          "endSec": 17.07
+        },
+        {
+          "text": "传入参数 GPIO 下划线 PIN 下划线 15。",
+          "startSec": 17.32,
+          "endSec": 22.14
+        },
+        {
+          "text": "这个通用函数会先清除中断标志，",
+          "startSec": 22.39,
+          "endSec": 26.28
+        },
+        {
+          "text": "再调用一个回调函数。",
+          "startSec": 26.53,
+          "endSec": 29.24
+        },
+        {
+          "text": "我们要写的就是那个回调。",
+          "startSec": 29.49,
+          "endSec": 32.37
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s9",
+      "start": 7695,
+      "durFrames": 1073,
+      "narration": "assets/narration/stm32-button/s9.mp3",
+      "subs": [
+        {
+          "text": "回调函数的名字是固定的。",
+          "startSec": 0.0,
+          "endSec": 3.02
+        },
+        {
+          "text": "HAL 下划线 GPIO 下划线 EXTI 下划线 Callback，",
+          "startSec": 3.27,
+          "endSec": 8.67
+        },
+        {
+          "text": "参数是触发的引脚号。",
+          "startSec": 8.92,
+          "endSec": 11.66
+        },
+        {
+          "text": "因为十到十五共用一个入口，",
+          "startSec": 11.91,
+          "endSec": 15.27
+        },
+        {
+          "text": "函数里要判断是不是十五脚。",
+          "startSec": 15.52,
+          "endSec": 19.02
+        },
+        {
+          "text": "确认之后翻转 LED，",
+          "startSec": 19.27,
+          "endSec": 21.65
+        },
+        {
+          "text": "用读引脚加写引脚的方式最省事，",
+          "startSec": 21.9,
+          "endSec": 25.72
+        },
+        {
+          "text": "也可以用取反赋值。",
+          "startSec": 25.97,
+          "endSec": 28.58
+        },
+        {
+          "text": "这个函数写在主文件外面就行，",
+          "startSec": 28.83,
+          "endSec": 32.43
+        },
+        {
+          "text": "建议放在用户代码区。",
+          "startSec": 32.68,
+          "endSec": 35.51
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s10",
+      "start": 8780,
+      "durFrames": 924,
+      "narration": "assets/narration/stm32-button/s10.mp3",
+      "subs": [
+        {
+          "text": "中断函数里有三条纪律。",
+          "startSec": 0.0,
+          "endSec": 3.0
+        },
+        {
+          "text": "第一，不要在里面写延时，",
+          "startSec": 3.25,
+          "endSec": 6.56
+        },
+        {
+          "text": "延时越长系统越卡。",
+          "startSec": 6.81,
+          "endSec": 9.55
+        },
+        {
+          "text": "第二，不要在里面打印串口，",
+          "startSec": 9.8,
+          "endSec": 13.28
+        },
+        {
+          "text": "输出过程会占用大量时间。",
+          "startSec": 13.53,
+          "endSec": 16.77
+        },
+        {
+          "text": "第三，不要做复杂运算和长循环。",
+          "startSec": 17.02,
+          "endSec": 21.03
+        },
+        {
+          "text": "正确的做法是只做最必要的动作，",
+          "startSec": 21.28,
+          "endSec": 24.71
+        },
+        {
+          "text": "比如置一个标志位，",
+          "startSec": 24.96,
+          "endSec": 27.41
+        },
+        {
+          "text": "具体处理交回主循环。",
+          "startSec": 27.66,
+          "endSec": 30.44
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s11",
+      "start": 9716,
+      "durFrames": 937,
+      "narration": "assets/narration/stm32-button/s11.mp3",
+      "subs": [
+        {
+          "text": "再来说消抖。",
+          "startSec": 0.0,
+          "endSec": 1.9
+        },
+        {
+          "text": "机械按键按下瞬间会有抖动，",
+          "startSec": 2.15,
+          "endSec": 5.58
+        },
+        {
+          "text": "几次抖动就可能触发好几次中断。",
+          "startSec": 5.83,
+          "endSec": 9.62
+        },
+        {
+          "text": "最简单的办法是并联一个电容，",
+          "startSec": 9.87,
+          "endSec": 13.4
+        },
+        {
+          "text": "零点一微法就能明显改善。",
+          "startSec": 13.65,
+          "endSec": 16.89
+        },
+        {
+          "text": "软件办法是记录时间戳，",
+          "startSec": 17.14,
+          "endSec": 20.09
+        },
+        {
+          "text": "两次触发间隔小于二十毫秒就忽略。",
+          "startSec": 20.34,
+          "endSec": 24.49
+        },
+        {
+          "text": "注意别在中断里死等，",
+          "startSec": 24.74,
+          "endSec": 27.5
+        },
+        {
+          "text": "那样就违背刚才说的纪律了。",
+          "startSec": 27.75,
+          "endSec": 30.94
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s12",
+      "start": 10665,
+      "durFrames": 934,
+      "narration": "assets/narration/stm32-button/s12.mp3",
+      "subs": [
+        {
+          "text": "标准的写法是标志位配合主循环。",
+          "startSec": 0.0,
+          "endSec": 3.74
+        },
+        {
+          "text": "定义一个全局变量，",
+          "startSec": 3.99,
+          "endSec": 6.47
+        },
+        {
+          "text": "在回调里把它置一。",
+          "startSec": 6.72,
+          "endSec": 9.33
+        },
+        {
+          "text": "主循环查询这个变量，",
+          "startSec": 9.58,
+          "endSec": 12.44
+        },
+        {
+          "text": "发现为一就执行真正的动作，",
+          "startSec": 12.69,
+          "endSec": 15.88
+        },
+        {
+          "text": "执行完再清零。",
+          "startSec": 16.13,
+          "endSec": 18.29
+        },
+        {
+          "text": "这样中断很短，",
+          "startSec": 18.54,
+          "endSec": 20.63
+        },
+        {
+          "text": "业务逻辑也清晰。",
+          "startSec": 20.88,
+          "endSec": 23.18
+        },
+        {
+          "text": "记得变量要加 volatile 修饰，",
+          "startSec": 23.43,
+          "endSec": 26.6
+        },
+        {
+          "text": "否则编译器优化后可能读不到变化。",
+          "startSec": 26.85,
+          "endSec": 30.83
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s13",
+      "start": 11611,
+      "durFrames": 919,
+      "narration": "assets/narration/stm32-button/s13.mp3",
+      "subs": [
+        {
+          "text": "做不出来，先查这四点。",
+          "startSec": 0.0,
+          "endSec": 3.07
+        },
+        {
+          "text": "按下没反应，",
+          "startSec": 3.32,
+          "endSec": 5.27
+        },
+        {
+          "text": "先看 NVIC 那一格有没有勾选。",
+          "startSec": 5.52,
+          "endSec": 9.31
+        },
+        {
+          "text": "按一次翻转好几次，",
+          "startSec": 9.56,
+          "endSec": 12.2
+        },
+        {
+          "text": "说明抖动没处理。",
+          "startSec": 12.45,
+          "endSec": 14.87
+        },
+        {
+          "text": "一直不停进中断，",
+          "startSec": 15.12,
+          "endSec": 17.43
+        },
+        {
+          "text": "检查上下拉是不是选错了。",
+          "startSec": 17.68,
+          "endSec": 20.94
+        },
+        {
+          "text": "进了中断但标志清不掉，",
+          "startSec": 21.19,
+          "endSec": 23.95
+        },
+        {
+          "text": "确认用的是 HAL 的通用处理函数，",
+          "startSec": 24.2,
+          "endSec": 27.85
+        },
+        {
+          "text": "它会自动清标志。",
+          "startSec": 28.1,
+          "endSec": 30.35
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s14",
+      "start": 12542,
+      "durFrames": 950,
+      "narration": "assets/narration/stm32-button/s14.mp3",
+      "subs": [
+        {
+          "text": "这一讲我们做了三件事。",
+          "startSec": 0.0,
+          "endSec": 2.78
+        },
+        {
+          "text": "理解了 EXTI 线与引脚的映射，",
+          "startSec": 3.03,
+          "endSec": 6.54
+        },
+        {
+          "text": "用 CubeMX 配置了下降沿中断，",
+          "startSec": 6.79,
+          "endSec": 10.58
+        },
+        {
+          "text": "在回调函数里翻转 LED 并做了消抖。",
+          "startSec": 10.83,
+          "endSec": 14.81
+        },
+        {
+          "text": "中断是嵌入式实时性的基础，",
+          "startSec": 15.06,
+          "endSec": 18.38
+        },
+        {
+          "text": "后面的串口接收、定时采集都靠它。",
+          "startSec": 18.63,
+          "endSec": 22.66
+        },
+        {
+          "text": "下一讲我们讲串口，",
+          "startSec": 22.91,
+          "endSec": 25.52
+        },
+        {
+          "text": "让单片机把数据打印到电脑上。",
+          "startSec": 25.77,
+          "endSec": 29.42
+        },
+        {
+          "text": "谢谢大家。",
+          "startSec": 29.67,
+          "endSec": 31.3
+        }
+      ],
+      "engine": "winrt"
+    }
+  ]
+}

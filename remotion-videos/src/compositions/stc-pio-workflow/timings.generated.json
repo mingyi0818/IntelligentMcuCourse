@@ -1,0 +1,535 @@
+{
+  "fps": 30,
+  "total": 9942,
+  "scenes": [
+    {
+      "id": "s1",
+      "start": 0,
+      "durFrames": 605,
+      "narration": "assets/narration/stc-pio-workflow/s1.mp3",
+      "subs": [
+        {
+          "text": "大家好，我是曾镜源。",
+          "startSec": 0.0,
+          "endSec": 2.81
+        },
+        {
+          "text": "前面几讲我们都在用 STC-ISP 加 Keil。",
+          "startSec": 3.06,
+          "endSec": 7.83
+        },
+        {
+          "text": "这一讲换一条路线，",
+          "startSec": 8.08,
+          "endSec": 10.51
+        },
+        {
+          "text": "用 VS Code 加 PlatformIO 开发同一块板子。",
+          "startSec": 10.76,
+          "endSec": 15.56
+        },
+        {
+          "text": "效果完全一样，体验却好很多。",
+          "startSec": 15.81,
+          "endSec": 19.6
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s2",
+      "start": 617,
+      "durFrames": 997,
+      "narration": "assets/narration/stc-pio-workflow/s2.mp3",
+      "subs": [
+        {
+          "text": "先说为什么要换工具。",
+          "startSec": 0.0,
+          "endSec": 2.76
+        },
+        {
+          "text": "Keil 是商业软件，需要授权。",
+          "startSec": 3.01,
+          "endSec": 6.47
+        },
+        {
+          "text": "界面停留在十几年前，代码补全很弱。",
+          "startSec": 6.72,
+          "endSec": 11.13
+        },
+        {
+          "text": "而且只能写 C51，换芯片就得换 IDE。",
+          "startSec": 11.38,
+          "endSec": 16.01
+        },
+        {
+          "text": "PlatformIO 是跨平台的开源工具链，",
+          "startSec": 16.26,
+          "endSec": 20.39
+        },
+        {
+          "text": "它能管芯片、管库、管下载，",
+          "startSec": 20.64,
+          "endSec": 24.27
+        },
+        {
+          "text": "还能统一管理多个工程。",
+          "startSec": 24.52,
+          "endSec": 27.47
+        },
+        {
+          "text": "在 VS Code 里写代码，补全和跳转都很舒服。",
+          "startSec": 27.72,
+          "endSec": 32.88
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s3",
+      "start": 1626,
+      "durFrames": 942,
+      "narration": "assets/narration/stc-pio-workflow/s3.mp3",
+      "subs": [
+        {
+          "text": "先看环境怎么装。",
+          "startSec": 0.0,
+          "endSec": 2.35
+        },
+        {
+          "text": "第一步，装 VS Code，官网直接下载。",
+          "startSec": 2.6,
+          "endSec": 6.75
+        },
+        {
+          "text": "第二步，在扩展市场搜 PlatformIO IDE 并安装。",
+          "startSec": 7.0,
+          "endSec": 12.33
+        },
+        {
+          "text": "安装过程会自动下载 Python 和工具链，",
+          "startSec": 12.58,
+          "endSec": 16.88
+        },
+        {
+          "text": "需要等几分钟，不要中断。",
+          "startSec": 17.13,
+          "endSec": 20.22
+        },
+        {
+          "text": "第三步，装一个串口驱动，",
+          "startSec": 20.47,
+          "endSec": 23.57
+        },
+        {
+          "text": "板子上的 CH340 芯片要用到。",
+          "startSec": 23.82,
+          "endSec": 27.64
+        },
+        {
+          "text": "这三步做完，环境就好了。",
+          "startSec": 27.89,
+          "endSec": 31.03
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s4",
+      "start": 2580,
+      "durFrames": 958,
+      "narration": "assets/narration/stc-pio-workflow/s4.mp3",
+      "subs": [
+        {
+          "text": "接下来新建工程。",
+          "startSec": 0.0,
+          "endSec": 2.42
+        },
+        {
+          "text": "点 PlatformIO 图标，选新建项目。",
+          "startSec": 2.67,
+          "endSec": 6.66
+        },
+        {
+          "text": "名字填 led_blink，",
+          "startSec": 6.91,
+          "endSec": 9.96
+        },
+        {
+          "text": "板子搜索 STC89C52RC，",
+          "startSec": 10.21,
+          "endSec": 14.05
+        },
+        {
+          "text": "框架选择 MCS-51，然后就完成了。",
+          "startSec": 14.3,
+          "endSec": 19.0
+        },
+        {
+          "text": "PlatformIO 会自动生成目录结构。",
+          "startSec": 19.25,
+          "endSec": 23.04
+        },
+        {
+          "text": "代码写在 src 目录的 main.c 里。",
+          "startSec": 23.29,
+          "endSec": 27.08
+        },
+        {
+          "text": "根目录的 platformio.ini 是工程配置。",
+          "startSec": 27.33,
+          "endSec": 31.58
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s5",
+      "start": 3550,
+      "durFrames": 968,
+      "narration": "assets/narration/stc-pio-workflow/s5.mp3",
+      "subs": [
+        {
+          "text": "重点讲一下 platformio.ini。",
+          "startSec": 0.0,
+          "endSec": 3.53
+        },
+        {
+          "text": "第一行 env 名字，可以随便起，",
+          "startSec": 3.78,
+          "endSec": 7.52
+        },
+        {
+          "text": "但后面加环境要复制这一段。",
+          "startSec": 7.77,
+          "endSec": 11.16
+        },
+        {
+          "text": "platform 写 intel_mcs51，",
+          "startSec": 11.41,
+          "endSec": 15.8
+        },
+        {
+          "text": "这是 8051 内核的平台标识。",
+          "startSec": 16.05,
+          "endSec": 20.03
+        },
+        {
+          "text": "board 写 stc89c52rc，",
+          "startSec": 20.28,
+          "endSec": 23.71
+        },
+        {
+          "text": "framework 写 mcs51。",
+          "startSec": 23.96,
+          "endSec": 27.18
+        },
+        {
+          "text": "这几行决定了编译器按什么规则编代码。",
+          "startSec": 27.43,
+          "endSec": 31.85
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s6",
+      "start": 4530,
+      "durFrames": 960,
+      "narration": "assets/narration/stc-pio-workflow/s6.mp3",
+      "subs": [
+        {
+          "text": "还可以配几个实用选项。",
+          "startSec": 0.0,
+          "endSec": 3.05
+        },
+        {
+          "text": "monitor_speed 设成 9600，",
+          "startSec": 3.3,
+          "endSec": 7.38
+        },
+        {
+          "text": "和程序里的波特率保持一致。",
+          "startSec": 7.63,
+          "endSec": 10.94
+        },
+        {
+          "text": "upload_speed 也建议 9600，",
+          "startSec": 11.19,
+          "endSec": 15.32
+        },
+        {
+          "text": "太快了 STC 的 ISP 会握手失败。",
+          "startSec": 15.57,
+          "endSec": 19.7
+        },
+        {
+          "text": "build_flags 可以加优化级别，",
+          "startSec": 19.95,
+          "endSec": 23.91
+        },
+        {
+          "text": "一般用 less 就够了。",
+          "startSec": 24.16,
+          "endSec": 26.53
+        },
+        {
+          "text": "配置写在这里，比在界面里点来点去清楚。",
+          "startSec": 26.78,
+          "endSec": 31.65
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s7",
+      "start": 5502,
+      "durFrames": 909,
+      "narration": "assets/narration/stc-pio-workflow/s7.mp3",
+      "subs": [
+        {
+          "text": "现在把上一讲的代码搬过来。",
+          "startSec": 0.0,
+          "endSec": 3.36
+        },
+        {
+          "text": "删掉默认生成的 main 函数，",
+          "startSec": 3.61,
+          "endSec": 6.73
+        },
+        {
+          "text": "粘贴我们写好的 LED 闪烁程序。",
+          "startSec": 6.98,
+          "endSec": 10.56
+        },
+        {
+          "text": "头文件用 REG52 点 H，",
+          "startSec": 10.81,
+          "endSec": 13.42
+        },
+        {
+          "text": "这和 Keil 里是完全一样的。",
+          "startSec": 13.67,
+          "endSec": 16.67
+        },
+        {
+          "text": "注意 PlatformIO 默认不生成 HEX，",
+          "startSec": 16.92,
+          "endSec": 20.67
+        },
+        {
+          "text": "需要在 ini 里加一行配置生成 HEX。",
+          "startSec": 20.92,
+          "endSec": 24.97
+        },
+        {
+          "text": "否则 STC-ISP 找不到要烧写的文件。",
+          "startSec": 25.22,
+          "endSec": 29.88
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s8",
+      "start": 6423,
+      "durFrames": 850,
+      "narration": "assets/narration/stc-pio-workflow/s8.mp3",
+      "subs": [
+        {
+          "text": "编译和下载很简单。",
+          "startSec": 0.0,
+          "endSec": 2.69
+        },
+        {
+          "text": "底部状态栏有两个图标，",
+          "startSec": 2.94,
+          "endSec": 5.87
+        },
+        {
+          "text": "对勾是编译，箭头是下载。",
+          "startSec": 6.12,
+          "endSec": 9.31
+        },
+        {
+          "text": "点编译，终端会打印编译过程。",
+          "startSec": 9.56,
+          "endSec": 13.23
+        },
+        {
+          "text": "成功时显示 SUCCESS 和占用空间。",
+          "startSec": 13.48,
+          "endSec": 17.22
+        },
+        {
+          "text": "然后打开 STC-ISP 软件，",
+          "startSec": 17.47,
+          "endSec": 21.17
+        },
+        {
+          "text": "选好端口，导入生成的 HEX，",
+          "startSec": 21.42,
+          "endSec": 24.78
+        },
+        {
+          "text": "先点下载再按复位键。",
+          "startSec": 25.03,
+          "endSec": 27.93
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s9",
+      "start": 7285,
+      "durFrames": 768,
+      "narration": "assets/narration/stc-pio-workflow/s9.mp3",
+      "subs": [
+        {
+          "text": "再介绍一个很好用的功能，串口监视器。",
+          "startSec": 0.0,
+          "endSec": 4.37
+        },
+        {
+          "text": "点底部插头图标就能打开。",
+          "startSec": 4.62,
+          "endSec": 7.74
+        },
+        {
+          "text": "程序里用 printf 打印的内容，",
+          "startSec": 7.99,
+          "endSec": 11.2
+        },
+        {
+          "text": "会实时显示在这里。",
+          "startSec": 11.45,
+          "endSec": 14.09
+        },
+        {
+          "text": "调试程序时，",
+          "startSec": 14.34,
+          "endSec": 16.26
+        },
+        {
+          "text": "与其盯着灯猜，",
+          "startSec": 16.51,
+          "endSec": 18.58
+        },
+        {
+          "text": "不如把变量打出来看。",
+          "startSec": 18.83,
+          "endSec": 21.61
+        },
+        {
+          "text": "这是后面串口实验的必备工具。",
+          "startSec": 21.86,
+          "endSec": 25.17
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s10",
+      "start": 8065,
+      "durFrames": 956,
+      "narration": "assets/narration/stc-pio-workflow/s10.mp3",
+      "subs": [
+        {
+          "text": "两条路线的取舍说一下。",
+          "startSec": 0.0,
+          "endSec": 3.02
+        },
+        {
+          "text": "如果你只想快速跑通实验，",
+          "startSec": 3.27,
+          "endSec": 6.61
+        },
+        {
+          "text": "Keil 加 ISP 最省事，",
+          "startSec": 6.86,
+          "endSec": 9.62
+        },
+        {
+          "text": "课上的演示都用它。",
+          "startSec": 9.87,
+          "endSec": 12.32
+        },
+        {
+          "text": "如果你要长期写单片机项目，",
+          "startSec": 12.57,
+          "endSec": 16.07
+        },
+        {
+          "text": "或者同时维护 STM32 的工程，",
+          "startSec": 16.32,
+          "endSec": 20.23
+        },
+        {
+          "text": "建议尽早转到 PlatformIO。",
+          "startSec": 20.48,
+          "endSec": 23.68
+        },
+        {
+          "text": "它的工程文件是纯文本，",
+          "startSec": 23.93,
+          "endSec": 26.83
+        },
+        {
+          "text": "可以直接放进 Git 管理，团队协作方便。",
+          "startSec": 27.08,
+          "endSec": 31.52
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s11",
+      "start": 9033,
+      "durFrames": 909,
+      "narration": "assets/narration/stc-pio-workflow/s11.mp3",
+      "subs": [
+        {
+          "text": "这一讲我们换了一条工具链。",
+          "startSec": 0.0,
+          "endSec": 3.24
+        },
+        {
+          "text": "记住三件事：装扩展、写 ini、点编译下载。",
+          "startSec": 3.49,
+          "endSec": 8.43
+        },
+        {
+          "text": "平台标识是 intel_mcs51，",
+          "startSec": 8.68,
+          "endSec": 13.1
+        },
+        {
+          "text": "板子选 STC89C52RC。",
+          "startSec": 13.35,
+          "endSec": 16.95
+        },
+        {
+          "text": "下一讲我们回到 STC 板子，",
+          "startSec": 17.2,
+          "endSec": 20.61
+        },
+        {
+          "text": "做 PWM 呼吸灯实验。",
+          "startSec": 20.86,
+          "endSec": 24.03
+        },
+        {
+          "text": "那会第一次用到定时器中断。",
+          "startSec": 24.28,
+          "endSec": 27.56
+        },
+        {
+          "text": "我们下一讲见。",
+          "startSec": 27.81,
+          "endSec": 29.9
+        }
+      ],
+      "engine": "winrt"
+    }
+  ]
+}

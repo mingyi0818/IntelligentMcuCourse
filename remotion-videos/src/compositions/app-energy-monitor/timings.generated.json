@@ -1,0 +1,561 @@
+{
+  "fps": 30,
+  "total": 10340,
+  "scenes": [
+    {
+      "id": "s1",
+      "start": 0,
+      "durFrames": 811,
+      "narration": "assets/narration/app-energy-monitor/s1.mp3",
+      "subs": [
+        {
+          "text": "大家好，我是曾镜源。",
+          "startSec": 0.0,
+          "endSec": 2.81
+        },
+        {
+          "text": "应用案例最后一类：能耗监测，",
+          "startSec": 3.06,
+          "endSec": 6.51
+        },
+        {
+          "text": "对应课程网站的数据采集与测控类，",
+          "startSec": 6.76,
+          "endSec": 10.82
+        },
+        {
+          "text": "以及散布在各类里的电能计量案例，",
+          "startSec": 11.07,
+          "endSec": 14.89
+        },
+        {
+          "text": "比如智能插座里的 PZEM 方案。",
+          "startSec": 15.14,
+          "endSec": 18.78
+        },
+        {
+          "text": "这一讲我们把目光对准电，",
+          "startSec": 19.03,
+          "endSec": 22.18
+        },
+        {
+          "text": "看看单片机怎么当一个合格的抄表员。",
+          "startSec": 22.43,
+          "endSec": 26.6
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s2",
+      "start": 823,
+      "durFrames": 1046,
+      "narration": "assets/narration/app-energy-monitor/s2.mp3",
+      "subs": [
+        {
+          "text": "为什么单独讲能耗监测？",
+          "startSec": 0.0,
+          "endSec": 3.02
+        },
+        {
+          "text": "三个理由。",
+          "startSec": 3.27,
+          "endSec": 4.91
+        },
+        {
+          "text": "第一，它是双碳背景下的真实需求，",
+          "startSec": 5.16,
+          "endSec": 9.19
+        },
+        {
+          "text": "宿舍、实验室、机房都要计量；",
+          "startSec": 9.44,
+          "endSec": 12.99
+        },
+        {
+          "text": "第二，它是最纯粹的数据采集系统，",
+          "startSec": 13.24,
+          "endSec": 17.3
+        },
+        {
+          "text": "没有复杂执行机构，",
+          "startSec": 17.55,
+          "endSec": 20.04
+        },
+        {
+          "text": "重点全在测得准和传得稳；",
+          "startSec": 20.29,
+          "endSec": 23.8
+        },
+        {
+          "text": "第三，它天然衔接后续课程，",
+          "startSec": 24.05,
+          "endSec": 27.5
+        },
+        {
+          "text": "数据存下来就是数据库课题，",
+          "startSec": 27.75,
+          "endSec": 31.23
+        },
+        {
+          "text": "数据分析就是算法课题。",
+          "startSec": 31.48,
+          "endSec": 34.58
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s3",
+      "start": 1881,
+      "durFrames": 1020,
+      "narration": "assets/narration/app-energy-monitor/s3.mp3",
+      "subs": [
+        {
+          "text": "案例一：宿舍智能电表。",
+          "startSec": 0.0,
+          "endSec": 2.9
+        },
+        {
+          "text": "最贴近生活的方案。",
+          "startSec": 3.15,
+          "endSec": 5.63
+        },
+        {
+          "text": "PZEM 电能计量模块串在进线上，",
+          "startSec": 5.88,
+          "endSec": 9.98
+        },
+        {
+          "text": "通过串口上报电压、电流、功率、累计电量，",
+          "startSec": 10.23,
+          "endSec": 15.13
+        },
+        {
+          "text": "单片机轮询读取并显示，",
+          "startSec": 15.38,
+          "endSec": 18.47
+        },
+        {
+          "text": "超功率自动断电保护，",
+          "startSec": 18.72,
+          "endSec": 21.41
+        },
+        {
+          "text": "数据经 WiFi 上传宿舍管理平台。",
+          "startSec": 21.66,
+          "endSec": 25.52
+        },
+        {
+          "text": "一个模块解决了测量问题，",
+          "startSec": 25.77,
+          "endSec": 28.94
+        },
+        {
+          "text": "单片机只管读取、显示、判断、上传。",
+          "startSec": 29.19,
+          "endSec": 33.66
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s4",
+      "start": 2913,
+      "durFrames": 1062,
+      "narration": "assets/narration/app-energy-monitor/s4.mp3",
+      "subs": [
+        {
+          "text": "案例二：实验室分路能耗监测。",
+          "startSec": 0.0,
+          "endSec": 3.6
+        },
+        {
+          "text": "把计量做到每一路插座：",
+          "startSec": 3.85,
+          "endSec": 6.68
+        },
+        {
+          "text": "每路一个互感器或计量芯片，",
+          "startSec": 6.93,
+          "endSec": 10.29
+        },
+        {
+          "text": "多路数据经 RS485 汇总到主控，",
+          "startSec": 10.54,
+          "endSec": 14.62
+        },
+        {
+          "text": "本地屏幕分类显示，",
+          "startSec": 14.87,
+          "endSec": 17.39
+        },
+        {
+          "text": "云端按天出报表。",
+          "startSec": 17.64,
+          "endSec": 20.11
+        },
+        {
+          "text": "技术要点是 RS485 多机轮询，",
+          "startSec": 20.36,
+          "endSec": 24.18
+        },
+        {
+          "text": "一根总线挂多个从机，",
+          "startSec": 24.43,
+          "endSec": 27.14
+        },
+        {
+          "text": "主机挨个点名读取，",
+          "startSec": 27.39,
+          "endSec": 29.91
+        },
+        {
+          "text": "这就是水产养殖案例用过的同一套总线技术。",
+          "startSec": 30.16,
+          "endSec": 35.13
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s5",
+      "start": 3987,
+      "durFrames": 944,
+      "narration": "assets/narration/app-energy-monitor/s5.mp3",
+      "subs": [
+        {
+          "text": "案例三：光伏板监测节点。",
+          "startSec": 0.0,
+          "endSec": 3.29
+        },
+        {
+          "text": "新能源方向的代表。",
+          "startSec": 3.54,
+          "endSec": 5.96
+        },
+        {
+          "text": "电压电阻分压采样，",
+          "startSec": 6.21,
+          "endSec": 8.73
+        },
+        {
+          "text": "电流用分流电阻或霍尔传感器，",
+          "startSec": 8.98,
+          "endSec": 12.7
+        },
+        {
+          "text": "STM32 的 ADC 定时采样，",
+          "startSec": 12.95,
+          "endSec": 16.58
+        },
+        {
+          "text": "算出功率和发电量，",
+          "startSec": 16.83,
+          "endSec": 19.35
+        },
+        {
+          "text": "结合光照传感器评估发电效率，",
+          "startSec": 19.6,
+          "endSec": 23.32
+        },
+        {
+          "text": "数据上云做长期记录。",
+          "startSec": 23.57,
+          "endSec": 26.4
+        },
+        {
+          "text": "它是 ADC 采样加数据统计的完整练习。",
+          "startSec": 26.65,
+          "endSec": 31.14
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s6",
+      "start": 4943,
+      "durFrames": 1026,
+      "narration": "assets/narration/app-energy-monitor/s6.mp3",
+      "subs": [
+        {
+          "text": "能耗监测的通用骨架：",
+          "startSec": 0.0,
+          "endSec": 2.74
+        },
+        {
+          "text": "计量层，互感器、计量芯片、分压电阻；",
+          "startSec": 2.99,
+          "endSec": 7.52
+        },
+        {
+          "text": "采集层，ADC 定时采样加数字滤波；",
+          "startSec": 7.77,
+          "endSec": 12.0
+        },
+        {
+          "text": "处理层，累加电量、判断阈值；",
+          "startSec": 12.25,
+          "endSec": 15.8
+        },
+        {
+          "text": "传输层，RS485 或 WiFi 上云；",
+          "startSec": 16.05,
+          "endSec": 20.18
+        },
+        {
+          "text": "展示层，本地屏加云端报表。",
+          "startSec": 20.43,
+          "endSec": 23.98
+        },
+        {
+          "text": "和前几类相比，",
+          "startSec": 24.23,
+          "endSec": 26.46
+        },
+        {
+          "text": "它执行层最弱、数据层最强，",
+          "startSec": 26.71,
+          "endSec": 30.21
+        },
+        {
+          "text": "功夫都下在测准和存好上。",
+          "startSec": 30.46,
+          "endSec": 33.87
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s7",
+      "start": 5981,
+      "durFrames": 1090,
+      "narration": "assets/narration/app-energy-monitor/s7.mp3",
+      "subs": [
+        {
+          "text": "课程知识怎么对接？",
+          "startSec": 0.0,
+          "endSec": 2.35
+        },
+        {
+          "text": "ADC 采集是核心新增技能，",
+          "startSec": 2.6,
+          "endSec": 6.15
+        },
+        {
+          "text": "STM32 部分覆盖单次和连续采样；",
+          "startSec": 6.4,
+          "endSec": 10.7
+        },
+        {
+          "text": "串口通信对应 printf 实验和 PZEM 协议解析；",
+          "startSec": 10.95,
+          "endSec": 16.25
+        },
+        {
+          "text": "定时采样就是定时器中断实验；",
+          "startSec": 16.5,
+          "endSec": 20.18
+        },
+        {
+          "text": "超功率断电是阈值判断加继电器，",
+          "startSec": 20.43,
+          "endSec": 24.36
+        },
+        {
+          "text": "智能家居讲过的执行端知识直接搬来。",
+          "startSec": 24.61,
+          "endSec": 28.72
+        },
+        {
+          "text": "数据滤波是唯一要自学的部分，",
+          "startSec": 28.97,
+          "endSec": 32.3
+        },
+        {
+          "text": "滑动平均一行代码就能上手。",
+          "startSec": 32.55,
+          "endSec": 35.98
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s8",
+      "start": 7083,
+      "durFrames": 1074,
+      "narration": "assets/narration/app-energy-monitor/s8.mp3",
+      "subs": [
+        {
+          "text": "选题建议三条。",
+          "startSec": 0.0,
+          "endSec": 2.3
+        },
+        {
+          "text": "第一，从一路做起：",
+          "startSec": 2.55,
+          "endSec": 5.12
+        },
+        {
+          "text": "先精确测一路插座，",
+          "startSec": 5.37,
+          "endSec": 7.99
+        },
+        {
+          "text": "再谈多路汇总，贪多必失；",
+          "startSec": 8.24,
+          "endSec": 11.48
+        },
+        {
+          "text": "第二，计量方案量力选：",
+          "startSec": 11.73,
+          "endSec": 14.66
+        },
+        {
+          "text": "预算够用 PZEM 成品模块，",
+          "startSec": 14.91,
+          "endSec": 18.29
+        },
+        {
+          "text": "想深入就玩互感器加 ADC 自己算有效值；",
+          "startSec": 18.54,
+          "endSec": 23.39
+        },
+        {
+          "text": "第三，时间戳从第一天就记录，",
+          "startSec": 23.64,
+          "endSec": 27.31
+        },
+        {
+          "text": "数据带时间才有分析价值，",
+          "startSec": 27.56,
+          "endSec": 30.97
+        },
+        {
+          "text": "答辩时一张功耗曲线胜过千言万语。",
+          "startSec": 31.22,
+          "endSec": 35.51
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s9",
+      "start": 8169,
+      "durFrames": 967,
+      "narration": "assets/narration/app-energy-monitor/s9.mp3",
+      "subs": [
+        {
+          "text": "这一类的坑主要有三个。",
+          "startSec": 0.0,
+          "endSec": 2.71
+        },
+        {
+          "text": "第一，强电安全重申：",
+          "startSec": 2.96,
+          "endSec": 5.87
+        },
+        {
+          "text": "接线必须断电操作，",
+          "startSec": 6.12,
+          "endSec": 8.73
+        },
+        {
+          "text": "外壳隔离不可省；",
+          "startSec": 8.98,
+          "endSec": 11.43
+        },
+        {
+          "text": "第二，采样不同步，",
+          "startSec": 11.68,
+          "endSec": 14.2
+        },
+        {
+          "text": "功率和电量对不上，",
+          "startSec": 14.45,
+          "endSec": 16.99
+        },
+        {
+          "text": "要固定采样周期，用定时器而不是延时；",
+          "startSec": 17.24,
+          "endSec": 21.73
+        },
+        {
+          "text": "第三，累计电量掉电丢失，",
+          "startSec": 21.98,
+          "endSec": 25.13
+        },
+        {
+          "text": "要定期写入 Flash 或外部存储，",
+          "startSec": 25.38,
+          "endSec": 28.93
+        },
+        {
+          "text": "不然断一次电全白测。",
+          "startSec": 29.18,
+          "endSec": 31.96
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s10",
+      "start": 9148,
+      "durFrames": 1192,
+      "narration": "assets/narration/app-energy-monitor/s10.mp3",
+      "subs": [
+        {
+          "text": "小结一下。",
+          "startSec": 0.0,
+          "endSec": 1.63
+        },
+        {
+          "text": "能耗监测是数据采集的教科书案例，",
+          "startSec": 1.88,
+          "endSec": 5.91
+        },
+        {
+          "text": "骨架是计量、采集、处理、传输、展示五层。",
+          "startSec": 6.16,
+          "endSec": 11.23
+        },
+        {
+          "text": "课程里 ADC、串口、定时器实验全部复用。",
+          "startSec": 11.48,
+          "endSec": 16.49
+        },
+        {
+          "text": "到这里，四类应用案例全部讲完：",
+          "startSec": 16.74,
+          "endSec": 20.51
+        },
+        {
+          "text": "智能家居、智慧农业、智能小车、能耗监测。",
+          "startSec": 20.76,
+          "endSec": 25.35
+        },
+        {
+          "text": "结合网站上 131 个案例，",
+          "startSec": 25.6,
+          "endSec": 29.03
+        },
+        {
+          "text": "选一个方向，做出你的作品吧。",
+          "startSec": 29.28,
+          "endSec": 32.69
+        },
+        {
+          "text": "课程视频到此全部结束，",
+          "startSec": 32.94,
+          "endSec": 36.1
+        },
+        {
+          "text": "感谢观看，我们实验室见。",
+          "startSec": 36.35,
+          "endSec": 39.47
+        }
+      ],
+      "engine": "winrt"
+    }
+  ]
+}

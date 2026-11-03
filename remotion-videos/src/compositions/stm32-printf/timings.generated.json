@@ -1,0 +1,767 @@
+{
+  "fps": 30,
+  "total": 12778,
+  "scenes": [
+    {
+      "id": "s1",
+      "start": 0,
+      "durFrames": 682,
+      "narration": "assets/narration/stm32-printf/s1.mp3",
+      "subs": [
+        {
+          "text": "大家好，我是曾镜源。",
+          "startSec": 0.0,
+          "endSec": 2.81
+        },
+        {
+          "text": "程序跑在芯片里，看不见摸不着，",
+          "startSec": 3.06,
+          "endSec": 6.97
+        },
+        {
+          "text": "出了问题怎么知道它想什么？",
+          "startSec": 7.22,
+          "endSec": 10.34
+        },
+        {
+          "text": "这一讲给 STM32 装上一张嘴，",
+          "startSec": 10.59,
+          "endSec": 14.55
+        },
+        {
+          "text": "用串口把数据实时打印到电脑。",
+          "startSec": 14.8,
+          "endSec": 18.47
+        },
+        {
+          "text": "这是嵌入式调试最重要的工具。",
+          "startSec": 18.72,
+          "endSec": 22.2
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s2",
+      "start": 694,
+      "durFrames": 840,
+      "narration": "assets/narration/stm32-printf/s2.mp3",
+      "subs": [
+        {
+          "text": "先说说没有打印有多难受。",
+          "startSec": 0.0,
+          "endSec": 3.17
+        },
+        {
+          "text": "有人用点灯调试，",
+          "startSec": 3.42,
+          "endSec": 5.84
+        },
+        {
+          "text": "跑到这里点亮一颗灯，",
+          "startSec": 6.09,
+          "endSec": 8.78
+        },
+        {
+          "text": "跑对了再点亮下一颗。",
+          "startSec": 9.03,
+          "endSec": 11.81
+        },
+        {
+          "text": "灯多了不够用，",
+          "startSec": 12.06,
+          "endSec": 13.98
+        },
+        {
+          "text": "变量值更是完全看不到。",
+          "startSec": 14.23,
+          "endSec": 17.26
+        },
+        {
+          "text": "有人用仿真器打断点，",
+          "startSec": 17.51,
+          "endSec": 20.39
+        },
+        {
+          "text": "但断点一停，实时性就没了。",
+          "startSec": 20.64,
+          "endSec": 24.02
+        },
+        {
+          "text": "最好的办法是让程序自己说话。",
+          "startSec": 24.27,
+          "endSec": 27.7
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s3",
+      "start": 1546,
+      "durFrames": 863,
+      "narration": "assets/narration/stm32-printf/s3.mp3",
+      "subs": [
+        {
+          "text": "串口是单片机最常用的通信方式。",
+          "startSec": 0.0,
+          "endSec": 3.86
+        },
+        {
+          "text": "全名叫通用同步异步收发器，",
+          "startSec": 4.11,
+          "endSec": 7.67
+        },
+        {
+          "text": "简称 USART。",
+          "startSec": 7.92,
+          "endSec": 9.74
+        },
+        {
+          "text": "它只用三根线：",
+          "startSec": 9.99,
+          "endSec": 12.08
+        },
+        {
+          "text": "发送线 TX，接收线 RX，",
+          "startSec": 12.33,
+          "endSec": 15.66
+        },
+        {
+          "text": "再加一根共地线 GND。",
+          "startSec": 15.91,
+          "endSec": 18.79
+        },
+        {
+          "text": "两台设备你发我收，我发你收，",
+          "startSec": 19.04,
+          "endSec": 22.55
+        },
+        {
+          "text": "不需要时钟线，",
+          "startSec": 22.8,
+          "endSec": 24.89
+        },
+        {
+          "text": "靠约定好的速度来对齐数据。",
+          "startSec": 25.14,
+          "endSec": 28.42
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s4",
+      "start": 2421,
+      "durFrames": 1120,
+      "narration": "assets/narration/stm32-printf/s4.mp3",
+      "subs": [
+        {
+          "text": "接线有一条必须记住：交叉接。",
+          "startSec": 0.0,
+          "endSec": 3.62
+        },
+        {
+          "text": "单片机的 TX 要接模块的 RX，",
+          "startSec": 3.87,
+          "endSec": 7.55
+        },
+        {
+          "text": "单片机的 RX 要接模块的 TX。",
+          "startSec": 7.8,
+          "endSec": 11.44
+        },
+        {
+          "text": "你发我收，各走各的路。",
+          "startSec": 11.69,
+          "endSec": 14.48
+        },
+        {
+          "text": "我们的 USART1 固定在两个脚上：",
+          "startSec": 14.73,
+          "endSec": 18.28
+        },
+        {
+          "text": "PA 九是发送，PA 十是接收。",
+          "startSec": 18.53,
+          "endSec": 21.89
+        },
+        {
+          "text": "中间经过 USB 转 TTL 模块，",
+          "startSec": 22.14,
+          "endSec": 26.05
+        },
+        {
+          "text": "再由它变成 USB 信号进电脑。",
+          "startSec": 26.3,
+          "endSec": 30.24
+        },
+        {
+          "text": "别忘了把 GND 也连上，",
+          "startSec": 30.49,
+          "endSec": 33.39
+        },
+        {
+          "text": "没有共地，电平没有参考点。",
+          "startSec": 33.64,
+          "endSec": 37.05
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s5",
+      "start": 3553,
+      "durFrames": 974,
+      "narration": "assets/narration/stm32-printf/s5.mp3",
+      "subs": [
+        {
+          "text": "速度用什么描述？波特率。",
+          "startSec": 0.0,
+          "endSec": 3.6
+        },
+        {
+          "text": "它表示每秒传多少个位。",
+          "startSec": 3.85,
+          "endSec": 6.75
+        },
+        {
+          "text": "常用值是十一万五千二百，",
+          "startSec": 7.0,
+          "endSec": 10.22
+        },
+        {
+          "text": "写成 115200。",
+          "startSec": 10.47,
+          "endSec": 13.28
+        },
+        {
+          "text": "除了波特率，还有三个参数：",
+          "startSec": 13.53,
+          "endSec": 16.96
+        },
+        {
+          "text": "数据位八位，无校验，停止位一位，",
+          "startSec": 17.21,
+          "endSec": 20.98
+        },
+        {
+          "text": "习惯上写成 8-N-1。",
+          "startSec": 21.23,
+          "endSec": 24.35
+        },
+        {
+          "text": "关键规则：两边必须完全一致。",
+          "startSec": 24.6,
+          "endSec": 28.27
+        },
+        {
+          "text": "一边快一边慢，收到的就是乱码。",
+          "startSec": 28.52,
+          "endSec": 32.17
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s6",
+      "start": 4539,
+      "durFrames": 958,
+      "narration": "assets/narration/stm32-printf/s6.mp3",
+      "subs": [
+        {
+          "text": "打开 CubeMX 配置串口。",
+          "startSec": 0.0,
+          "endSec": 3.22
+        },
+        {
+          "text": "第一步，进入 Connectivity 分类，",
+          "startSec": 3.47,
+          "endSec": 6.83
+        },
+        {
+          "text": "点开 USART 一。",
+          "startSec": 7.08,
+          "endSec": 9.19
+        },
+        {
+          "text": "第二步，模式选异步，",
+          "startSec": 9.44,
+          "endSec": 12.15
+        },
+        {
+          "text": "也就是 Asynchronous。",
+          "startSec": 12.4,
+          "endSec": 14.63
+        },
+        {
+          "text": "PA 九和 PA 十会自动映射成 TX 和 RX。",
+          "startSec": 14.88,
+          "endSec": 19.68
+        },
+        {
+          "text": "第三步，在参数页把波特率改成 115200，",
+          "startSec": 19.93,
+          "endSec": 25.28
+        },
+        {
+          "text": "其余保持默认的 8-N-1。",
+          "startSec": 25.53,
+          "endSec": 28.85
+        },
+        {
+          "text": "第四步，生成代码。",
+          "startSec": 29.1,
+          "endSec": 31.59
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s7",
+      "start": 5509,
+      "durFrames": 889,
+      "narration": "assets/narration/stm32-printf/s7.mp3",
+      "subs": [
+        {
+          "text": "接下来解决 printf 的问题。",
+          "startSec": 0.0,
+          "endSec": 3.07
+        },
+        {
+          "text": "printf 是 C 语言的标准函数，",
+          "startSec": 3.32,
+          "endSec": 6.49
+        },
+        {
+          "text": "它把内容送进一个叫 fputc 的函数，",
+          "startSec": 6.74,
+          "endSec": 10.65
+        },
+        {
+          "text": "真正输出由这个函数决定。",
+          "startSec": 10.9,
+          "endSec": 13.95
+        },
+        {
+          "text": "在电脑上它默认送到屏幕，",
+          "startSec": 14.2,
+          "endSec": 17.39
+        },
+        {
+          "text": "在单片机上没人实现它。",
+          "startSec": 17.64,
+          "endSec": 20.76
+        },
+        {
+          "text": "所谓重定向，",
+          "startSec": 21.01,
+          "endSec": 22.96
+        },
+        {
+          "text": "就是自己把 fputc 写一遍，",
+          "startSec": 23.21,
+          "endSec": 26.37
+        },
+        {
+          "text": "让它改走我们的串口。",
+          "startSec": 26.62,
+          "endSec": 29.31
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s8",
+      "start": 6410,
+      "durFrames": 1038,
+      "narration": "assets/narration/stm32-printf/s8.mp3",
+      "subs": [
+        {
+          "text": "重定向只要写一个函数。",
+          "startSec": 0.0,
+          "endSec": 3.07
+        },
+        {
+          "text": "函数名叫 __io_putchar，",
+          "startSec": 3.32,
+          "endSec": 6.61
+        },
+        {
+          "text": "参数是字符和文件指针。",
+          "startSec": 6.86,
+          "endSec": 9.96
+        },
+        {
+          "text": "函数体一行：",
+          "startSec": 10.21,
+          "endSec": 12.13
+        },
+        {
+          "text": "调用 HAL 下划线 UART 下划线 Transmit，",
+          "startSec": 12.38,
+          "endSec": 16.96
+        },
+        {
+          "text": "把这一个字符发到 USART 一，",
+          "startSec": 17.21,
+          "endSec": 20.47
+        },
+        {
+          "text": "超时参数给零xFFFF。",
+          "startSec": 20.72,
+          "endSec": 24.16
+        },
+        {
+          "text": "再由编译器把 fputc 指到它，",
+          "startSec": 24.41,
+          "endSec": 27.74
+        },
+        {
+          "text": "之后 printf 就通了。",
+          "startSec": 27.99,
+          "endSec": 30.37
+        },
+        {
+          "text": "记得包含 stdio 和 usart 的头文件。",
+          "startSec": 30.62,
+          "endSec": 34.31
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s9",
+      "start": 7460,
+      "durFrames": 817,
+      "narration": "assets/narration/stm32-printf/s9.mp3",
+      "subs": [
+        {
+          "text": "主循环里就可以正常用 printf 了。",
+          "startSec": 0.0,
+          "endSec": 3.82
+        },
+        {
+          "text": "定义一个计数变量，",
+          "startSec": 4.07,
+          "endSec": 6.42
+        },
+        {
+          "text": "每秒加一，",
+          "startSec": 6.67,
+          "endSec": 8.28
+        },
+        {
+          "text": "然后打印一行信息。",
+          "startSec": 8.53,
+          "endSec": 11.09
+        },
+        {
+          "text": "格式串里用百分号 d 占位，",
+          "startSec": 11.34,
+          "endSec": 14.49
+        },
+        {
+          "text": "后面跟上变量，",
+          "startSec": 14.74,
+          "endSec": 16.87
+        },
+        {
+          "text": "输出效果和 C 语言完全一样。",
+          "startSec": 17.12,
+          "endSec": 20.68
+        },
+        {
+          "text": "延时用 HAL 下划线 Delay 一千，",
+          "startSec": 20.93,
+          "endSec": 24.5
+        },
+        {
+          "text": "正好一秒一条。",
+          "startSec": 24.75,
+          "endSec": 26.89
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s10",
+      "start": 8289,
+      "durFrames": 932,
+      "narration": "assets/narration/stm32-printf/s10.mp3",
+      "subs": [
+        {
+          "text": "电脑这边要装一个串口助手。",
+          "startSec": 0.0,
+          "endSec": 3.46
+        },
+        {
+          "text": "先确认模块插上后出现 COM 口。",
+          "startSec": 3.71,
+          "endSec": 7.45
+        },
+        {
+          "text": "CH 三百四十零芯片需要装驱动，",
+          "startSec": 7.7,
+          "endSec": 11.66
+        },
+        {
+          "text": "装好后设备管理器里能看到端口号。",
+          "startSec": 11.91,
+          "endSec": 15.97
+        },
+        {
+          "text": "打开助手软件，",
+          "startSec": 16.22,
+          "endSec": 18.35
+        },
+        {
+          "text": "选这个 COM 口，",
+          "startSec": 18.6,
+          "endSec": 20.71
+        },
+        {
+          "text": "波特率填 115200，",
+          "startSec": 20.96,
+          "endSec": 24.16
+        },
+        {
+          "text": "数据位八，校验无，停止位一，",
+          "startSec": 24.41,
+          "endSec": 27.91
+        },
+        {
+          "text": "然后点打开串口。",
+          "startSec": 28.16,
+          "endSec": 30.73
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s11",
+      "start": 9233,
+      "durFrames": 796,
+      "narration": "assets/narration/stm32-printf/s11.mp3",
+      "subs": [
+        {
+          "text": "烧录程序，按下复位，",
+          "startSec": 0.0,
+          "endSec": 2.74
+        },
+        {
+          "text": "串口助手立刻开始刷屏。",
+          "startSec": 2.99,
+          "endSec": 6.08
+        },
+        {
+          "text": "每一秒多一行，",
+          "startSec": 6.33,
+          "endSec": 8.4
+        },
+        {
+          "text": "内容是 Hello 加上计数值。",
+          "startSec": 8.65,
+          "endSec": 11.77
+        },
+        {
+          "text": "计数值连续增长，",
+          "startSec": 12.02,
+          "endSec": 14.39
+        },
+        {
+          "text": "说明程序一直在正常跑。",
+          "startSec": 14.64,
+          "endSec": 17.74
+        },
+        {
+          "text": "从这一刻起，",
+          "startSec": 17.99,
+          "endSec": 19.93
+        },
+        {
+          "text": "芯片里的任何变量，",
+          "startSec": 20.18,
+          "endSec": 22.63
+        },
+        {
+          "text": "只要你想看，都能打印出来。",
+          "startSec": 22.88,
+          "endSec": 26.24
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s12",
+      "start": 10041,
+      "durFrames": 919,
+      "narration": "assets/narration/stm32-printf/s12.mp3",
+      "subs": [
+        {
+          "text": "看不到输出，按顺序查四点。",
+          "startSec": 0.0,
+          "endSec": 3.46
+        },
+        {
+          "text": "完全没有输出，",
+          "startSec": 3.71,
+          "endSec": 5.94
+        },
+        {
+          "text": "先查 TX RX 有没有交叉接反。",
+          "startSec": 6.19,
+          "endSec": 10.32
+        },
+        {
+          "text": "收到乱码，",
+          "startSec": 10.57,
+          "endSec": 12.25
+        },
+        {
+          "text": "十有八九是波特率不一致。",
+          "startSec": 12.5,
+          "endSec": 15.57
+        },
+        {
+          "text": "偶尔丢字符，",
+          "startSec": 15.82,
+          "endSec": 17.79
+        },
+        {
+          "text": "把超时时间放大一点。",
+          "startSec": 18.04,
+          "endSec": 20.89
+        },
+        {
+          "text": "程序卡死不动，",
+          "startSec": 21.14,
+          "endSec": 23.3
+        },
+        {
+          "text": "多半是重定向函数写错了位置。",
+          "startSec": 23.55,
+          "endSec": 27.08
+        },
+        {
+          "text": "另外注意，共地线不能省。",
+          "startSec": 27.33,
+          "endSec": 30.38
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s13",
+      "start": 10972,
+      "durFrames": 901,
+      "narration": "assets/narration/stm32-printf/s13.mp3",
+      "subs": [
+        {
+          "text": "printf 的强大在格式化。",
+          "startSec": 0.0,
+          "endSec": 2.86
+        },
+        {
+          "text": "百分号 d 打整数，",
+          "startSec": 3.11,
+          "endSec": 5.43
+        },
+        {
+          "text": "百分号 f 打小数，",
+          "startSec": 5.68,
+          "endSec": 8.11
+        },
+        {
+          "text": "百分号 s 打字符串，",
+          "startSec": 8.36,
+          "endSec": 11.07
+        },
+        {
+          "text": "还能用百分号 5d 控制宽度对齐。",
+          "startSec": 11.32,
+          "endSec": 15.16
+        },
+        {
+          "text": "调试时打印变量名加数值，",
+          "startSec": 15.41,
+          "endSec": 18.7
+        },
+        {
+          "text": "一眼就能看出问题。",
+          "startSec": 18.95,
+          "endSec": 21.54
+        },
+        {
+          "text": "后面做传感器实验，",
+          "startSec": 21.79,
+          "endSec": 24.43
+        },
+        {
+          "text": "温度、湿度、电压，",
+          "startSec": 24.68,
+          "endSec": 27.18
+        },
+        {
+          "text": "都靠它实时显示。",
+          "startSec": 27.43,
+          "endSec": 29.83
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s14",
+      "start": 11885,
+      "durFrames": 893,
+      "narration": "assets/narration/stm32-printf/s14.mp3",
+      "subs": [
+        {
+          "text": "这一讲我们做了三件事。",
+          "startSec": 0.0,
+          "endSec": 2.78
+        },
+        {
+          "text": "理解了串口三根线和交叉接法，",
+          "startSec": 3.03,
+          "endSec": 6.61
+        },
+        {
+          "text": "用 CubeMX 配好了 USART 一，",
+          "startSec": 6.86,
+          "endSec": 10.29
+        },
+        {
+          "text": "写了一行重定向让 printf 通了。",
+          "startSec": 10.54,
+          "endSec": 14.09
+        },
+        {
+          "text": "现在你有了实时调试窗口，",
+          "startSec": 14.34,
+          "endSec": 17.78
+        },
+        {
+          "text": "后面每个实验都会用到它。",
+          "startSec": 18.03,
+          "endSec": 21.1
+        },
+        {
+          "text": "下一讲我们把三种开发工具链",
+          "startSec": 21.35,
+          "endSec": 24.95
+        },
+        {
+          "text": "放在一起比一比。",
+          "startSec": 25.2,
+          "endSec": 27.5
+        },
+        {
+          "text": "谢谢大家。",
+          "startSec": 27.75,
+          "endSec": 29.38
+        }
+      ],
+      "engine": "winrt"
+    }
+  ]
+}

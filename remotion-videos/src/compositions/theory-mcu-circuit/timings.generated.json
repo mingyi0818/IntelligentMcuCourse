@@ -1,0 +1,639 @@
+{
+  "fps": 30,
+  "total": 11321,
+  "scenes": [
+    {
+      "id": "s1",
+      "start": 0,
+      "durFrames": 654,
+      "narration": "assets/narration/theory-mcu-circuit/s1.mp3",
+      "subs": [
+        {
+          "text": "大家好，我是曾镜源。",
+          "startSec": 0.0,
+          "endSec": 2.81
+        },
+        {
+          "text": "前面我们跑通了好几个实验，",
+          "startSec": 3.06,
+          "endSec": 6.42
+        },
+        {
+          "text": "但一直没回答一个根本问题：",
+          "startSec": 6.67,
+          "endSec": 9.96
+        },
+        {
+          "text": "一块单片机，最少要配哪些电路，",
+          "startSec": 10.21,
+          "endSec": 14.14
+        },
+        {
+          "text": "它才能真正跑起来？",
+          "startSec": 14.39,
+          "endSec": 17.03
+        },
+        {
+          "text": "这一讲讲清楚最小系统的四要素。",
+          "startSec": 17.28,
+          "endSec": 21.27
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s2",
+      "start": 666,
+      "durFrames": 817,
+      "narration": "assets/narration/theory-mcu-circuit/s2.mp3",
+      "subs": [
+        {
+          "text": "什么是最小系统？",
+          "startSec": 0.0,
+          "endSec": 2.35
+        },
+        {
+          "text": "就是让芯片正常工作的最少电路，",
+          "startSec": 2.6,
+          "endSec": 6.44
+        },
+        {
+          "text": "一共四样：电源、时钟、复位、下载口。",
+          "startSec": 6.69,
+          "endSec": 11.2
+        },
+        {
+          "text": "电源给它能量，",
+          "startSec": 11.45,
+          "endSec": 13.59
+        },
+        {
+          "text": "时钟给它节拍，",
+          "startSec": 13.84,
+          "endSec": 16.0
+        },
+        {
+          "text": "复位让它从干净状态启动，",
+          "startSec": 16.25,
+          "endSec": 19.61
+        },
+        {
+          "text": "下载口负责把程序送进去。",
+          "startSec": 19.86,
+          "endSec": 23.29
+        },
+        {
+          "text": "少了任何一个，芯片都不动。",
+          "startSec": 23.54,
+          "endSec": 26.83
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s3",
+      "start": 1495,
+      "durFrames": 992,
+      "narration": "assets/narration/theory-mcu-circuit/s3.mp3",
+      "subs": [
+        {
+          "text": "第一个要素：电源。",
+          "startSec": 0.0,
+          "endSec": 2.42
+        },
+        {
+          "text": "STC89C52 用五伏供电，",
+          "startSec": 2.67,
+          "endSec": 6.18
+        },
+        {
+          "text": "STM32F407 用三点三伏。",
+          "startSec": 6.43,
+          "endSec": 10.41
+        },
+        {
+          "text": "电压错了轻则不工作，",
+          "startSec": 10.66,
+          "endSec": 13.33
+        },
+        {
+          "text": "重则直接烧芯片。",
+          "startSec": 13.58,
+          "endSec": 15.93
+        },
+        {
+          "text": "电源引脚旁边还要放小电容，",
+          "startSec": 16.18,
+          "endSec": 19.87
+        },
+        {
+          "text": "常见的是零点一微法，",
+          "startSec": 20.12,
+          "endSec": 22.86
+        },
+        {
+          "text": "它叫去耦电容，",
+          "startSec": 23.11,
+          "endSec": 25.29
+        },
+        {
+          "text": "作用是就地储存能量、滤除干扰。",
+          "startSec": 25.54,
+          "endSec": 29.34
+        },
+        {
+          "text": "摆放位置要紧贴电源引脚。",
+          "startSec": 29.59,
+          "endSec": 32.85
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s4",
+      "start": 2499,
+      "durFrames": 1027,
+      "narration": "assets/narration/theory-mcu-circuit/s4.mp3",
+      "subs": [
+        {
+          "text": "为什么去耦电容这么重要？",
+          "startSec": 0.0,
+          "endSec": 2.93
+        },
+        {
+          "text": "芯片内部电路工作时，",
+          "startSec": 3.18,
+          "endSec": 5.91
+        },
+        {
+          "text": "电流是脉冲式的，一会儿大一会儿小。",
+          "startSec": 6.16,
+          "endSec": 10.39
+        },
+        {
+          "text": "电流突变时，导线电感会拉低电压，",
+          "startSec": 10.64,
+          "endSec": 14.74
+        },
+        {
+          "text": "电源脚上就会出现毛刺。",
+          "startSec": 14.99,
+          "endSec": 18.02
+        },
+        {
+          "text": "电容离得越远，",
+          "startSec": 18.27,
+          "endSec": 20.33
+        },
+        {
+          "text": "导线电感越大，毛刺越明显。",
+          "startSec": 20.58,
+          "endSec": 24.08
+        },
+        {
+          "text": "轻则复位异常，重则死机。",
+          "startSec": 24.33,
+          "endSec": 27.62
+        },
+        {
+          "text": "所以布线规则只有一句：",
+          "startSec": 27.87,
+          "endSec": 30.78
+        },
+        {
+          "text": "每个电源脚旁边放一颗。",
+          "startSec": 31.03,
+          "endSec": 33.95
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s5",
+      "start": 3538,
+      "durFrames": 991,
+      "narration": "assets/narration/theory-mcu-circuit/s5.mp3",
+      "subs": [
+        {
+          "text": "第二个要素：时钟。",
+          "startSec": 0.0,
+          "endSec": 2.45
+        },
+        {
+          "text": "单片机内部所有动作都要踩节拍，",
+          "startSec": 2.7,
+          "endSec": 6.63
+        },
+        {
+          "text": "节拍来源就是晶振。",
+          "startSec": 6.88,
+          "endSec": 9.4
+        },
+        {
+          "text": "我们的 STC 板用十一点零五九二兆，",
+          "startSec": 9.65,
+          "endSec": 13.73
+        },
+        {
+          "text": "STM32 板上是一颗八兆晶振，",
+          "startSec": 13.98,
+          "endSec": 17.82
+        },
+        {
+          "text": "进芯片后再由锁相环倍频到一百六十八兆。",
+          "startSec": 18.07,
+          "endSec": 22.83
+        },
+        {
+          "text": "另外 STM32 还有一颗三十二点七六八千赫兹的小晶振，",
+          "startSec": 23.08,
+          "endSec": 29.39
+        },
+        {
+          "text": "专门给实时时钟走秒用。",
+          "startSec": 29.64,
+          "endSec": 32.61
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s6",
+      "start": 4541,
+      "durFrames": 1021,
+      "narration": "assets/narration/theory-mcu-circuit/s6.mp3",
+      "subs": [
+        {
+          "text": "为什么 STC 用这么怪的频率？",
+          "startSec": 0.0,
+          "endSec": 3.48
+        },
+        {
+          "text": "看一个除法就明白。",
+          "startSec": 3.73,
+          "endSec": 6.18
+        },
+        {
+          "text": "串口常用九千六百波特率，",
+          "startSec": 6.43,
+          "endSec": 9.72
+        },
+        {
+          "text": "十一兆零五万九千二百除以它，",
+          "startSec": 9.97,
+          "endSec": 13.54
+        },
+        {
+          "text": "再除以十二和十六，正好是整数。",
+          "startSec": 13.79,
+          "endSec": 17.73
+        },
+        {
+          "text": "分频没有误差，通信就不丢位。",
+          "startSec": 17.98,
+          "endSec": 21.6
+        },
+        {
+          "text": "如果用十二兆去做同样的事，",
+          "startSec": 21.85,
+          "endSec": 25.24
+        },
+        {
+          "text": "结果带小数，误差累积起来就是乱码。",
+          "startSec": 25.49,
+          "endSec": 29.83
+        },
+        {
+          "text": "一个奇怪的数字，背后都是算计。",
+          "startSec": 30.08,
+          "endSec": 33.66
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s7",
+      "start": 5574,
+      "durFrames": 1038,
+      "narration": "assets/narration/theory-mcu-circuit/s7.mp3",
+      "subs": [
+        {
+          "text": "第三个要素：复位电路。",
+          "startSec": 0.0,
+          "endSec": 2.83
+        },
+        {
+          "text": "它由电阻和电容组成。",
+          "startSec": 3.08,
+          "endSec": 5.94
+        },
+        {
+          "text": "上电瞬间电容充电，",
+          "startSec": 6.19,
+          "endSec": 8.8
+        },
+        {
+          "text": "复位脚保持一小段有效电平，",
+          "startSec": 9.05,
+          "endSec": 12.68
+        },
+        {
+          "text": "芯片内部寄存器全部清零，",
+          "startSec": 12.93,
+          "endSec": 16.19
+        },
+        {
+          "text": "然后从固定地址开始执行程序。",
+          "startSec": 16.44,
+          "endSec": 20.31
+        },
+        {
+          "text": "板上还有个复位按键，",
+          "startSec": 20.56,
+          "endSec": 23.39
+        },
+        {
+          "text": "按下让电容放电，",
+          "startSec": 23.64,
+          "endSec": 25.97
+        },
+        {
+          "text": "芯片重新启动，程序从头再跑。",
+          "startSec": 26.22,
+          "endSec": 30.13
+        },
+        {
+          "text": "下载失败时按复位，是常用手法。",
+          "startSec": 30.38,
+          "endSec": 34.34
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s8",
+      "start": 6624,
+      "durFrames": 1085,
+      "narration": "assets/narration/theory-mcu-circuit/s8.mp3",
+      "subs": [
+        {
+          "text": "第四个要素：下载口。",
+          "startSec": 0.0,
+          "endSec": 2.76
+        },
+        {
+          "text": "STC 板走串口下载：",
+          "startSec": 3.01,
+          "endSec": 6.01
+        },
+        {
+          "text": "板载 CH 三百四十芯片把 USB 转成串口，",
+          "startSec": 6.26,
+          "endSec": 11.52
+        },
+        {
+          "text": "配合 STC-ISP 软件烧录。",
+          "startSec": 11.77,
+          "endSec": 15.49
+        },
+        {
+          "text": "STM32 走 SWD 下载：",
+          "startSec": 15.74,
+          "endSec": 19.58
+        },
+        {
+          "text": "只用两根信号线，",
+          "startSec": 19.83,
+          "endSec": 22.23
+        },
+        {
+          "text": "SWDIO 和 SWCLK，",
+          "startSec": 22.48,
+          "endSec": 25.64
+        },
+        {
+          "text": "再加电源和地，",
+          "startSec": 25.89,
+          "endSec": 27.98
+        },
+        {
+          "text": "配合 ST-Link 就能下载和在线调试。",
+          "startSec": 28.23,
+          "endSec": 32.62
+        },
+        {
+          "text": "下载口就是芯片的大门。",
+          "startSec": 32.87,
+          "endSec": 35.87
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s9",
+      "start": 7721,
+      "durFrames": 948,
+      "narration": "assets/narration/theory-mcu-circuit/s9.mp3",
+      "subs": [
+        {
+          "text": "把四要素放到两块板上看。",
+          "startSec": 0.0,
+          "endSec": 3.36
+        },
+        {
+          "text": "STC 板：五伏电源，十一兆晶振，",
+          "startSec": 3.61,
+          "endSec": 7.64
+        },
+        {
+          "text": "RC 复位电路，加 CH 三百四十串口。",
+          "startSec": 7.89,
+          "endSec": 12.24
+        },
+        {
+          "text": "STM32 板：三点三伏，八兆晶振，",
+          "startSec": 12.49,
+          "endSec": 16.81
+        },
+        {
+          "text": "复位电路，加 SWD 调试口。",
+          "startSec": 17.06,
+          "endSec": 20.9
+        },
+        {
+          "text": "再看看你的开发板，",
+          "startSec": 21.15,
+          "endSec": 23.69
+        },
+        {
+          "text": "这些元件都能在芯片附近找到。",
+          "startSec": 23.94,
+          "endSec": 27.54
+        },
+        {
+          "text": "认出它们，板子就不再神秘。",
+          "startSec": 27.79,
+          "endSec": 31.2
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s10",
+      "start": 8681,
+      "durFrames": 953,
+      "narration": "assets/narration/theory-mcu-circuit/s10.mp3",
+      "subs": [
+        {
+          "text": "板子不跑，按什么顺序查？",
+          "startSec": 0.0,
+          "endSec": 3.14
+        },
+        {
+          "text": "第一步查电源：",
+          "startSec": 3.39,
+          "endSec": 5.43
+        },
+        {
+          "text": "量电源脚有没有额定电压。",
+          "startSec": 5.68,
+          "endSec": 8.9
+        },
+        {
+          "text": "第二步查复位：",
+          "startSec": 9.15,
+          "endSec": 11.21
+        },
+        {
+          "text": "看复位脚电平是否已释放。",
+          "startSec": 11.46,
+          "endSec": 14.75
+        },
+        {
+          "text": "第三步查时钟：",
+          "startSec": 15.0,
+          "endSec": 17.11
+        },
+        {
+          "text": "有条件就用示波器看晶振起振。",
+          "startSec": 17.36,
+          "endSec": 21.08
+        },
+        {
+          "text": "第四步查下载口与程序：",
+          "startSec": 21.33,
+          "endSec": 24.48
+        },
+        {
+          "text": "确认程序真的烧进去了。",
+          "startSec": 24.73,
+          "endSec": 27.66
+        },
+        {
+          "text": "这个顺序能排掉绝大多数问题。",
+          "startSec": 27.91,
+          "endSec": 31.48
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s11",
+      "start": 9646,
+      "durFrames": 777,
+      "narration": "assets/narration/theory-mcu-circuit/s11.mp3",
+      "subs": [
+        {
+          "text": "最后说最小系统和外设的关系。",
+          "startSec": 0.0,
+          "endSec": 3.7
+        },
+        {
+          "text": "最小系统是骨架，",
+          "startSec": 3.95,
+          "endSec": 6.27
+        },
+        {
+          "text": "LED、按键、串口、传感器都是肌肉。",
+          "startSec": 6.52,
+          "endSec": 10.65
+        },
+        {
+          "text": "以后设计电路，",
+          "startSec": 10.9,
+          "endSec": 12.94
+        },
+        {
+          "text": "先把骨架画对，",
+          "startSec": 13.19,
+          "endSec": 15.38
+        },
+        {
+          "text": "再一个一个往上挂外设。",
+          "startSec": 15.63,
+          "endSec": 18.55
+        },
+        {
+          "text": "学会画最小系统，",
+          "startSec": 18.8,
+          "endSec": 21.4
+        },
+        {
+          "text": "你就具备了看懂任何开发板的能力。",
+          "startSec": 21.65,
+          "endSec": 25.49
+        }
+      ],
+      "engine": "winrt"
+    },
+    {
+      "id": "s12",
+      "start": 10435,
+      "durFrames": 886,
+      "narration": "assets/narration/theory-mcu-circuit/s12.mp3",
+      "subs": [
+        {
+          "text": "这一讲我们认识了四要素。",
+          "startSec": 0.0,
+          "endSec": 2.93
+        },
+        {
+          "text": "电源要稳，电容要贴着电源脚。",
+          "startSec": 3.18,
+          "endSec": 6.8
+        },
+        {
+          "text": "时钟要准，频率背后是波特率的算计。",
+          "startSec": 7.05,
+          "endSec": 11.16
+        },
+        {
+          "text": "复位要可靠，RC 电路加按键。",
+          "startSec": 11.41,
+          "endSec": 15.1
+        },
+        {
+          "text": "下载口要畅通，串口 ISP 和 SWD。",
+          "startSec": 15.35,
+          "endSec": 20.2
+        },
+        {
+          "text": "下一讲我们走进芯片内部，",
+          "startSec": 20.45,
+          "endSec": 23.55
+        },
+        {
+          "text": "看看特殊功能寄存器 SFR。",
+          "startSec": 23.8,
+          "endSec": 27.23
+        },
+        {
+          "text": "谢谢大家。",
+          "startSec": 27.48,
+          "endSec": 29.11
+        }
+      ],
+      "engine": "winrt"
+    }
+  ]
+}
