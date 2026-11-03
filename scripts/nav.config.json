@@ -1,0 +1,21 @@
+{
+  "_说明": "全站导航的唯一数据源。改导航只改这里，然后跑 node scripts/sync-nav.mjs。",
+  "_字段": {
+    "label": "显示的菜单文字",
+    "href": "相对站点根目录的路径（脚本会按页面深度自动加 ../）",
+    "blank": "true 时新窗口打开",
+    "match": "可选：用于判定 active 的路径前缀/正则，缺省按 href 推导"
+  },
+  "items": [
+    { "label": "首页", "href": "index.html" },
+    { "label": "教学大纲", "href": "syllabus.html" },
+    { "label": "实验指导", "href": "lab/index.html" },
+    { "label": "虚拟仿真", "href": "sim/index.html?exp=lab08_orchard", "blank": true },
+    { "label": "练习题", "href": "exercises.html" },
+    { "label": "资源下载", "href": "resources.html" },
+    { "label": "课程思政", "href": "sizheng.html" },
+    { "label": "应用创意", "href": "ideas.html" },
+    { "label": "人才培养方案", "href": "program.html" },
+    { "label": "FAQ", "href": "faq.html" }
+  ]
+}
