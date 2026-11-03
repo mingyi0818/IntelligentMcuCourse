@@ -134,7 +134,15 @@ D:\IntelligentMcuCourse\
 
 1. **加章节**：复制同 part 下任一 `chXX-*.html` 作模板（须含 navbar + sidebar + 正文），改 `active` 标记与相对路径；再在首页目录和 46 个 sidebar 里加链接（**用脚本，不要手改**）。
 2. **加实验**：复制 `lab/labNN-*.html`；同步更新 `lab/index.html` 列表。
-3. **加导航项**：用 `test_output/insert_program_nav.py` 的写法（按文件深度自动选 `program.html` / `../program.html` / `../../program.html`），插入位置在「应用创意」与「FAQ」之间。
+3. **加/改导航项**（2026-11-04 起的新做法）：**不要再手改 HTML**。改 `scripts/nav.config.json` 里的 `items` 数组，然后跑：
+
+   ```bash
+   node scripts/sync-nav.mjs          # 生成并写入全部 68 个页面（自动按深度加 ../、自动打 active）
+   node scripts/sync-nav.mjs --dry    # 只报告会改哪些文件
+   node scripts/sync-nav.mjs --check  # 校验是否一致，不一致 exit 1（可挂 CI）
+   ```
+
+   脚本会保留各页原有的换行符（CRLF/LF），`lab/sim.html` 这类无导航页自动跳过。
 
 ---
 
@@ -298,28 +306,38 @@ grep -c "syllabus.html" index.html
 
 ---
 
-## 十二、未提交状态与待办（2026-11-04 快照）
+## 十二、提交与推送状态（2026-11-04）
 
-`git status` 当前有 6 项，**都不要盲推**：
+### 12.1 已完成的本地提交（4 个，待推送）
 
-| 状态 | 文件 | 判断 |
-|---|---|---|
-| M | `.gitignore` | 改动未说明，推前 diff 一下 |
-| ?? | `code/stc89c52rc/11-breathing-led/` | 新增第 11 个 STC 工程，**代码完整**（README + platformio.ini + `src/main.c` 110 行 + `extra/hex_copy.py`），可直接提交（注释已在本轮修正） |
-| ?? | `lab/simulator.html` | 旧版仿真原型，无人链接，建议确认后删除或归档，不要提交 |
-| ?? | `program_txt.txt` / `syllabus_txt.txt` | 页面导出的纯文本（含 CSS），属临时产物，**不要提交** |
-| ?? | `remotion-videos/` | 视频工程；`.gitignore` 只排除了 node_modules/output，工程源码未跟踪。是否入库需用户决定（体积大、含个人照片） |
+| commit | 内容 |
+|---|---|
+| `29d58aa` | 新增 `code/stc89c52rc/11-breathing-led/`（软件 PWM 呼吸灯），修正注释与宏使用不一致 |
+| `60eb9c7` | 导航改为单一数据源：新增 `scripts/nav.config.json` + `scripts/sync-nav.mjs`，统一 68 页并修掉 lab 目录的绕行链接与空行 |
+| `dacdad4` | README 补 4.4 虚拟仿真章节、规模数据更新（工程 20→21）、新增本交接文件；首页仿真卡片补学习路径 |
+| `5d31f7e` | 教学视频工程 `remotion-videos/` 源码入库（含旁白 mp3 与头像；仍排除 node_modules/output/.remotion） |
 
-**建议动作**：先把 `program_txt.txt`、`syllabus_txt.txt`、`lab/simulator.html` 加进 `.gitignore` 或删除；`11-breathing-led` 补全后再单独提交。
+### 12.2 推送情况（重要）
 
-其它待办（来自历史记忆，未完成）：
+**本地已提交，但 2026-11-04 未能推送**：`github.com:443` 直连超时，TCP 可连但 TLS 握手被阻断（换 IP 20.27.177.113 同样超时），本机无代理进程、git 未配代理。
 
-- 导航抽成 JS 注入或统一 include（目前 68 个文件重复），是**最大维护成本来源**；
-- 页脚版本号/更新日期缺失；
-- "45 章 vs 46 章"口径统一；
-- GitHub Pages 无 `CNAME`/`404.html`/GitHub Actions 部署配置（当前靠 Pages 默认分支发布）。
+恢复推送的方式（任选其一）：
 
----
+```bash
+# 方式 A：开代理客户端后用 HTTPS 直推
+git -c http.proxy=http://127.0.0.1:<端口> -c https.proxy=http://127.0.0.1:<端口> push origin main
+# 或先 git config --global http.proxy ... 再 git push
+
+# 方式 B：开 TUN/全局模式后直接
+git push origin main
+```
+
+推送后建议核对：Pages 会在 1–2 分钟内重建，`https://mingyi0818.github.io/IntelligentMcuCourse/` 应显示新的仿真卡片文案。
+
+### 12.3 仍未做的两件事
+
+- 导航虽已抽成配置，但 HTML 里仍是静态生成结果（好的一面：无 JS 也能用、SEO 友好）；若将来要彻底去重复，可改为运行时注入 + `<noscript>` 兜底，代价是首屏多一次请求。
+- 站点页脚仍无版本号/更新日期；首页"45 章节"与"46 章"口径未完全统一。
 
 ## 十三、常见任务怎么做（照着做）
 
